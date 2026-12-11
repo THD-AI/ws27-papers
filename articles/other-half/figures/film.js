@@ -34,6 +34,7 @@ const BIG = { img: 1024, cx: 505, cy: 521, w: 690, h: 616 };   // the lifted fra
 
 function build(el, ctx) {
   const print = !!ctx.print, tall = !print && ctx.layout === 'tall';
+  const mobile = !print && matchMedia('(pointer: coarse)').matches;
   floor(tall ? 13 : 0);
   const C = pal(ctx), d = ctx.data, run = d.runs[0];
   const [W, H] = SIZE[tall ? 'tall' : 'wide'];
@@ -50,6 +51,12 @@ function build(el, ctx) {
 
   const field = h('image', { href: art('film-field.png'), x: X(0), y: Y(0), width: IMG[0] * k, height: IMG[1] * k }, svg);
   h('image', { href: art('film-line.png'), x: X(0), y: Y(0), width: IMG[0] * k, height: IMG[1] * k }, svg);
+
+  // The machine outlines and the strip share a raster. In source-image
+  // coordinates, leave the cable between its two sockets clear of the fade.
+  const machineFade = mobile ? path(svg,
+    'M0 230 H1536 V840 H0 Z M270 641 Q389 637 482 610 Q713 560 959 600 L963 694 Q900 722 750 718 Q633 712 420 755 Q305 756 250 711 Z',
+    { transform: `translate(0 ${Y(0)}) scale(${k})`, fill: C.paper, 'fill-rule': 'evenodd', opacity: 0 }) : null;
 
   // which rounds: by rule (figures/film-rule.js), shared with the margin
   // scene, which lights the same held-up round
@@ -94,7 +101,9 @@ function build(el, ctx) {
     shown = n;
     FR.forEach(([fx, fy, fw, fh], i) => {
       cells[i].replaceChildren();
-      dotsFor(cells[i], START + n + (FR.length - 1 - i), X(fx), Y(fy), fw * k, fh * k, R);
+      const round = START + n + (FR.length - 1 - i);
+      dotsFor(cells[i], round, X(fx), Y(fy), fw * k, fh * k, R);
+      if (mobile && i === FROM) lightRound(round);
     });
   };
 
@@ -129,9 +138,19 @@ function build(el, ctx) {
   // margin marks round its distance-7 grid
   h('rect', { x: bcx - 3.5 * pitch, y: bcy - 3.5 * pitch, width: 7 * pitch, height: 7 * pitch, fill: 'none', stroke: 'none', 'data-takeover': '' }, big);
   const HELD = START + BEATS.length + (FR.length - 1 - FROM);   // the rule's frame: both kinds, never empty
-  const on = run.frames[roundAt(HELD)].map((id) => toGrid(run.checks[id], 7));
-  const firedT = Object.values(held.tiles).filter((t) => on.some((c) => c.row === t.check.row && c.col === t.check.col && c.asks_about === t.check.asks_about));
-  firedT.forEach((t) => t.setFired(1));
+  const tiles = Object.values(held.tiles);
+  const checkTiles = run.checks.map((check) => {
+    const { row, col, asks_about } = toGrid(check, 7);
+    return tiles.find(t => t.check.row === row && t.check.col === col && t.check.asks_about === asks_about);
+  });
+  const firedT = run.frames[roundAt(HELD)].map(id => checkTiles[id]);
+  let lit = [];
+  function lightRound(round) {
+    for (const tile of lit) tile.setFired(0);
+    lit = run.frames[roundAt(round)].map(id => checkTiles[id]);
+    for (const tile of lit) tile.setFired(1);
+  }
+  if (!mobile) lightRound(HELD);
 
   const noteO = { italic: true, size: tall ? 13 : 14.5 };
   const nx = bx + bigS + (tall ? 8 : 16);
@@ -192,7 +211,7 @@ function build(el, ctx) {
   });
   st.on((gg) => {
     // the film keeps running through step 1 and stops at step 2, on the frame held up
-    atRest = gg >= 1 && gg < 2;
+    atRest = !mobile && gg >= 1 && gg < 2;
     if (gg < 1) extra = 0;
     const n = gg >= 2 ? BEATS.length : gg >= 1 ? BEATS.length + extra : beatsAt(gg);
     setBeat(n);
@@ -200,7 +219,8 @@ function build(el, ctx) {
     // the wash is the hero's world, kept light from the start so that the only
     // full-strength blue on screen is a fired check
     const p1 = ease(clamp(gg - 1)), fo = 0.4 - 0.2 * p1;
-    field.style.opacity = fo.toFixed(3);
+    field.style.opacity = mobile ? '0.4' : fo.toFixed(3);
+    if (machineFade) machineFade.style.opacity = (0.82 * p1).toFixed(3);
   });
   ring.paths.forEach((pp, i) => st.draw(pp, 2.0 + i * 0.04, 2.3 + i * 0.03));
   st.draw(join, 2.25, 2.5);
