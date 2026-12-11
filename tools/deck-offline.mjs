@@ -169,10 +169,7 @@ function show(k, quiet) {
   var p = PAGES[n];
   slide.innerHTML = art(n);
   notes.innerHTML = '<div class="where">' + where(p, n) + '</div>' + words(p);
-  if (document.body.classList.contains('presenter')) {
-    consoleShow();
-    if (n > 0 && t0 === null) t0 = Date.now();
-  }
+  if (document.body.classList.contains('presenter')) consoleShow();
   history.replaceState(null, '', location.search + '#' + (n + 1));
   if (!quiet) send({ page: n });
 }
@@ -210,24 +207,30 @@ function consoleShow() {
   if (cur) pn.scrollTop = Math.max(0, cur.offsetTop - pn.offsetTop - 60); else pn.scrollTop = 0;
   tick();
 }
-// the clock against the slide's planned start: the pace
+// the clock starts with the presenter's first key or button, not with a page
+function startClock() { if (t0 === null && document.body.classList.contains('presenter')) t0 = Date.now(); }
+// the pace: behind only once the clock is past the NEXT slide's planned start,
+// ahead only while it hasn't reached this slide's; in between, on time
 function tick() {
   var s = t0 === null ? 0 : Math.floor((Date.now() - t0) / 1000), el = document.getElementById('time');
   el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   el.classList.toggle('late', s > 900);
-  var p = PAGES[n], w = document.getElementById('where'), k = n;
+  var p = PAGES[n], w = document.getElementById('where'), k = n, j = n + 1;
   while (k > 0 && startAt(PAGES[k]) === null && PAGES[k].main) k--;
-  var a = startAt(PAGES[k]), late = false;
+  // every build of a slide carries the slide's start: skip to the first page with another one
+  while (j < PAGES.length && PAGES[j].main && (startAt(PAGES[j]) === null || PAGES[j].start === p.start)) j++;
+  var a = startAt(PAGES[k]), z = j < PAGES.length && PAGES[j].main ? startAt(PAGES[j]) : 900, late = false;
   var txt = p.main ? 'slide ' + (p.n || 1) + ', build ' + p.build + ' of ' + p.builds : (p.n === 'end' ? 'questions' : 'backup ' + p.n);
-  if (a !== null && p.main && t0 !== null) {
-    var d = s - a; late = d > 20;
-    txt += ' · planned ' + PAGES[k].start + (Math.abs(d) < 10 ? ', on time' : d > 0 ? ', ' + d + ' s behind' : ', ' + -d + ' s ahead');
+  if (a !== null && z !== null && p.main && t0 !== null) {
+    late = s > z;
+    txt += ' · planned ' + PAGES[k].start + ' to ' + Math.floor(z / 60) + ':' + String(z % 60).padStart(2, '0')
+      + (late ? ', ' + (s - z) + ' s behind' : s < a ? ', ' + (a - s) + ' s ahead' : ', on time');
   }
   w.textContent = txt; w.classList.toggle('late', late);
 }
 setInterval(function () { if (document.body.classList.contains('presenter')) tick(); }, 500);
-document.getElementById('bprev').onclick = function () { show(n - 1); };
-document.getElementById('bnext').onclick = function () { show(n + 1); };
+document.getElementById('bprev').onclick = function () { startClock(); show(n - 1); };
+document.getElementById('bnext').onclick = function () { startClock(); show(n + 1); };
 document.getElementById('breset').onclick = function () { t0 = null; tick(); };
 document.getElementById('bwin').onclick = openSlides;
 document.getElementById('bexit').onclick = function () { presenter(false); };
@@ -240,6 +243,7 @@ addEventListener('resize', function () { fit(); mode(); });
 document.addEventListener('fullscreenchange', mode);
 addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key !== 'p' && e.key !== 'P') startClock();
   document.body.classList.add('clean');
   if (['ArrowRight', ' ', 'PageDown', 'Enter', 'ArrowDown'].indexOf(e.key) >= 0) { e.preventDefault(); show(n + 1); }
   else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].indexOf(e.key) >= 0) { e.preventDefault(); show(n - 1); }
@@ -254,7 +258,9 @@ slide.addEventListener('click', function (e) { if (e.target.closest('a')) return
 // The wheel: one notch, one page. A clicker or the Flipper's Slides remote scrolls.
 var wheelAt = 0, wheelSum = 0;
 addEventListener('wheel', function (e) {
-  if (e.target.closest && e.target.closest('#notes, #pnotes')) return; // the notes scroll
+  // presenter window: the wheel never turns the page (previews, notes and buttons scroll or do nothing)
+  if (document.body.classList.contains('presenter')) return;
+  if (e.target.closest && e.target.closest('#notes')) return; // the notes scroll
   e.preventDefault();
   var now = Date.now();
   if (now - wheelAt > 400) wheelSum = 0;
