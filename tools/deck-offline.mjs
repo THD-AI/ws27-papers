@@ -1,6 +1,9 @@
 // Builds the talk as ONE offline HTML file for presenting: every build
 // pre-drawn as SVG, the three typefaces and the house drawing embedded, no
 // network and no server. Double-click it, press F11, then Right / Left.
+// P opens the presenter mode (the Quantum talk's, talks/quantum/v6/player.html):
+// this window shows the page now, the next one, the clock and the notes, with
+// the words for this build marked; a second window shows the slide, nothing else.
 //   node tools/deck-offline.mjs [renovate] [--site]
 // Writes .shots/deck/<talk>-v2/<talk>-talk.html. slides2.js is the only deck;
 // --v2 is still accepted and changes nothing (v1 is under the tag
@@ -52,7 +55,9 @@ const pages = await page.evaluate(async () => {
       build: p.build + 1, builds: s.builds,
       click: (s.clicks || [])[p.build] || '',
       start: s.start || '',
-      notes: p.build === 0 || p.build === s.builds - 1 ? (s.notes || '') : '',
+      // the whole slide's notes on every build; the presenter marks this build's part
+      notes: s.notes || '',
+      b: p.build, main: !s.backup && !s.end,
     };
   });
 });
@@ -97,25 +102,139 @@ html, body { margin: 0; height: 100%; background: #111214; overflow: hidden; }
 #notes .where { color: #5C6370; font-size: 15px; }
 /* in full screen the room sees the screen: the notes never show there */
 body.full #notes { display: none !important; }
+/* the window the room sees in presenter mode: the slide, nothing else */
+body.audience #notes { display: none !important; }
+#notes .keys, #pnotes .keys { font-weight: 600; color: #5C6370; }
+#notes .seg.now { background: #EEF0F3; }
+
+/* presenter mode, this window: the page now, the next one, the time, the words */
+#console { display: none; position: fixed; inset: 0; background: #111214; color: #FBFBFC; font-family: 'Libre Franklin', Arial, sans-serif;
+  grid-template-columns: 1.7fr 1fr; grid-template-rows: minmax(0, 1fr) 40vh; gap: 16px; padding: 16px; box-sizing: border-box; }
+body.presenter #console { display: grid; }
+body.presenter #stage, body.presenter #notes { display: none !important; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #FBFBFC; overflow: hidden; }
+.frame svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#now { display: flex; align-items: center; justify-content: center; min-height: 0; }
+#now .frame { width: min(100%, calc((60vh - 32px) * 16 / 9)); }
+#side { display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; }
+#side .k { color: #8A9099; font-size: 13px; margin-bottom: 6px; }
+#next .end { aspect-ratio: 16 / 9; border: 1px dashed #3A3D44; display: grid; place-items: center; color: #8A9099; font-size: 15px; }
+#time { font: 500 48px 'JetBrains Mono', monospace; line-height: 1; }
+#time.late { color: #E0896B; }
+#where { font: 15px 'JetBrains Mono', monospace; color: #B9BEC8; }
+#where.late { color: #E0896B; }
+#side button { font: 14px 'Libre Franklin', Arial, sans-serif; color: #D5D9E0; background: #1E2026; border: 1px solid #2C2F36; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+#side button:hover { background: #2A2D34; }
+#side .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#pnotes { grid-column: 1 / -1; background: #FBFBFC; color: #15171C; font: 24px/1.45 'Libre Franklin', Arial, sans-serif; padding: 16px 28px; overflow: auto; }
+#pnotes p { margin: 0 0 6px; }
+#pnotes .keys { font-size: 20px; margin-bottom: 12px; }
+#pnotes .seg { color: #9AA0AA; padding: 4px 0 4px 14px; border-left: 5px solid transparent; }
+#pnotes .seg.now { color: #15171C; border-left-color: #1F7A54; }
+#pnotes b { font-weight: 700; color: #1F7A54; }
+#pnotes .seg:not(.now) b { color: inherit; }
 </style>
 </head>
 <body>
 <div id="stage"><div id="slide"></div></div>
 <aside id="notes" hidden></aside>
+<section id="console">
+  <div id="now"><div class="frame" id="pnow"></div></div>
+  <div id="side">
+    <div><div class="k">Next</div><div id="next"></div></div>
+    <div><div class="k">Time, of 15:00</div><div id="time">0:00</div></div>
+    <div id="where"></div>
+    <div class="row"><button id="bprev">Back</button><button id="bnext">Next</button><button id="breset">Restart the clock</button><button id="bwin">Open the slide window again</button><button id="bexit">End presenter mode</button></div>
+  </div>
+  <div id="pnotes"></div>
+</section>
 <script>
 var PAGES = ${JSON.stringify(pages)};
 var ART = ${JSON.stringify(ART)};
 var slide = document.getElementById('slide'), notes = document.getElementById('notes');
 var n = Math.max(0, Math.min(PAGES.length - 1, (parseInt((location.hash || '').slice(1), 10) || 1) - 1));
+var AUDIENCE = /[?&]audience\\b/.test(location.search);
+if (AUDIENCE) document.body.classList.add('audience', 'clean');
+var win = null, chan = null, t0 = null;
+function art(k) { return PAGES[k].svg.replace(/%ART:([^%]+)%/g, function (m, f) { return ART[f]; }); }
+function where(p, k) {
+  return 'Page ' + (k + 1) + ' of ' + PAGES.length + ', slide ' + p.n + ', build ' + p.build + ' of ' + p.builds
+    + (p.start ? ', starts at ' + p.start : '') + (p.click ? ': ' + p.click : '');
+}
+// the slide's notes, with the words for this build marked
+function words(p) { return p.notes.replace('class="seg" data-b="' + p.b + '"', 'class="seg now" data-b="' + p.b + '"'); }
 function fit() { var k = Math.min(innerWidth / 1920, innerHeight / 1080); slide.style.transform = 'translate(-50%, -50%) scale(' + k + ')'; }
-function show(k) {
+function show(k, quiet) {
   n = Math.max(0, Math.min(PAGES.length - 1, k));
   var p = PAGES[n];
-  slide.innerHTML = p.svg.replace(/%ART:([^%]+)%/g, function (m, f) { return ART[f]; });
-  notes.innerHTML = '<div class="where">Page ' + (n + 1) + ' of ' + PAGES.length + ', slide ' + p.n + ', build ' + p.build + ' of ' + p.builds
-    + (p.start ? ', starts at ' + p.start : '') + (p.click ? ': ' + p.click : '') + '</div>' + p.notes;
-  history.replaceState(null, '', '#' + (n + 1));
+  slide.innerHTML = art(n);
+  notes.innerHTML = '<div class="where">' + where(p, n) + '</div>' + words(p);
+  if (document.body.classList.contains('presenter')) consoleShow();
+  history.replaceState(null, '', location.search + '#' + (n + 1));
+  if (!quiet) send({ page: n });
 }
+
+// ---- presenter mode: this window shows the words, a second one the slide, in step
+try { chan = new BroadcastChannel('renovate-talk'); chan.onmessage = function (e) { take(e.data); }; } catch (e) {}
+function send(m) {
+  m = { rtalk: m };
+  try { if (chan) chan.postMessage(m); } catch (e) {}
+  try { if (win && !win.closed) win.postMessage(m, '*'); } catch (e) {}
+  try { if (window.opener && !window.opener.closed) window.opener.postMessage(m, '*'); } catch (e) {}
+}
+function take(d) {
+  var m = d && d.rtalk; if (!m) return;
+  if ('page' in m && m.page !== n) show(m.page, true);
+  if (m.hello && !AUDIENCE) send({ page: n });
+}
+addEventListener('message', function (e) { take(e.data); });
+function openSlides() {
+  win = open(location.pathname + '?audience#' + (n + 1), 'renovate-talk-slides');
+  setTimeout(function () { send({ page: n }); }, 600);
+}
+function presenter(on) {
+  document.body.classList.toggle('presenter', on);
+  if (on) { openSlides(); consoleShow(); } else fit();
+}
+function startAt(p) { var m = /^(\\d+):(\\d+)$/.exec(p.start || ''); return m ? +m[1] * 60 + +m[2] : null; }
+function consoleShow() {
+  var p = PAGES[n];
+  document.getElementById('pnow').innerHTML = art(n);
+  document.getElementById('next').innerHTML = n + 1 < PAGES.length ? '<div class="frame">' + art(n + 1) + '</div>' : '<div class="end">the end</div>';
+  var pn = document.getElementById('pnotes');
+  pn.innerHTML = '<div class="where">' + where(p, n) + '</div>' + words(p);
+  var cur = pn.querySelector('.seg.now');
+  if (cur) pn.scrollTop = Math.max(0, cur.offsetTop - pn.offsetTop - 60); else pn.scrollTop = 0;
+  tick();
+}
+// the clock starts with the presenter's first key or button, not with a page
+function startClock() { if (t0 === null && document.body.classList.contains('presenter')) t0 = Date.now(); }
+// the pace: behind only once the clock is past the NEXT slide's planned start,
+// ahead only while it hasn't reached this slide's; in between, on time
+function tick() {
+  var s = t0 === null ? 0 : Math.floor((Date.now() - t0) / 1000), el = document.getElementById('time');
+  el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  el.classList.toggle('late', s > 900);
+  var p = PAGES[n], w = document.getElementById('where'), k = n, j = n + 1;
+  while (k > 0 && startAt(PAGES[k]) === null && PAGES[k].main) k--;
+  // every build of a slide carries the slide's start: skip to the first page with another one
+  while (j < PAGES.length && PAGES[j].main && (startAt(PAGES[j]) === null || PAGES[j].start === p.start)) j++;
+  var a = startAt(PAGES[k]), z = j < PAGES.length && PAGES[j].main ? startAt(PAGES[j]) : 900, late = false;
+  var txt = p.main ? 'slide ' + (p.n || 1) + ', build ' + p.build + ' of ' + p.builds : (p.n === 'end' ? 'questions' : 'backup ' + p.n);
+  if (a !== null && z !== null && p.main && t0 !== null) {
+    late = s > z;
+    txt += ' · planned ' + PAGES[k].start + ' to ' + Math.floor(z / 60) + ':' + String(z % 60).padStart(2, '0')
+      + (late ? ', ' + (s - z) + ' s behind' : s < a ? ', ' + (a - s) + ' s ahead' : ', on time');
+  }
+  w.textContent = txt; w.classList.toggle('late', late);
+}
+setInterval(function () { if (document.body.classList.contains('presenter')) tick(); }, 500);
+document.getElementById('bprev').onclick = function () { startClock(); show(n - 1); };
+document.getElementById('bnext').onclick = function () { startClock(); show(n + 1); };
+document.getElementById('breset').onclick = function () { t0 = null; tick(); };
+document.getElementById('bwin').onclick = openSlides;
+document.getElementById('bexit').onclick = function () { presenter(false); };
+if (AUDIENCE) send({ hello: true });
 // Full screen = the Fullscreen API, the browser's own full screen (F11) or a
 // window as large as the screen. In full screen the notes are hidden.
 function isFull() { return !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches || (Math.abs(innerHeight - screen.height) < 3 && Math.abs(innerWidth - screen.width) < 3); }
@@ -123,6 +242,8 @@ function mode() { document.body.classList.toggle('full', isFull()); }
 addEventListener('resize', function () { fit(); mode(); });
 document.addEventListener('fullscreenchange', mode);
 addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key !== 'p' && e.key !== 'P') startClock();
   document.body.classList.add('clean');
   if (['ArrowRight', ' ', 'PageDown', 'Enter', 'ArrowDown'].indexOf(e.key) >= 0) { e.preventDefault(); show(n + 1); }
   else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].indexOf(e.key) >= 0) { e.preventDefault(); show(n - 1); }
@@ -131,11 +252,14 @@ addEventListener('keydown', function (e) {
   else if (e.key === 'n' || e.key === 'N') notes.hidden = !notes.hidden;
   else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); }
   else if (e.key === 'g' || e.key === 'G') { var k = parseInt(prompt('Go to page (1–' + PAGES.length + ')'), 10); if (k) show(k - 1); }
+  else if ((e.key === 'p' || e.key === 'P') && !AUDIENCE) presenter(!document.body.classList.contains('presenter'));
 });
 slide.addEventListener('click', function (e) { if (e.target.closest('a')) return; document.body.classList.add('clean'); show(n + 1); });
 // The wheel: one notch, one page. A clicker or the Flipper's Slides remote scrolls.
 var wheelAt = 0, wheelSum = 0;
 addEventListener('wheel', function (e) {
+  // presenter window: the wheel never turns the page (previews, notes and buttons scroll or do nothing)
+  if (document.body.classList.contains('presenter')) return;
   if (e.target.closest && e.target.closest('#notes')) return; // the notes scroll
   e.preventDefault();
   var now = Date.now();
@@ -143,7 +267,7 @@ addEventListener('wheel', function (e) {
   wheelSum += e.deltaY;
   if (Math.abs(wheelSum) >= 30 && now - wheelAt > 250) { document.body.classList.add('clean'); show(n + (wheelSum > 0 ? 1 : -1)); wheelAt = now; wheelSum = 0; }
 }, { passive: false });
-fit(); mode(); show(n);
+fit(); mode(); show(n, true);
 </script>
 </body>
 </html>
