@@ -633,7 +633,7 @@ function apply(slot, step, t) {
   if (pin && !fixed) { step = pin.step; t = pin.t; }
   // A still of the margin scene on screen changes from the state before it
   // into its own as it enters the window; on paper it is complete.
-  else if (fixed) { step = slot.state; t = slot.role === 'still' && !printMode && !reducedQuery.matches ? t : 1; }
+  else if (fixed) { step = slot.state; if (printMode || reducedQuery.matches) t = 1; }
   else if (printMode) { step = slot.role === 'margin' ? step : slot.steps - 1; t = 1; }
   else if (reducedQuery.matches) { if (slot.role === 'figure') step = slot.steps - 1; t = 1; }
   step = Math.min(slot.steps - 1, Math.max(0, Math.round(step)));
@@ -715,7 +715,35 @@ const instant = (slot) => printMode || reducedQuery.matches || !!frozen[slot.id]
 // Called while measuring: gives the player its goal. `on`: the figure can be
 // seen now; a figure that cannot is set at once, so nothing plays unseen and
 // a figure that comes back into view never replays what it skipped.
+const touchInput = matchMedia('(pointer: coarse)');
+
+// Scroll chooses the direction. Between scroll events the frame clock
+// plays the drawing at its authored speed; a short idle gap pauses it.
+let previousY = scrollY;
+let direction = 0;
+let lastScrollTime = -Infinity;
+function sampleMotion() {
+  const y = scrollY;
+  if (y === previousY) return;
+  direction = Math.sign(y - previousY);
+  previousY = y;
+  lastScrollTime = performance.now();
+}
+
+function playDuringScroll(p, forwardLimit, visible) {
+  if (visible && performance.now() - lastScrollTime < 65) {
+    if (!p.visited && direction < 0) p.pos = forwardLimit;
+    p.visited = true;
+    p.goal = direction > 0 ? Math.max(p.pos, forwardLimit) : 0;
+    p.touchPlayback = true;
+    if (p.goal !== p.pos) { moving.add(p); schedule(); }
+    else moving.delete(p);
+  } else moving.delete(p);
+  later(() => render(p));
+}
+
 function aim(p, goal, on) {
+  p.touchPlayback = false;
   if (goal !== p.goal) {
     p.goal = goal;
     let n = Math.ceil(Math.abs(goal - p.pos) - 1e-6);
@@ -736,9 +764,10 @@ function advance(now) {
   const dt = lastNow ? Math.min(0.1, Math.max(0, (now - lastNow) / 1000)) : 1 / 60;
   lastNow = now;
   for (const p of moving) {
+    if (p.touchPlayback && now - lastScrollTime >= 65) { moving.delete(p); continue; }
     const dir = Math.sign(p.goal - p.pos);
     const i = dir > 0 ? Math.floor(p.pos) : Math.ceil(p.pos) - 1;   // the step [i, i + 1] being played
-    const dur = Math.max(MIN_STEP, (dir > 0 ? stepTime(p, i) : BACK) / p.squeeze);
+    const dur = Math.max(MIN_STEP, (dir > 0 || p.touchPlayback ? stepTime(p, i) : BACK) / p.squeeze);
     // never past the end of this step in one frame: the next one starts at its own beginning
     p.pos = dir > 0 ? Math.min(p.goal, i + 1, p.pos + dt / dur) : Math.max(p.goal, i, p.pos - dt / dur);
     if (p.pos === p.goal) { moving.delete(p); p.squeeze = 1; }
@@ -883,6 +912,10 @@ function updateScene(scene, vh) {
   // Before the first one (and before 40% of the figure is in view), the
   // figure shows its first step at t 0, so a scene does not open on a
   // finished picture.
+  if (touchInput.matches && !instant(slot)) {
+    playDuringScroll(scene.play, begun ? scene.groupOf[k] + 1 : 0, stageR.bottom > 0 && stageR.top < vh);
+    return;
+  }
   aim(scene.play, begun ? scene.groupOf[k] + 1 : 0, stageR.bottom > 0 && stageR.top < vh);
 }
 
@@ -927,6 +960,8 @@ function sizeScenes() {
       // left one short passage alone in a band of paper)
       const rem = parseFloat(getComputedStyle(root).fontSize);
       scene.pitch = Math.round(Math.min(vh * 0.38, 22 * rem, Math.max(170, vh * 0.26, band * 0.6)));
+      // Leave enough scroll travel to see one touch-driven step unfold.
+      if (touchInput.matches && !instant(scene.slot)) scene.pitch = Math.round(vh * 0.8);
       st.setProperty('--pitch', `${scene.pitch}px`);
       // a link or mark brought into view stops below the pinned figure
       st.setProperty('--stage-h', `${Math.round(scene.stage.getBoundingClientRect().height)}px`);
@@ -976,7 +1011,12 @@ function playLineOf(slot) {
 function updateFigure(slot, vh) {
   const p = slot.play;
   if (p.seq.length !== slot.steps) { p.seq = Array.from({ length: slot.steps }, (_, i) => i); p.pos = p.goal = Math.min(p.goal, slot.steps); }
-  const { on, due } = inView(slot.frame.getBoundingClientRect(), vh, playLineOf(slot));
+  const rect = slot.frame.getBoundingClientRect();
+  const line = playLineOf(slot);
+  if (touchInput.matches && !instant(slot) && !slot.whole) {
+    return playDuringScroll(p, slot.steps, rect.height > 0 && rect.bottom > 0 && rect.top < vh);
+  }
+  const { on, due } = inView(rect, vh, line);
   // a figure the reader has just unfolded is shown whole at once
   if (slot.whole) return aim(p, slot.steps, false);
   aim(p, !on ? 0 : due ? slot.steps : p.goal, on);
@@ -1021,6 +1061,7 @@ if (marginSlot) {
   marginSlot.play = player(marginSlot, 'small', marginMarks.length ? marginMarks.map((m) => Number(m.dataset.state)) : [0], 1);
   window.__engine.players.push(marginSlot.play);
 }
+for (const s of seqSlots) s.play = player(s, 'large', [s.state]);
 for (const s of stillSlots) { s.play = player(s, 'small', [s.state]); window.__engine.players.push(s.play); }
 
 function updateMargin(vh) {
@@ -1106,7 +1147,9 @@ function updateMargin(vh) {
   if (marginMarks[0] && !frozen[marginSlot.id]) gap = Math.min(gap, line - marginMarks[0].getBoundingClientRect().top + 136);
   // nothing near (gap is Infinity): fully shown; clamp01 would give 0
   const op = gap === Infinity ? 1 : clamp01((gap - 16) / 120);
-  aim(marginSlot.play, k + 1, op > 0 && pin.height > 0);
+  if (touchInput.matches && !instant(marginSlot)) {
+    playDuringScroll(marginSlot.play, k + 1, op > 0 && pin.height > 0);
+  } else aim(marginSlot.play, k + 1, op > 0 && pin.height > 0);
   later(() => {
     const o = op === 1 ? '1' : op.toFixed(3);
     if (railPin.style.opacity !== o) railPin.style.opacity = o;
@@ -1142,7 +1185,12 @@ function updateMargin(vh) {
 function updateStill(slot, vh) {
   if (!displayed(slot)) return;
   const first = slot.state === Number(marginMarks[0]?.dataset.state || 0);
-  const { on, due } = inView(slot.frame.getBoundingClientRect(), vh);
+  const rect = slot.frame.getBoundingClientRect();
+  if (touchInput.matches && !instant(slot)) {
+    if (first) return aim(slot.play, 1, false);
+    return playDuringScroll(slot.play, 1, rect.bottom > 0 && rect.top < vh);
+  }
+  const { on, due } = inView(rect, vh);
   // once it has played, it stays complete: scrolling back to it does not
   // replay it from the state before
   // (it is played the first time it is due, and complete from then on)
@@ -1271,11 +1319,18 @@ const writes = [];
 const later = (fn) => { writes.push(fn); };
 let maxScroll = 0;
 function update() {
+  sampleMotion();
   const vh = innerHeight;
   maxScroll = document.documentElement.scrollHeight - vh;
   for (const scene of scenes) if (scene.slot?.handle) updateScene(scene, vh);
   for (const slot of figureSlots) if (slot.handle) updateFigure(slot, vh);
-  for (const slot of seqSlots) if (slot.handle && slot.last !== `${slot.state}:1`) later(() => apply(slot, slot.state, 1));
+  for (const slot of seqSlots) {
+    if (!slot.handle) continue;
+    if (touchInput.matches && !instant(slot)) {
+      const rect = slot.frame.getBoundingClientRect();
+      playDuringScroll(slot.play, 1, rect.bottom > 0 && rect.top < vh);
+    } else later(() => apply(slot, slot.state, 1));
+  }
   for (const slot of stillSlots) if (slot.handle) updateStill(slot, vh);
   updateMargin(vh);
   jumped = performance.now() < settleUntil;
@@ -1678,7 +1733,10 @@ function noteAnchor() {
   const act = modeOf(scene) === 'seq' ? anchor.el : scene.passages.find((q) => q.classList.contains('is-active')) || anchor.el;
   anchor = { el: act, scene, off: (activeLine(scene, vh) - act.getBoundingClientRect().top) / vh };
 }
-function keepAnchor() { clearTimeout(anchorTimer); anchorTimer = setTimeout(noteAnchor, 150); }
+function keepAnchor() {
+  clearTimeout(anchorTimer);
+  if (!touchInput.matches) anchorTimer = setTimeout(noteAnchor, 150);
+}
 function anchorDelta() {
   const r = anchor.el.getBoundingClientRect();
   if (!r.height) return 0;
@@ -1812,7 +1870,7 @@ async function start() {
   // that correction set the figures at once too: nothing replays or flips.
   const settled = () => {
     sizeScenes();
-    restoreAnchor();
+    if (!touchInput.matches) restoreAnchor();
     resizing = false;
     settleUntil = performance.now() + 400;
     jumped = true;
@@ -1828,7 +1886,19 @@ async function start() {
       resizeTimer = setTimeout(() => requestAnimationFrame(settled), 200);
     }, 180);
   };
-  addEventListener('resize', relayout);
+  let layoutWidth = innerWidth;
+  let layoutMode = sceneMode();
+  addEventListener('resize', () => {
+    const mode = sceneMode();
+    // Mobile browser controls change the viewport height during a swipe.
+    if (touchInput.matches && innerWidth === layoutWidth && mode === layoutMode) {
+      requestUpdate();
+      return;
+    }
+    layoutWidth = innerWidth;
+    layoutMode = mode;
+    relayout();
+  });
   addEventListener('orientationchange', relayout);
   screen.orientation?.addEventListener?.('change', relayout);
   reducedQuery.addEventListener('change', mountAll);
