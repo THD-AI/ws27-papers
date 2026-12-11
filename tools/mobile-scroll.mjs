@@ -15,26 +15,28 @@ try {
     await page.goto(`http://localhost:${port}/${slug}/`, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1');
     if (slug === 'other-half') {
-      // Follow a drawing through the viewport at reading pace. At screen
-      // centre it should still have half its scroll travel left.
-      const pacing = await page.evaluate(async () => {
-        const p = window.__engine.players.find(({ slot }) => {
-          const animated = slot.role === 'figure' || (slot.role === 'still' && slot.state > 0);
-          return animated && slot.handle && !slot.whole && !slot.frame.closest('details:not([open])')
-            && slot.frame.getBoundingClientRect().height > 0;
-        });
-        const rect = p.slot.frame.getBoundingClientRect();
-        const centre = scrollY + rect.top + rect.height / 2;
-        const samples = [];
-        for (const fraction of [0.7, 0.5, 0.3]) {
-          scrollTo(0, centre - innerHeight * fraction);
-          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-          samples.push(p.pos / p.seq.length);
-        }
-        return samples;
+      const playback = await page.evaluate(async () => {
+        const p = window.__engine.players.find(({ slot }) => slot.role === 'still'
+          && slot.state > 0 && slot.handle && slot.frame.getBoundingClientRect().height > 0);
+        const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+        const move = async pixels => { scrollBy(0, pixels); await frame(); await frame(); };
+        await move(p.slot.frame.getBoundingClientRect().top - innerHeight / 2);
+        const start = p.pos;
+        await move(160);
+        const flick = p.pos;
+        for (let i = 0; i < 10; i++) await move(2);
+        const forward = p.pos;
+        await new Promise(resolve => setTimeout(resolve, 400));
+        const paused = p.pos;
+        await move(-2);
+        const reverse = p.pos;
+        for (let i = 0; i < 35; i++) await move(-2);
+        return { start, flick, forward, paused, reverse, rewound: p.pos };
       });
-      console.log(slug, { pacing });
-      if (!(pacing[0] < 0.4 && Math.abs(pacing[1] - 0.5) < 0.03 && pacing[2] > 0.6)) process.exitCode = 1;
+      console.log(slug, playback);
+      const { start, flick, forward, paused, reverse, rewound } = playback;
+      if (!(flick > start && flick - start < 0.1 && forward > flick && forward < 1 &&
+        paused === forward && reverse < paused && reverse > 0 && rewound === 0)) process.exitCode = 1;
     }
     const y = await page.evaluate(() => {
       const scene = document.querySelector('.scene:not(.is-seq)') || document.querySelector('.scene');
@@ -50,16 +52,15 @@ try {
         scrollTo(0, y + offset);
         await frame();
         await frame();
-        trace.push({ y: scrollY, expected: y + offset, states: window.__engine.players.map(p => p.slot.last) });
+        trace.push({ y: scrollY, expected: y + offset });
       }
       await new Promise(resolve => setTimeout(resolve, 650));
       trace.push({ y: scrollY, expected: y });
       return trace;
     }, y);
     const drift = Math.max(...trace.map(p => Math.abs(p.y - p.expected)));
-    const reversible = [0, 1, 2, 3].every(i => JSON.stringify(trace[i].states) === JSON.stringify(trace[8 - i].states));
-    console.log(slug, { drift, reversible });
-    if (drift > 1 || !reversible) process.exitCode = 1;
+    console.log(slug, { drift });
+    if (drift > 1) process.exitCode = 1;
     const client = await page.createCDPSession();
     for (const direction of [1, -1]) {
       await page.evaluate(() => {
