@@ -168,7 +168,7 @@ const add = (s) => { SLIDES.push(s); return s; };
 add({
   id: 'title', n: '', builds: 2, start: '0:00', clicks: ['the cable, the wall', 'the question'],
   landings: { 1: "Can Telekom copy what T-Mobile's agents did?" },
-  notes: `<p>In October, Telekom stood in front of its investors and pointed at America. At T-Mobile, software agents now do a big part of customer service, and Telekom wants the same in Europe by 2030. Where I stand: I was born in the US, and I study in Germany. So I may see Germany as the harder case. That's why every claim has a source. <b>Can Telekom copy what T-Mobile's agents did?</b></p>`,
+  notes: `<p class="keys">Telekom points at America · agents at T-Mobile · Europe by 2030 · where I stand</p><div class="seg" data-b="0"><p>In October, Telekom stood in front of its investors and pointed at America.</p><p>At T-Mobile, its American subsidiary, software agents now do a big part of customer service.</p><p>Telekom wants the same in Europe by 2030.</p><p>Where I stand: I was born in the US, and I study in Germany.</p><p>So I may see Germany as the harder case.</p><p>That's why every claim in this talk has a source.</p></div><div class="seg" data-b="1"><p>So, my question.</p><p><b>Can Telekom copy what T-Mobile's agents did?</b></p></div>`,
   draw(page, b) {
     const svg = svgOf(page);
     // the wall, drawn: 1024 x 1536. At drawing row 1028 a brick juts out to x 173;
@@ -194,11 +194,11 @@ add({
 // Two counts, two bars: each on its own hundred, because nobody published
 // whether one contains the other. Then: how many were finished isn't known.
 add({
-  id: 'number', n: 3, beat: 'The American result', builds: 3, start: '1:15',
+  id: 'number', n: 3, beat: 'The American result', builds: 3, start: '1:29',
   clicks: ['the release: 40', 'T-Mobile’s slide: 32, another count', 'finished: not published'],
   title: 'Telekom’s release says 40 percent. T-Mobile’s own slide counts 32 percent.',
   source: 'Deutsche Telekom, press release, 5 Oct 2026; T-Mobile US, AI Investor Day deck, Q2 2026. Company figures, not audited. Two separate counts on different bases; whether the 40 include the 32 isn’t published.',
-  notes: `<p>A correction to my own proposal. Telekom's press release says AI agents now handle forty percent of customer contacts in the US. I used that number. In T-Mobile's own material I couldn't find the forty. Its investor slide shows thirty-two, and it counts something narrower: only contract customers, only contacts the software serves. Served means the customer meets the software first. Whether it also finished the job, T-Mobile doesn't say. Company numbers, not audited. One in three is still a lot. <b>Telekom's release says forty percent. T-Mobile's own slide counts thirty-two percent.</b></p>`,
+  notes: `<p class="keys">my own correction · release says 40 · T-Mobile counts 32 · finished? not published</p><div class="seg" data-b="0"><p>Now the number everyone quotes.</p><p>First, a correction to my own proposal.</p><p>Telekom's press release says AI agents now handle forty percent of customer contacts in the US.</p><p>I used that number.</p></div><div class="seg" data-b="1"><p>Then I went to T-Mobile's own material, and I couldn't find the forty.</p><p>Its investor slide shows thirty-two.</p><p>And it counts something narrower: only contract customers, only contacts the software serves.</p><p>Served means the customer meets the software first.</p></div><div class="seg" data-b="2"><p>Did the software also finish the job?</p><p>T-Mobile doesn't say.</p><p>These are company numbers, not audited.</p><p>Still, one in three is a lot.</p><p><b>Telekom's release says forty percent. T-Mobile's own slide counts thirty-two percent.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -231,11 +231,11 @@ add({
 // brick in a duct that stands on the face, and laid into a channel cut into
 // the brick and plastered over (the bricks are cut where it runs).
 add({
-  id: 'walls', n: 5, beat: 'The picture', builds: 4, start: '2:36',
+  id: 'walls', n: 5, beat: 'The picture', builds: 4, start: '2:58',
   clicks: ['timber', 'repaint: the duct', 'renovate, on “cutting into the wall”', 'the cable is the agent'],
   title: 'The cable is the same. The wall decides the work.',
   source: 'NAHB 2026 (94% of new single-family homes completed in 2025 timber-framed); Destatis 2021 (about two in three residential buildings approved in 2020 brick or other masonry); DIN 18015-3. The walls picture conditions; they are not evidence.',
-  notes: `<p>My father is a civil engineer, and this picture is his. In America almost every new family home has a timber frame: the wall is hollow, so a new cable drops down inside it. In Germany it's mostly masonry, brick and block, built to stand, so a new cable means opening the wall. You can screw a duct onto the wall: quick, and the wall stays as it was. Or you cut a channel, lay the cable and plaster it over. That's slow and dusty, and afterwards the cable is part of the wall. The cable is the agent. The wall is everything already there: old systems, rules, people. The duct is repainting. Cutting in is renovating. <b>The cable is the same. The wall decides the work.</b></p>`,
+  notes: `<p class="keys">my father's picture · timber: cable drops in · brick: open the wall · duct or channel · cable = agent</p><div class="seg" data-b="0"><p>Why would the same tool need different work here?</p><p>The answer is one picture, and it's my father's. He's a civil engineer.</p><p>In America, almost every new family home has a timber frame.</p><p>The wall is hollow, so a new cable just drops down inside it.</p><p>In Germany, it's mostly masonry: brick and block, built to stand.</p><p>So a new cable means opening the wall.</p></div><div class="seg" data-b="1"><p>You have two choices.</p><p>You can screw a duct onto the wall.</p><p>That's quick, and the wall stays as it was.</p></div><div class="seg" data-b="2"><p>Or you cut a channel into the brick, lay the cable and plaster it over.</p><p>That's slow and dusty.</p><p>And afterwards, the cable is part of the wall.</p></div><div class="seg" data-b="3"><p>The cable is the agent.</p><p>The wall is everything already there: old systems, rules, people.</p><p>The duct is repainting. Cutting in is renovating.</p><p><b>The cable is the same. The wall decides the work.</b></p></div>`,
   draw(page, b) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -292,12 +292,12 @@ add({
 // Fourteen socket faces, no two alike: the ways a customer proves who they are.
 // Then three, dashed because they are planned, and the agent's plug below them.
 add({
-  id: 'simplify', n: 7, beat: 'Telekom’s own slide', builds: 2, start: '4:34',
+  id: 'simplify', n: 7, beat: 'Telekom’s own slide', builds: 2, start: '5:07',
   clicks: ['14 today', '3 planned, and the plug'],
   title: 'Simplify before automating.',
   sub: 'Telekom’s own words, from its own slide.',
   source: 'Deutsche Telekom, AI Investor Day, “From AI Adoption to AI Impact”, 5 Oct 2026. Company figures; three is a target.',
-  notes: `<p>Telekom isn't there yet. Across its European countries, a customer can prove who they are in fourteen different ways: fourteen sockets, and an agent would need a plug for each. Telekom wants three, and its own slide says why. <b>Simplify before automating.</b></p>`,
+  notes: `<p class="keys">Telekom not there yet · 14 ways to prove who you are · a plug for each · Telekom wants 3</p><div class="seg" data-b="0"><p>Now Telekom.</p><p>It isn't there yet.</p><p>Across its European countries, a customer can prove who they are in fourteen different ways.</p><p>Fourteen sockets.</p><p>And an agent would need a plug for each.</p></div><div class="seg" data-b="1"><p>Telekom wants three.</p><p>And its own slide says why.</p><p><b>Simplify before automating.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this, { titleSize: 72 });
@@ -323,12 +323,12 @@ add({
 // built in solid line, planned in dashed line. Each floor is a step and carries
 // its name; what it is measured by stands beside it.
 add({
-  id: 'steps1', n: 13, beat: 'How to address it', builds: 3, start: '9:21',
+  id: 'steps1', n: 13, beat: 'How to address it', builds: 3, start: '9:56',
   clicks: ['step 1', 'step 2', 'steps 3 and 4'],
   title: 'Measure first. Start beside the staff.',
   sub: 'Step 1 is this course’s business measure, not accuracy. The order of the eight is my hypothesis.',
   source: 'Step 1: the business measure from this course. Step 4: teams, never single people (2021 framework agreement). Bitkom 2025: 51% of firms with 20 or more staff strongly dependent on US digital technology.',
-  notes: `<p>So how would I do it? Step one: before any agent, measure what one contact costs today, and how often customers come back. Then, with the agent: how many requests it finishes for good, and at what cost. That's the business measure from this course. If it doesn't get better, the agent is the wrong tool, and Telekom stops there. Step two: sign the works agreement while the system is still on paper. Step three: keep the option to switch suppliers. About half of German firms say they depend strongly on the US. Step four: train the staff before each new key. Measure teams, never single people, and watch the load on the people who stay: they get the hardest calls. <b>Measure first. Start beside the staff.</b></p>`,
+  notes: `<p class="keys">1 measure, before any agent · 2 agreement on paper · 3 can switch suppliers · 4 train, measure teams</p><div class="seg" data-b="0"><p>So how would I do it?</p><p>Eight steps.</p><p>Step one: before any agent, measure what one contact costs today, and how often customers come back.</p><p>Then, with the agent: how many requests it finishes for good, and at what cost.</p><p>That's the business measure from this course.</p><p>If it doesn't get better, the agent is the wrong tool, and Telekom stops there.</p></div><div class="seg" data-b="1"><p>Step two: sign the works agreement while the system is still on paper.</p></div><div class="seg" data-b="2"><p>Step three: keep the option to switch suppliers.</p><p>About half of German firms say they depend strongly on the US.</p><p>Step four: train the staff before each new key.</p><p>Measure teams, never single people.</p><p>And watch the load on the people who stay: they get the hardest calls.</p><p><b>Measure first. Start beside the staff.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -362,12 +362,12 @@ add({
 // comes in from the left, lies in the open channel and runs on, hidden, under
 // the plaster. That is what step 5 is.
 add({
-  id: 'step5', n: 14, beat: 'How to address it', builds: 3, start: '10:26',
+  id: 'step5', n: 14, beat: 'How to address it', builds: 3, start: '11:03',
   clicks: ['the cut channel', 'keys need step 5', 'the cost of getting it wrong'],
   title: 'The biggest job is one customer record.',
   sub: 'Step 5: 14 ways to prove who you are become 3. Measure: callers recognised without questions.',
   source: 'Deutsche Telekom, AI Investor Day, 5 Oct 2026 (14 ways, 3 planned: company figures, 3 a target); T-Mobile US, Form 10-K 2025 and 10-Q Q3 2026 (write-off in Q3 2025).',
-  notes: `<p>Step five. Fourteen ways of proving who you are become three, and the customer data becomes usable. That's the one customer record T-Mobile built. An agent can't act on an account it can't identify. This is the channel cut into the brick. It takes years, and it can fail. In 2025 T-Mobile gave up part of a new billing system. It wrote off two hundred seventy-eight million dollars, before tax. About a twelfth of that quarter's profit. <b>The biggest job is one customer record.</b></p>`,
+  notes: `<p class="keys">14 ways become 3 · the channel in the brick · can't act, can't identify · $278 million write-off</p><div class="seg" data-b="0"><p>Step five is the channel in the brick.</p><p>Fourteen ways of proving who you are become three, and the customer data becomes usable.</p><p>That's the one customer record T-Mobile built.</p></div><div class="seg" data-b="1"><p>Every key that changes an account needs this step.</p><p>An agent can't act on an account it can't identify.</p></div><div class="seg" data-b="2"><p>It takes years, and it can fail.</p><p>In 2025, T-Mobile gave up part of a new billing system.</p><p>It wrote off two hundred seventy-eight million dollars, before tax.</p><p>About a twelfth of that quarter's profit.</p><p><b>The biggest job is one customer record.</b></p></div>`,
   draw(page, b) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -434,11 +434,11 @@ function pluggedIn(svg, cy = 740, route) {
 
 // 2 ---------------------------------------------------------------------------
 add({
-  id: 'agent', n: 2, beat: 'Why this case', builds: 2, start: '0:38',
+  id: 'agent', n: 2, beat: 'Why this case', builds: 2, start: '0:42',
   clicks: ['request and chatbot', 'the agent and its keys'],
   title: 'An agent doesn’t just answer. It acts.',
   sub: 'In this course’s terms, a transformation.',
-  notes: `<p>My short answer: Telekom should copy the slow work behind the number. Two reasons for this case: both sides publish numbers, and this software does something a chatbot doesn't. A customer writes, "Please move me to a cheaper tariff." A chatbot answers, "Here's how." An agent just does it. For that it needs keys: permission to see and change your account. <b>An agent doesn't just answer. It acts.</b></p>`,
+  notes: `<p class="keys">copy the slow work · both sides publish · chatbot answers · agent acts, needs keys</p><div class="seg" data-b="0"><p>My short answer: Telekom should copy the slow work behind the number.</p><p>Why this case?</p><p>Both sides publish numbers.</p><p>And this software does something a chatbot doesn't.</p><p>A customer writes: "Please move me to a cheaper tariff."</p><p>A chatbot answers: "Here's how."</p><p>The customer still does the work.</p></div><div class="seg" data-b="1"><p>An agent just does it. The tariff in the account changes.</p><p>For that, it needs keys: permission to see your account, and permission to change it.</p><p>In this course's terms, that makes it a transformation.</p><p><b>An agent doesn't just answer. It acts.</b></p></div>`,
   draw(page, b) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -464,11 +464,11 @@ add({
 // 4 ---------------------------------------------------------------------------
 // Two measured columns and, between them, a dashed field: nothing published.
 add({
-  id: 'contacts', n: 4, beat: 'The American result', builds: 2, start: '2:05',
+  id: 'contacts', n: 4, beat: 'The American result', builds: 2, start: '2:24',
   clicks: ['7.0, 3.1, nothing in between', 'September 2024'],
   title: 'Nobody outside can tell how much was the agents.',
   source: 'T-Mobile US, AI Investor Day deck (contacts per account, Q4 2021 and Q2 2026; T-Mobile reports a fall of more than 55%); T-Mobile US, press release, 18 Sep 2024. Company figures.',
-  notes: `<p>The second number: at the end of 2021, there were about seven contacts a year for each customer account. By the middle of this year, about three. Less than half. But the agents were only announced in September 2024, and I found nothing published in between. <b>Nobody outside can tell how much was the agents.</b></p>`,
+  notes: `<p class="keys">7 down to 3 · less than half · agents: September 2024 · nothing in between</p><div class="seg" data-b="0"><p>There's a second number, and it looks even better.</p><p>At the end of 2021, there were about seven contacts a year for each customer account.</p><p>By the middle of this year, about three.</p><p>Less than half.</p></div><div class="seg" data-b="1"><p>But the agents were only announced in September 2024.</p><p>And in between, I found nothing published.</p><p><b>Nobody outside can tell how much was the agents.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -507,11 +507,11 @@ add({
 // Before: other people's systems, dashed. Now: one system, solid, and the
 // agents' cable plugged into it from below. Then the share it reached.
 add({
-  id: 'rebuilt', n: 6, beat: 'What T-Mobile actually did', builds: 3, start: '3:43',
+  id: 'rebuilt', n: 6, beat: 'What T-Mobile actually did', builds: 3, start: '4:14',
   clicks: ['before and now', 'the agents plugged in', '78%'],
   title: 'T-Mobile rebuilt alongside its agents.',
   source: "Deutsche Telekom, AI Investor Day transcript, 5 Oct 2026 (T-Mobile's head of IT); T-Mobile US, AI Investor Day deck; Form 10-K 2025. Share of chats: company figure.",
-  notes: `<p>Look at what T-Mobile did. Their head of IT described it to investors. Before, outside contractors worked on the suppliers' systems. Now T-Mobile's own engineers work on T-Mobile's own systems. They built one customer record, one system that knows each customer, and the agents read from it. With that in place, almost eight in ten chats never reached a person. That's not the same as solved. Still, a real result. And the staff got help too: in about three of four conversations, the staff see the system's recommendations. Company figures again. <b>T-Mobile rebuilt alongside its agents.</b></p>`,
+  notes: `<p class="keys">own engineers, own systems · one customer record · 78% never reached a person · staff see suggestions</p><div class="seg" data-b="0"><p>So what did T-Mobile actually do?</p><p>Its head of IT described it to investors.</p><p>Before: outside contractors, working on the suppliers' systems.</p><p>Now: T-Mobile's own engineers, on T-Mobile's own systems.</p><p>They built one customer record: one system that knows each customer.</p></div><div class="seg" data-b="1"><p>And the agents read from it.</p></div><div class="seg" data-b="2"><p>With that in place, almost eight in ten chats never reached a person.</p><p>Never reaching a person isn't the same as solved.</p><p>But it's a real result.</p><p>And the staff got help too: in about three of four conversations, they see the system's recommendations.</p><p>Company figures again.</p><p><b>T-Mobile rebuilt alongside its agents.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -546,11 +546,11 @@ add({
 
 // 8 ---------------------------------------------------------------------------
 add({
-  id: 'walkback', n: 8, beat: 'Repainting, twice', builds: 2, start: '4:59',
+  id: 'walkback', n: 8, beat: 'Repainting, twice', builds: 2, start: '5:33',
   clicks: ['Klarna', 'Commonwealth Bank, about a month later'],
   title: 'Both took part of it back.',
   source: 'Klarna, press release, 27 Feb 2024 (700: company estimate); Entrepreneur, 9 May 2025; Information Age, Aug 2025 (Commonwealth Bank).',
-  notes: `<p>From the street, repainting looks the same for a while, and it's cheaper. But if nothing changes behind the agent, the saving usually comes from the staff. By February 2024 Klarna had stopped hiring and said its assistant did the work of seven hundred people in customer service, by its own estimate. In 2025 it was hiring people again, and it kept the assistant. Commonwealth Bank went the same way, faster. It declared forty-five jobs redundant for a voice bot, and took that back within weeks. These are only two cases. Both cost the companies money and trust. <b>Both took part of it back.</b></p>`,
+  notes: `<p class="keys">repaint looks the same · saving from the staff · Klarna: 700, hiring again · Commonwealth Bank: 45, weeks</p><div class="seg" data-b="0"><p>There is a shortcut, of course.</p><p>From the street, repainting looks the same for a while, and it's cheaper.</p><p>But if nothing changes behind the agent, the saving usually comes from the staff.</p><p>Take Klarna.</p><p>By February 2024, it had stopped hiring.</p><p>It said its assistant did the work of seven hundred people in customer service, by its own estimate.</p><p>In 2025, it was hiring people again, and it kept the assistant.</p></div><div class="seg" data-b="1"><p>Commonwealth Bank went the same way, faster.</p><p>It declared forty-five jobs redundant for a voice bot.</p><p>Within weeks, it took that back.</p><p>These are only two cases.</p><p>Both cost the companies money and trust.</p><p><b>Both took part of it back.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -586,12 +586,12 @@ add({
 
 // 9 ---------------------------------------------------------------------------
 add({
-  id: 'staff', n: 9, beat: 'First brick: the staff', builds: 1, start: '5:52',
+  id: 'staff', n: 9, beat: 'First brick: the staff', builds: 1, start: '6:30',
   clicks: ['no dismissals to 2028; about 4,000 a year'],
   title: 'First brick: no dismissals, but positions go.',
   sub: 'In adoption terms: organisation (staff, know-how), environment (rules), technology (the 14 ways in).',
   source: 'Deutsche Telekom and ver.di, agreement of May 2026 (about 60,000 employees under its collective agreements); Deutsche Telekom, HR Factbook 2025, company figures (totals added by me).',
-  notes: `<p>The harder question is what the wall looks like in Germany. Three bricks matter: the staff, the rules and the know-how. The first is the staff. This May, Telekom and the union ver.di agreed: no dismissals for business reasons until the end of 2028. People still leave, but only by agreed routes: partial retirement, early retirement, severance. From 2021 to 2025 that was about four thousand full-time positions a year, across Telekom in Germany. Sixteen every working day. <i>(pause)</i> <b>So, first brick: no dismissals, but positions go.</b> Any saving has to fit into that. I think that helps more than it hurts: the people who stay are the first ones to train. That's what renovating means to me: the agent works with them, not instead of them.</p>`,
+  notes: `<p class="keys">three bricks · ver.di: no dismissals to 2028 · about 4,000 a year · 16 every working day</p><div class="seg" data-b="0"><p>So what does the wall look like in Germany?</p><p>I see three bricks: the staff, the rules and the know-how.</p><p>The first brick is the staff.</p><p>This May, Telekom and the union ver.di agreed: no dismissals for business reasons until the end of 2028.</p><p>People still leave, but only by agreed routes: partial retirement, early retirement, severance.</p><p>From 2021 to 2025, that was about four thousand full-time positions a year, across Telekom in Germany.</p><p>Sixteen every working day.</p><p><i>(pause)</i></p><p><b>So, first brick: no dismissals, but positions go.</b></p><p>Any saving has to fit into that.</p><p>I think that helps more than it hurts.</p><p>The people who stay are the first ones to train.</p><p>That's what renovating means to me: the agent works with them, not instead of them.</p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -622,11 +622,11 @@ add({
 
 // 10 --------------------------------------------------------------------------
 add({
-  id: 'monitoring', n: 10, beat: 'Second brick: the checks', builds: 1, start: '6:58',
+  id: 'monitoring', n: 10, beat: 'Second brick: the checks', builds: 1, start: '7:34',
   clicks: ['79%'],
   title: 'Nearly four in five Germans see monitoring at work as bad.',
   source: 'European Commission, Special Eurobarometer 554, Artificial Intelligence and the future of work (asked in the EU only).',
-  notes: `<p>The second brick starts with a worry. The EU asked people about digital monitoring at work. On AI and jobs, Germans are no more worried than Americans. On being watched at work, they stand out even within the EU: only Sweden is higher. Any new system here has to answer that first. <b>Nearly four in five Germans see monitoring at work as bad.</b></p>`,
+  notes: `<p class="keys">no more worried about jobs · watched at work · only Sweden higher · answer it first</p><div class="seg" data-b="0"><p>The second brick starts with a worry.</p><p>On artificial intelligence and jobs, Germans are no more worried than Americans.</p><p>But the EU also asked about digital monitoring at work.</p><p>There, Germans stand out, even within the EU.</p><p>Only Sweden is higher.</p><p>Any new system here has to answer that first.</p><p><b>Nearly four in five Germans see monitoring at work as bad.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this, { titleWidth: 1700 });
@@ -645,11 +645,11 @@ add({
 
 // 11 --------------------------------------------------------------------------
 add({
-  id: 'checks', n: 11, beat: 'Second brick: the checks', builds: 3, start: '7:31',
+  id: 'checks', n: 11, beat: 'Second brick: the checks', builds: 3, start: '8:06',
   clicks: ['United States', 'Germany: the two rules', 'since 2021'],
   title: 'Second brick: here the checks come first.',
   source: 'BetrVG § 87(1) no. 6; AI Act Art. 50 (Reg. (EU) 2024/1689, amended by 2026/1744); Telekom framework agreement on IT systems, March 2021 (Bargmann 2022); T-Mobile US, Sep 2024. Lengths schematic.',
-  notes: `<p>German law makes every new system answer that before launch. At T-Mobile, as far as I could find, the staff had no say before launch. Here, two rules matter most. One: a system that can watch the staff needs the works council to agree before it runs. Two: since August, the AI Act says customers must be told when they talk to an AI system. And here Telekom is ahead. In 2021 it agreed a framework with its works council. Nobody is watched as a person. Results only in groups of more than five, with no names. A system inside those rules needs no new decision. <b>Second brick: here the checks come first.</b></p>`,
+  notes: `<p class="keys">US: no staff say · works council agrees first · AI Act: tell the customer · Telekom 2021: groups over five</p><div class="seg" data-b="0"><p>German law makes every new system answer that worry before launch.</p><p>At T-Mobile, as far as I could find, the staff had no say before launch.</p></div><div class="seg" data-b="1"><p>Here, two rules matter most.</p><p>One: a system that can watch the staff needs the works council to agree before it runs.</p><p>Two: since August, the AI Act says customers must be told when they talk to an AI system.</p></div><div class="seg" data-b="2"><p>And here, Telekom is ahead.</p><p>In 2021, it agreed a framework with its works council.</p><p>Nobody is watched as a person.</p><p>Results only in groups of more than five, with no names.</p><p>A system inside those rules needs no new decision.</p><p><b>Second brick: here the checks come first.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -683,11 +683,11 @@ add({
 
 // 12 --------------------------------------------------------------------------
 add({
-  id: 'knowhow', n: 12, beat: 'Third brick: know-how', builds: 2, start: '8:30',
+  id: 'knowhow', n: 12, beat: 'Third brick: know-how', builds: 2, start: '9:06',
   clicks: ['missing knowledge', 'law, data protection'],
   title: 'Third brick: missing knowledge first. The law after.',
   source: 'Federal Statistical Office (Destatis), 2025: firms with ten or more employees that considered AI and do not use it; several answers possible.',
-  notes: `<p>The third brick is know-how. The Federal Statistical Office went to the firms that had looked at these tools and didn't use them, and asked: why not? More than seven in ten said they were missing the knowledge. Legal uncertainty and data protection came after, each about six in ten. Most of those firms are much smaller than Telekom. But the order is clear. <b>Third brick: missing knowledge first. The law after.</b> You can buy a language model. You can screw it onto the wall. Without your own people who understand your systems, you can't cut it in.</p>`,
+  notes: `<p class="keys">why not use it? · 7 in 10: missing knowledge · law, data: 6 in 10 · can't cut it in alone</p><div class="seg" data-b="0"><p>The third brick is know-how.</p><p>The Federal Statistical Office went to firms that had looked at these tools and didn't use them.</p><p>It asked: why not?</p><p>More than seven in ten said they were missing the knowledge.</p></div><div class="seg" data-b="1"><p>Legal uncertainty and data protection came after, each about six in ten.</p><p>Most of those firms are much smaller than Telekom.</p><p>But the order is clear.</p><p><b>Third brick: missing knowledge first. The law after.</b></p><p>You can buy a language model.</p><p>You can screw it onto the wall.</p><p>Without your own people who understand your systems, you can't cut it in.</p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -710,12 +710,12 @@ add({
 // The building again, five floors built, then the keys: one drawn key per
 // stage, in the order they are handed over.
 add({
-  id: 'steps68', n: 15, beat: 'How to address it', builds: 3, start: '11:12',
+  id: 'steps68', n: 15, beat: 'How to address it', builds: 3, start: '11:52',
   clicks: ['step 6: keys in stages', 'steps 7 and 8', 'process model'],
   title: 'Then the keys: read first, risky changes last.',
   sub: 'Reading doesn’t have to wait for step 5. The order is my hypothesis.',
   source: 'Every new key: an annex to the works agreement (step 7).',
-  notes: `<p>But reading doesn't have to wait. Step six: first the agent only reads, for customers already logged in: show a bill, check an order. Then actions you can undo. Last, the changes a fraudster could use, like a new bank account. The customer confirms those in the app. My requirement: if the agent gets a tariff wrong, the customer undoes it in one tap, and there's always a way to a person. The system enforces each key: the model can ask, the system decides. It's how I'd give any new program access to real data: read first, then we see. Step seven: each new key becomes an annex to the works agreement, and staff and works council sign off before the agent works alone. Step eight: a named team runs it. So: <b>Then the keys: read first, risky changes last.</b></p>`,
+  notes: `<p class="keys">6 read, undo, risky last · one tap back, always a person · 7 annex, sign-off · 8 a named team · stage gate</p><div class="seg" data-b="0"><p>But reading doesn't have to wait.</p><p>Step six: the keys, in stages.</p><p>First, the agent only reads, for customers already logged in: show a bill, check an order.</p><p>Then, actions you can undo.</p><p>Last, the changes a fraudster could use, like a new bank account.</p><p>The customer confirms those in the app.</p><p>My requirement: if the agent gets a tariff wrong, the customer undoes it in one tap.</p><p>And there's always a way to a person.</p><p>The system enforces each key: the model can ask, the system decides.</p></div><div class="seg" data-b="1"><p>Step seven: each new key becomes an annex to the works agreement.</p><p>Staff and works council sign off before the agent works alone.</p><p>Step eight: a named team runs it.</p></div><div class="seg" data-b="2"><p>In process terms, each key is a stage gate.</p><p><b>Then the keys: read first, risky changes last.</b></p></div>`,
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -749,11 +749,11 @@ add({
 // 16 --------------------------------------------------------------------------
 // Three ways to be wrong, then the closing picture: the plug finally in.
 add({
-  id: 'close', n: 16, beat: 'Where this could be wrong', builds: 4, start: '12:24',
+  id: 'close', n: 16, beat: 'Where this could be wrong', builds: 4, start: '13:01',
   clicks: ['first', 'second', 'third', 'the plug in, the closing line'],
   landings: { 2: 'Three things would prove me wrong.', 3: "Telekom can't import the 32%. It can copy the slow work behind it." },
   title: 'Three things would prove me wrong.',
-  notes: `<p>Three things would prove me wrong. One: Telekom reports a German number like the thirty-two percent before its customer data is fixed. Then the record matters less than I think. Two: the service teams shrink faster than the agreed routes allow. Then the staff are leaving after all. Three: a works agreement comes months late. Then the law weighs more than I said.</p><p>(last build) I can't prove the rebuild caused T-Mobile's result. I argue it from need: an agent can't act on an account it can't identify. People often say Germany is slow. Two economists, Hall and Soskice, argue the other way: economies like Germany's are better at step-by-step innovation than at radical innovation. The agent is the transformation. The way in is step by step, with the staff. I started out thinking Germany was the harder case, and I still do. <b>Telekom can't import the 32%. It can copy the slow work behind it.</b> Thank you.</p>`,
+  notes: `<p class="keys">32% too early · teams shrink too fast · agreement months late · can't prove the cause · Hall and Soskice</p><div class="seg" data-b="0"><p>Let me end with how I could be wrong.</p><p>One: Telekom reports a German number like the thirty-two percent before its customer data is fixed.</p><p>Then the record matters less than I think.</p></div><div class="seg" data-b="1"><p>Two: the service teams shrink faster than the agreed routes allow.</p><p>Then the staff are leaving after all.</p></div><div class="seg" data-b="2"><p>Three: a works agreement comes months late.</p><p>Then the law weighs more than I said.</p><p><b>Three things would prove me wrong.</b></p></div><div class="seg" data-b="3"><p>And one limit.</p><p>I can't prove the rebuild caused T-Mobile's result.</p><p>I argue it from need: an agent can't act on an account it can't identify.</p><p>People often say Germany is slow.</p><p>Two economists, Hall and Soskice, argue the other way.</p><p>Economies like Germany's are better at step-by-step innovation than at radical innovation.</p><p>The agent is the transformation.</p><p>The way in is step by step, with the staff.</p><p>I started out thinking Germany was the harder case, and I still do.</p><p><i>(pause)</i></p><p><b>Telekom can't import the 32%. It can copy the slow work behind it.</b></p><p>Thank you.</p></div>`,
   draw(page, b) {
     const svg = svgOf(page);
     if (b < 3) {
