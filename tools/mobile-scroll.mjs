@@ -14,6 +14,28 @@ try {
     await page.setViewport(viewport);
     await page.goto(`http://localhost:${port}/${slug}/`, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1');
+    if (slug === 'other-half') {
+      // Follow a drawing through the viewport at reading pace. At screen
+      // centre it should still have half its scroll travel left.
+      const pacing = await page.evaluate(async () => {
+        const p = window.__engine.players.find(({ slot }) => {
+          const animated = slot.role === 'figure' || (slot.role === 'still' && slot.state > 0);
+          return animated && slot.handle && !slot.whole && !slot.frame.closest('details:not([open])')
+            && slot.frame.getBoundingClientRect().height > 0;
+        });
+        const rect = p.slot.frame.getBoundingClientRect();
+        const centre = scrollY + rect.top + rect.height / 2;
+        const samples = [];
+        for (const fraction of [0.7, 0.5, 0.3]) {
+          scrollTo(0, centre - innerHeight * fraction);
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          samples.push(p.pos / p.seq.length);
+        }
+        return samples;
+      });
+      console.log(slug, { pacing });
+      if (!(pacing[0] < 0.4 && Math.abs(pacing[1] - 0.5) < 0.03 && pacing[2] > 0.6)) process.exitCode = 1;
+    }
     const y = await page.evaluate(() => {
       const scene = document.querySelector('.scene:not(.is-seq)') || document.querySelector('.scene');
       return Math.round(scene.getBoundingClientRect().top + scrollY);
