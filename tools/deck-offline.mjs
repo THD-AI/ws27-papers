@@ -142,7 +142,7 @@ body.presenter #stage, body.presenter #notes { display: none !important; }
   <div id="now"><div class="frame" id="pnow"></div></div>
   <div id="side">
     <div><div class="k">Next</div><div id="next"></div></div>
-    <div><div class="k">Time, of 15:00</div><div id="time">0:00</div></div>
+    <div><div class="k">Time, of 10:00</div><div id="time">0:00</div></div>
     <div id="where"></div>
     <div class="row"><button id="bprev">Back</button><button id="bnext">Next</button><button id="breset">Restart the clock</button><button id="bwin">Open the slide window again</button><button id="bexit">End presenter mode</button></div>
   </div>
@@ -211,15 +211,16 @@ function consoleShow() {
 function startClock() { if (t0 === null && document.body.classList.contains('presenter')) t0 = Date.now(); }
 // the pace: behind only once the clock is past the NEXT slide's planned start,
 // ahead only while it hasn't reached this slide's; in between, on time
+var SLOT = 600; // the talk's slot in seconds: 10 minutes, no questions inside it
 function tick() {
   var s = t0 === null ? 0 : Math.floor((Date.now() - t0) / 1000), el = document.getElementById('time');
   el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  el.classList.toggle('late', s > 900);
+  el.classList.toggle('late', s > SLOT);
   var p = PAGES[n], w = document.getElementById('where'), k = n, j = n + 1;
   while (k > 0 && startAt(PAGES[k]) === null && PAGES[k].main) k--;
   // every build of a slide carries the slide's start: skip to the first page with another one
   while (j < PAGES.length && PAGES[j].main && (startAt(PAGES[j]) === null || PAGES[j].start === p.start)) j++;
-  var a = startAt(PAGES[k]), z = j < PAGES.length && PAGES[j].main ? startAt(PAGES[j]) : 900, late = false;
+  var a = startAt(PAGES[k]), z = j < PAGES.length && PAGES[j].main ? startAt(PAGES[j]) : SLOT, late = false;
   var txt = p.main ? 'slide ' + (p.n || 1) + ', build ' + p.build + ' of ' + p.builds : (p.n === 'end' ? 'questions' : 'backup ' + p.n);
   if (a !== null && z !== null && p.main && t0 !== null) {
     late = s > z;
