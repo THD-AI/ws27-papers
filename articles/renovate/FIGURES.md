@@ -76,7 +76,7 @@ New in draft 5:
 
 Five-second reading, steps 0 to 2: "the announcement said 40 of 100 contacts; the company's own slide says 32, and those are contacts that start with the software, not ones it finished". Steps 3 and 4: "a customer account contacted care 7 times a year in 2021 and about 3 times in 2026; the software agents arrived late in that fall".
 
-- Plate A (steps 0 to 2): 100 dots in a 10 by 10 grid, note "100 contacts from contract customers, Q2 2026".
+- Plate A (steps 0 to 2): 100 dots in a 10 by 10 grid, note "100 contacts from postpaid customers, Q2 2026".
   - Step 0: 40 dots carry a thin dashed outline, note "release: 40 handled by AI agents" (source R6-01). Nothing is filled, because this figure is not in T-Mobile's own material.
   - Step 1: 32 dots fill with the accent, note "T-Mobile's slide: 32 served by an AI agent" (R6-06). The other 8 keep the dashed outline with the note "not in T-Mobile's material".
   - Step 2: the 32 gain a bracket with the note "start with the software" and a second, empty bracket "finished by the software: not published" (R6-02).
@@ -94,7 +94,7 @@ A designed table, not a chart. Ten rows. Columns: what is counted; United States
 | # | What | United States | Germany | Why not |
 | --- | --- | --- | --- | --- |
 | 1 | Fewer contacts | more than 55% fewer contacts per account, Q4 2021 to Q2 2026 (achieved) | 50 to 55% fewer calls and chats by 2030 against 2023 (target) | achieved against target; per account against absolute |
-| 2 | Share handled by AI | about 32% of contract customers' contacts start with an AI agent, Q2 2026 | "every customer interaction … handled by AI or even assisted" | started by AI against touched by AI |
+| 2 | Share handled by AI | about 32% of postpaid customers' contacts start with an AI agent, Q2 2026 | "every customer interaction … handled by AI or even assisted" | started by AI against touched by AI |
 | 3 | Chatbot success | 78% of chats never reach a person, Q2 2026 (25% in Q2 2024) | more than a third of requests resolved immediately, 2024 | not reaching a person is not the same as resolved |
 | 4 | Volume | no absolute number published | 2.6 million calls deflected by bots, first half of 2026 (Europe column of the slide; another slide gives 2.1 million for Germany) | no American number, no German total |
 | 5 | Voice bot | 21% more handled automatically than by the old phone menu | none for Germany; 49% in Greece for one product | other country, other measure |

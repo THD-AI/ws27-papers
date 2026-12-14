@@ -215,7 +215,7 @@ add({
       T(svg, x1, y + hh + 42, base, { size: 32, fill: C.muted, anchor: 'end' });
     };
     bar(400, r, C.ink, C.faint, 'Telekom’s press release', 'of customer contacts handled by AI agents; whose, it doesn’t say', 'of 100 contacts');
-    if (b >= 1) bar(680, s, C.accent, C.field, 'T-Mobile’s own slide', 'of contract customers’ contacts, “served by an AI agent”: they start with the software', 'of 100 contract customers’ contacts');
+    if (b >= 1) bar(680, s, C.accent, C.field, 'T-Mobile’s own slide', 'of postpaid customers’ contacts, “served by an AI agent”: they start with the software', 'of 100 postpaid customers’ contacts');
     if (b >= 2) {
       const y = 680 + hh + 22;
       pth(svg, `M${X(0)} ${y} L${X(0)} ${y + 18} L${X(s)} ${y + 18} L${X(s)} ${y}`, { stroke: C.ink, 'stroke-width': 2.5, 'stroke-dasharray': '10 8' });

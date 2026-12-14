@@ -1,15 +1,15 @@
 ---
 title: Renovate, don't repaint
-deck: I wanted to know whether Deutsche Telekom can do in Germany what T-Mobile has done in America, where an AI agent now answers first in a third of contract customers' contacts. It can't import the number. T-Mobile rebuilt its systems alongside its agents, and Telekom would have to do that rebuilding in brick, with its staff still in the house.
+deck: I wanted to know whether Deutsche Telekom can do in Germany what T-Mobile has done in America, where an AI agent now answers first in a third of postpaid customers' contacts. It can't import the number. T-Mobile rebuilt its systems alongside its agents, and Telekom would have to do that rebuilding in brick, with its staff still in the house.
 author: Alexander Rudaev
 context: Innovation Management for AI · TH Deggendorf · winter semester 2026/27
 status: Draft for review, 17 November 2026
 accent: renovate
 hero: house
-summary: T-Mobile's AI agents now meet a third of its contract customers' contacts. Why Deutsche Telekom can't bolt that onto Germany, and what to rebuild first.
+summary: T-Mobile's AI agents now meet a third of its postpaid customers' contacts. Why Deutsche Telekom can't bolt that onto Germany, and what to rebuild first.
 date: 2026-11-17
 keywords: AI agents, customer service, Deutsche Telekom, T-Mobile, innovation management, works council, AI Act
-card_alt: Card with the title Renovate, don't repaint, a cable cut into a plastered brick wall and plastered over in green, and the figure 32 of 100 T-Mobile contract customers' contacts served by an AI agent.
+card_alt: Card with the title Renovate, don't repaint, a cable cut into a plastered brick wall and plastered over in green, and the figure 32 of 100 T-Mobile postpaid customers' contacts served by an AI agent.
 seo_title: Renovate, don't repaint: AI agents at Telekom
 ---
 
@@ -72,7 +72,7 @@ Everything public about T-Mobile's result comes from T-Mobile: its slides at Deu
 **The 40%.** Deutsche Telekom's release says AI agents "now handle 40 percent of customer contacts" in the United States. I couldn't find that figure in T-Mobile's own material. {{R6-01 R6-06}} That matters, because this is the result Telekom holds up for Europe.
 
 @step 1
-T-Mobile's customer-care slide gives 32%, and it says what it counts: contacts from contract customers that were "served by an AI agent" in the second quarter of 2026. {{R6-06}} That one I could check.
+T-Mobile's customer-care slide gives 32%, and it says what it counts: contacts from postpaid customers that were "served by an AI agent" in the second quarter of 2026. {{R6-06}} That one I could check.
 
 @step 2
 These are contacts where the customer meets the software "from the beginning", in the words of T-Mobile's head of IT. {{R6-02}} How many of them the software finished, no public source says.
@@ -85,7 +85,7 @@ The agent platform was announced in September 2024, almost three years after the
 
 :::
 
-So the honest version is smaller than the headline: about a third of contract customers' contacts start with software, and contacts per account fell by more than half between late 2021 and mid-2026, a period that includes the rewiring. It's still a large change, and the one Telekom wants to copy.
+So the honest version is smaller than the headline: about a third of postpaid customers' contacts start with software, and contacts per account fell by more than half between late 2021 and mid-2026, a period that includes the rewiring. It's still a large change, and the one Telekom wants to copy.
 
 Can Germany be measured against it? Not from outside. I put every American figure next to the nearest German one and got ten pairs, and in none of them do the two sides fully count the same thing over the same period. {{R6-06 R6-16 R6-03}} The full table is in the appendix.
 
@@ -194,7 +194,7 @@ The difference in the law is simple to state: in America the checks on a system 
 
 @step 0
 @where United States · T-Mobile US
-At T-Mobile the checks came after. In T-Mobile's public material I found no check by staff before launch, though that doesn't prove there was none. T-Mobile announced its agent platform in September 2024, and about 21 months later a third of contract customers' contacts started with it. A works council in the German sense doesn't exist there: a staff body that T-Mobile had set up itself was ordered dissolved, and a federal appeals court upheld that in January 2024. Other checks come later, as lawsuits and state rules. {{R6-08 R6-06 R11-36 R11-37 R11-41 R11-43}} No staff check that I could find; every check I found comes after launch.
+At T-Mobile the checks came after. In T-Mobile's public material I found no check by staff before launch, though that doesn't prove there was none. T-Mobile announced its agent platform in September 2024, and about 21 months later a third of postpaid customers' contacts started with it. A works council in the German sense doesn't exist there: a staff body that T-Mobile had set up itself was ordered dissolved, and a federal appeals court upheld that in January 2024. Other checks come later, as lawsuits and state rules. {{R6-08 R6-06 R11-36 R11-37 R11-41 R11-43}} No staff check that I could find; every check I found comes after launch.
 
 @step 1
 @where Germany · Deutsche Telekom

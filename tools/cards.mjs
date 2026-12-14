@@ -118,7 +118,7 @@ ${wallCrop(wall, 1.0)}
 <p class="case">Why Deutsche Telekom can’t bolt <span class="nw">T-Mobile’s</span> AI agents onto Germany</p>
 <p class="by"><b>${esc(fm.author)}</b></p>
 <div class="num"><p class="big">${num.value} <span>of ${num.total}</span></p>
-<p class="lab">contract customers’ contacts at <span class="nw">T-Mobile</span> were served by an AI agent</p>
+<p class="lab">postpaid customers’ contacts at <span class="nw">T-Mobile</span> were served by an AI agent</p>
 <p class="src">company figure, Q2 2026</p></div>`);
 }
 
