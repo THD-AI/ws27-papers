@@ -8,7 +8,7 @@
   "plateA": {
     "total": {
       "value": 100,
-      "note": "[[{v}]] contacts from contract customers, Q2 2026",
+      "note": "[[{v}]] contacts from postpaid customers, Q2 2026",
       "source": "R6-06"
     },
     "release": {
