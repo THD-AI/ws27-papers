@@ -114,6 +114,14 @@ The aim is every reader at 8 or more and a median near 9. Seven is acceptable wh
 - **A reader who can drive the live page finds what stills can't: resize, rotation, flicks.** The third motion round passed every sheet and every timing run, yet a QA reader with puppeteer on the live page found that resizing a window mid-step set the figure, then scrolled again and replayed it; that turning a phone landed one passage early; that tablets held upright got no scroll telling at all, against the spec; and that a fast flick jumped to the second-last step. Each web round now has one reader who resizes, turns and flicks the live page, not only reads it.
 - **Timing is judged in seconds per transition.** `tools/timing.mjs` gives each step's real duration and when it completes against the reading of its passage; a motion editor reads those numbers and returns a retime table (figure, step, now, should be, why) that the figure builders apply. Pixels of scroll and frame sheets alone don't say whether a change is a flash, a build or a wait.
 - **A web fix creates the next complaint.** Readers judge the experience as it is, so each fix needs a fresh look on all six devices, not only the one where the complaint came from.
+- **A merge does not deploy.** The site is the `gh-pages` branch, and each push replaces all of it. So a deploy runs every step from an up-to-date `main`, not only the step for the part that changed:
+  - `node lib/build.mjs`, then `node tools/deck-offline.mjs renovate --site`, `node tools/qtalk-site.mjs --site` (without it the Quantum talk drops off the site) and `node tools/talk-card.mjs`;
+  - add an empty `dist/.nojekyll`, which the build doesn't write but the site has always carried;
+  - compare `dist/` with the current `gh-pages` tree, so only the files meant to change differ;
+  - copy `dist/` into a fresh repository, commit it as `site: main <sha> (<what changed>)`, and force-push it to `gh-pages`.
+
+  Pages takes 25–45 s; then check the live pages, `/other-half/talk/` included. Learned in the postpaid wording fix of 14 December (#49).
+- **`tools/cards.mjs` rewrites every card.** It re-renders all the cards and the icons, and the bytes change even where nothing did. Keep the card you meant to change, restore the rest (`git checkout -- articles/other-half/art/card.png lib/site/card.png lib/site/favicon.svg`), then rebuild. Learned in the same fix.
 
 ## Tools
 
