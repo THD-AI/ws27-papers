@@ -39,13 +39,7 @@ Not checked: no person other than the author has read either article. The drawin
 
 ## Publishing
 
-The site is the `gh-pages` branch, built from `dist/`:
-
-1. `node lib/build.mjs` builds both articles into `dist/`.
-2. `node tools/deck-offline.mjs renovate --site` adds the talk as `dist/renovate/talk/` (one file, fonts and drawings embedded, not indexed). Run it after the build, which rewrites `dist/renovate/`.
-   `node tools/qtalk-site.mjs --site` adds the Quantum talk (18 pages, `talks/quantum/v6/`) as `dist/other-half/talk/` the same way.
-   `node tools/talk-card.mjs` then gives both talk pages their link preview: a card from the talk's title page and the Open Graph tags.
-3. Copy `dist/` into a fresh repository and force-push it to `gh-pages`.
+The site is the `gh-pages` branch, built from `dist/`, and a merge into `main` doesn't deploy it. The steps are in [PLAYBOOK.md](PLAYBOOK.md#what-the-first-run-taught), under "A merge does not deploy".
 
 The talk page: right or space for the next page, left for back, N for the speaker notes, F for full screen. In full screen (F, F11 or a window the size of the screen) the notes are hidden.
 

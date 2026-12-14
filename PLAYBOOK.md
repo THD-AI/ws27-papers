@@ -121,7 +121,7 @@ The aim is every reader at 8 or more and a median near 9. Seven is acceptable wh
   - copy `dist/` into a fresh repository, commit it as `site: main <sha> (<what changed>)`, and force-push it to `gh-pages`.
 
   Pages takes 25–45 s; then check the live pages, `/other-half/talk/` included. Learned in the postpaid wording fix of 14 December (#49).
-- **`tools/cards.mjs` rewrites every card.** It re-renders all the cards and the icons, and the bytes change even where nothing did. Keep the card you meant to change, restore the rest (`git checkout -- articles/other-half/art/card.png lib/site/card.png lib/site/favicon.svg`), then rebuild. Learned in the same fix.
+- **`tools/cards.mjs` rewrites every card.** It re-renders all the cards and the icons, and the bytes change even where nothing did. Keep the card you meant to change, restore the rest (`git checkout -- articles/other-half/art/card.png lib/site/card.png lib/site/favicon.svg`), then rebuild. Learned in the postpaid wording fix of 14 December (#49).
 
 ## Tools
 
