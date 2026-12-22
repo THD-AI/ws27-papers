@@ -458,97 +458,104 @@ build('p13', 3, (pid, st) => {
 }
 
 // ================= THE BLOCK "Who writes the reader?" (?deck=rhyme only)
-// Ink only: grey is "writes only", ink "writes and runs it", dashed is Qiskit,
-// on the ladder and in the chart after it.
 const study = RHYME ? await (await fetch('study.json')).json() : null;
-const WAY = { without: { fill: QUIET }, with: { fill: INK } };
 
-// ---------------- the help ladder (sequence, as page 8; builds rungs, both ways, the baseline)
-if (RHYME) build('w1', 3, (pid, st) => {
-  const svg = slide(pid, 'Who writes the reader?', 'our own study · Rhyme is RhymeQ’s language, docs.rhymeq.com', 'writer',
-    { sub: 'Coding agents write small quantum programs in Rhyme, a new language. Each rung shows more of it.' });
-  const base = 540, X = (i) => 440 + i * 255, qx = 1740;
-  // one sheet of help, standing on the line; the shorter its lines, the less it says
-  const sheet = (x, h, w, full) => {
-    rect(svg, x - w / 2, base - h, w, h, { fill: PAPER, stroke: INK, 'stroke-width': 3 });
-    for (let y = base - h + 24, k = 0; y < base - 12; y += 20, k++) line(svg, x - w / 2 + 16, y, x - w / 2 + 16 + (w - 32) * (full ? (k % 4 === 3 ? 0.6 : 1) : 0.5), y, { stroke: QUIET, 'stroke-width': 4 });
-  };
-  const HELP = [
-    () => {},
-    (x) => sheet(x, 90, 110, false),
-    (x) => sheet(x, 170, 110, true),
-    (x) => { sheet(x - 48, 170, 84, true); sheet(x + 48, 170, 84, true); },
-    (x) => { for (const d of [-66, -22, 22, 66]) sheet(x + d, 230, 84, true); },
-  ];
-  line(svg, 330, base, 1570, base, { stroke: INK, 'stroke-width': 3 });
-  T(svg, 80, base - 34, 'what the', { ...LAB, weight: 500 });
-  T(svg, 80, base + 6, 'agent sees', { ...LAB, weight: 500 });
-  study.rungs.forEach((r, i) => {
-    HELP[i](X(i));
-    r.label.forEach((t, k) => T(svg, X(i), base + 52 + k * 40, t, { ...LAB, anchor: 'middle' }));
+// a sheet of the language: what the agent sees is in ink, the rest covered
+function sheet(svg, x, y, w, h, seen, big) {
+  rect(svg, x, y, w, h, { fill: PAPER, stroke: INK, 'stroke-width': big ? 3 : 2 });
+  const cut = x + w * seen;
+  if (big) [[92, 40, 120, 58], [58, 128, 34, 76], [110, 66, 92]].forEach((row, r) => {
+    let u = x + 26;
+    for (const l of row) { line(svg, u, y + 27 + r * 24, u + l, y + 27 + r * 24, { stroke: INK, 'stroke-width': 7 }); u += l + 16; }
   });
-  const mark = (x, y, way, on) => (on ? rect(svg, x - 24, y - 24, 48, 48, { rx: 4, ...WAY[way] }) : T(svg, x, y + 11, '–', { ...LAB, anchor: 'middle', fill: MUTED }));
-  const ways = [['without', 726, 'writes only', null], ['with', 836, 'writes, runs,', 'fixes']];
-  if (st >= 2) for (const [way, y, a, b] of ways) {
-    T(svg, 80, y + (b ? -8 : 12), a, { ...LAB, weight: 500 });
-    if (b) T(svg, 80, y + 32, b, { ...LAB, weight: 500 });
-    study.rungs.forEach((r, i) => mark(X(i), y, way, r[way]));
-  }
-  if (st >= 2) T(svg, 330, 930, `The same tasks on every rung. “Runs” means up to ${study.runs_allowed} tries before handing in.`, { ...CAP, size: 30 });
-  if (st >= 3) {
-    line(svg, 1605, 270, 1605, 880, { stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '12 9' });
-    line(svg, 1650, base, 1830, base, { stroke: INK, 'stroke-width': 3 });
-    T(svg, qx, 330, 'the baseline:', { ...LAB, anchor: 'middle' });
-    T(svg, qx, 382, 'Qiskit', { ...LAB, size: 44, weight: 600, anchor: 'middle' });
-    T(svg, qx, 422, 'well known', { ...CAP, size: 28, anchor: 'middle' });
-    T(svg, qx, base + 52, 'nothing', { ...LAB, anchor: 'middle' });
-    for (const [way, y] of ways) mark(qx, y, way, study.baseline[way]);
-  }
-});
+  else if (seen) line(svg, x + 6, y + h / 2, cut - 6, y + h / 2, { stroke: INK, 'stroke-width': 5, 'stroke-dasharray': '22 7' });
+  if (seen < 1) rect(svg, cut, y, x + w - cut, h, { fill: '#C9CED7', stroke: INK, 'stroke-width': big ? 3 : 2 });
+  return cut;
+}
+
+// ---------------- the reader, half written: page 3's machine with its middle opened
+// (sequence, one picture: the writer at work, and what it was shown)
+if (RHYME) {
+  const svg = slide('w1', 'Who writes the reader?', 'our own study · Rhyme is RhymeQ’s language, docs.rhymeq.com · the program here is in plain words', 'writer',
+    { sub: 'It is a program. We test agents on small quantum programs first, in a language they have hardly seen.' });
+  const cy = 450, bx = 560, bw = 800;
+  // in: the frame of hints from page 3; out: the fix the program has to find
+  const grid = (cx) => deckGrid(svg, { checks: lat.checks, d: 3, cx, cy, pitch: 110, qr: 18 });
+  const G = grid(260), H = grid(1660);
+  for (const id of lat.walk[0].fired) G.tiles[id].setFired(1);
+  for (const [q, letter] of Object.entries(lat.walk[0].errors)) guess(svg, ...H.pos(+q), 30, letter);
+  T(svg, 260, 692, 'the hints', { ...LAB, size: 40, weight: 500, anchor: 'middle', fill: AMBER });
+  T(svg, 1660, 692, 'the fix', { ...LAB, size: 40, weight: 500, anchor: 'middle', fill: BLUE });
+  arrow(svg, 450, cy, 535, cy);
+  arrow(svg, 1385, cy, 1470, cy, BLUE);
+  // the reader, open: its program, being typed
+  rect(svg, bx, 272, bw, 366, { rx: 14, fill: BLUE_T, stroke: BLUE, 'stroke-width': 4 });
+  const y0 = 346, lh = 80, y = y0 + 3 * lh;
+  let end;
+  ['for every frame:', 'see which checks fired', 'find the likeliest error', 'se'].forEach((t, i) => {
+    end = T(svg, bx + 50 + (i ? 58 : 0), y0 + i * lh, t, { family: 'mono', size: 42, fill: BLUE });
+  });
+  const x = end.right + 5;
+  rect(svg, x, y - 44, 6, 62, { fill: INK });
+  rect(svg, x, y - 44, 236, 52, { fill: INK });
+  T(svg, x + 121, y - 8, 'coding agent', { family: 'sans', size: 32, weight: 600, fill: PAPER, anchor: 'middle' });
+  // what the agent is shown of the language, and the edge we move
+  const sx = 440, sw = 1400, sy = 780, sh = 104;
+  T(svg, 80, sy + 42, 'how much of Rhyme', { ...LAB, size: 36, weight: 500 });
+  T(svg, 80, sy + 88, 'we let it see', { ...LAB, size: 36, weight: 500 });
+  const cut = sheet(svg, sx, sy, sw, sh, 0.29, true);
+  T(svg, (cut + sx + sw) / 2, sy + 66, 'hidden from it', { ...LAB, size: 40, anchor: 'middle' });
+  line(svg, cut, sy - 14, cut, sy + sh + 14, { stroke: INK, 'stroke-width': 8 });
+  arrow(svg, cut, sy + sh + 36, cut - 80, sy + sh + 36); arrow(svg, cut, sy + sh + 36, cut + 80, sy + sh + 36);
+  arrow(svg, x + 50, sy - 14, x + 50, y + 22);
+  T(svg, sx, sy + sh + 46, 'nothing', { ...CAP, size: 30 });
+  T(svg, sx + sw, sy + sh + 46, 'all its public docs', { ...CAP, size: 30, anchor: 'end' });
+}
 
 // ---------------- the results, rung by rung (sequence, as page 13; builds the second bar)
 // window.RESULTS comes from tools/qtalk-site.mjs --results; it is never in this
 // repository. Without it the page is a labelled placeholder with no values in it.
 if (RHYME) build('w2', 2, (pid, st) => {
-  const R = window.RESULTS || null, rate = (c) => (R && R.cells[c] ? R.cells[c].passed / R.cells[c].ran : null);
+  const R = window.RESULTS || null, WAY = { without: QUIET, with: INK };
+  const rate = (c) => (R && R.cells[c] ? R.cells[c].passed / R.cells[c].ran : null);
   const pct = (c) => Math.round(100 * R.cells[c].passed / R.cells[c].ran) + '%';
-  const svg = slide(pid, '[The claim, written from the numbers]',
-    R ? `our own study · ${R.runs} runs · ${R.agents.join(', ')}` : 'our own study', 'writer',
-    { sub: 'Share of tasks passed on each rung of help. Dashed line: the same tasks in Qiskit.' });
-  const x0 = 520, k = 1100, h = 40, y0 = 290, step = 112, y1 = y0 + 5 * step - 16;
+  const per = R ? [...new Set(Object.values(R.cells).map((c) => c.ran))].sort((a, b) => a - b) : [];
+  const svg = slide(pid, (R && R.claim) || '[The claim, written from the numbers]',
+    R ? `our own study · ${per.length > 1 ? per[0] + '–' + per.at(-1) : per[0]} runs per bar · agents: ${R.agents.join(', ')}` : 'our own study', 'writer',
+    { sub: 'Small quantum programs that gave the right answer, by how much of Rhyme the agent saw.' });
+  const x0 = 640, k = 1000, h = 42, y0 = 280, step = 116, y1 = y0 + 5 * step - 20;
   const ways = st >= 2 ? ['without', 'with'] : ['without'];
+  // the same tasks in Qiskit, tested the same way as the black bars
+  const q = st >= 2 ? rate(study.baseline.with) : null;
+  if (q !== null) {
+    line(svg, x0 + q * k, y0 - 12, x0 + q * k, y1 + 10, { stroke: INK, 'stroke-width': 4, 'stroke-dasharray': '12 9' });
+    T(svg, 1840, y1 + 46, `the same in Qiskit, a well-known language: ${pct(study.baseline.with)}`, { ...LAB, size: 30, anchor: 'end' });
+  }
   study.rungs.forEach((r, i) => {
     const y = y0 + i * step;
-    T(svg, 80, y + 52, r.label.join(' '), { ...LAB, size: 34, weight: 500 });
-    ways.filter((w) => r[w]).forEach((w) => {
-      const yy = y + (w === 'with' ? h + 6 : 0), v = rate(r[w]);
+    T(svg, 80, y + 36, r.label, { ...LAB, size: 36, weight: 500 });
+    sheet(svg, 80, y + 56, 440, 26, r.seen);
+    ways.forEach((w) => {
+      const yy = y + (w === 'with' ? h + 4 : 0), v = r[w] ? rate(r[w]) : null;
+      if (!r[w]) { T(svg, x0 + 20, yy + 31, 'not measured', { ...CAP, size: 28 }); return; }
       // no value yet: an empty dashed bar, every one the same length
-      if (v === null) { rect(svg, x0, yy, k * 0.5, h, { rx: 4, fill: 'none', stroke: WAY[w].fill, 'stroke-width': 3, 'stroke-dasharray': '10 8' }); return; }
-      hbar(svg, x0, yy, v * k, h, WAY[w]);
-      // the number at the bar's foot, where no Qiskit line comes near; beside a bar too short for it
-      const inside = v * k > 110;
-      T(svg, inside ? x0 + 16 : x0 + v * k + 16, yy + 32, pct(r[w]), { ...BIG, size: 34, fill: inside ? PAPER : INK });
+      if (v === null) { rect(svg, x0, yy, k * 0.5, h, { rx: 4, fill: 'none', stroke: WAY[w], 'stroke-width': 3, 'stroke-dasharray': '10 8' }); return; }
+      hbar(svg, x0, yy, v * k, h, { fill: WAY[w] });
+      const nx = x0 + v * k + 24;
+      rect(svg, nx - 10, yy, 100, h, { fill: PAPER });
+      const b = T(svg, nx, yy + 36, pct(r[w]), { ...BIG, size: 42, fill: w === 'with' ? INK : MUTED });
+      if (R.ring === r[w]) penRing(svg, b.x + b.w / 2, yy + h / 2, 78, 36, { stroke: BLUE, width: PEN + 1, seed: 11, start: 0.6 });
     });
   });
-  line(svg, x0, y0 - 16, x0, y1, { stroke: INK, 'stroke-width': 2 });
-  // Qiskit: one line for each way of working, in that way's ink; names above and below, so they never meet
-  for (const w of ways) {
-    const v = rate(study.baseline[w]);
-    if (v === null) continue;
-    line(svg, x0 + v * k, y0 - 16, x0 + v * k, y1, { stroke: WAY[w].fill, 'stroke-width': 4, 'stroke-dasharray': '12 9' });
-    T(svg, x0 + v * k, w === 'with' ? y1 + 36 : y0 - 26, `Qiskit, ${w === 'with' ? 'runs' : 'writes only'}: ${pct(study.baseline[w])}`, { ...CAP, size: 26, anchor: 'middle', fill: w === 'with' ? INK : MUTED });
-  }
-  rect(svg, x0, 916, 32, 32, { rx: 4, ...WAY.without });
-  T(svg, x0 + 46, 942, 'writes only', { ...LAB, size: 30 });
-  if (st >= 2) { rect(svg, x0 + 260, 916, 32, 32, { rx: 4, ...WAY.with }); T(svg, x0 + 306, 942, 'writes, runs, fixes', { ...LAB, size: 30 }); }
+  line(svg, x0, y0 - 12, x0, y1 + 10, { stroke: INK, 'stroke-width': 2 });
+  rect(svg, x0, 934, 32, 32, { rx: 4, fill: QUIET });
+  T(svg, x0 + 46, 961, 'handed in untested', { ...LAB, size: 30 });
+  if (st >= 2) { rect(svg, x0 + 360, 934, 32, 32, { rx: 4, fill: INK }); T(svg, x0 + 406, 961, `after up to ${study.runs_allowed} test runs`, { ...LAB, size: 30 }); }
   // what this page is not yet
-  const stamp = !R ? ['PLACEHOLDER', 'No results yet: the bars and', 'the Qiskit line come with them.', 470]
-    : R.pilot ? ['PILOT', 'One attempt per cell: it checks', 'the harness and is no result.', 890] : null;
+  const stamp = !R ? 'PLACEHOLDER: no results yet' : R.pilot ? 'PILOT: one attempt per cell, no result' : null;
   if (stamp) {
-    const [name, a, b, y] = stamp, x = y > 800 ? 1130 : 1290;
-    rect(svg, x, y, y > 800 ? 710 : 550, y > 800 ? 110 : 190, { rx: 8, fill: PAPER, stroke: INK, 'stroke-width': 4 });
-    T(svg, x + 34, y + (y > 800 ? 70 : 58), name, { ...BIG, size: 44, weight: 600 });
-    for (const [t, dy] of [[a, 0], [b, 40]]) T(svg, x + (y > 800 ? 220 : 34), y + (y > 800 ? 48 : 114) + dy, t, { ...LAB, size: 30 });
+    const b = T(svg, 1840, 60, stamp, { ...BIG, size: 34, weight: 600, anchor: 'end' });
+    rect(svg, b.x - 18, 20, b.w + 36, 58, { rx: 6, fill: 'none', stroke: INK, 'stroke-width': 4 });
   }
 });
 
@@ -567,7 +574,7 @@ if (RHYME) build('w2', 2, (pid, st) => {
   item(xs[1], '2', ['Small grids,', 'simulated noise'], ['Distance 3 and 5, the same', 'noise on every operation.', 'About larger grids, nothing.'], false);
   item(xs[2], '3', ['Real recordings:', 'untested'], ['Every run of ours is a', 'simulation. The real chip', 'is the test still open.'], true);
   T(svg, xs[2] + 40, 820, 'the next step', { size: 34, family: 'sans', weight: 600, fill: BLUE });
-  if (RHYME) item(xs[3], '4', ['The agents:', 'a small study'], ['One agent family, small', 'tasks, public docs only,', 'few runs per cell.'], false);
+  if (RHYME) item(xs[3], '4', ['The agents:', 'a small study'], ['One agent family, few runs,', 'small programs. About', 'whole decoders, nothing.'], false);
 }
 
 // ---------------- 17: the reading (page 1's scene, resolved: the film runs into the reader)

@@ -23,9 +23,9 @@ What the slides no longer say, so the speakers do. One field term per page, said
 | p16 | The goal is one answer per round, in time. | real-time decoding |
 | p17 | The open question, then questions. | |
 | m1+ | The pen note, "someone writes this": the decoder is a program, and somebody has to write it. Said once here, answered on page {w1}. | |
-| w1 | The reader is software. On new hardware someone writes it in a new language, and more and more often that someone is a coding agent. Rhyme is new, so the agent has seen little or none of it: it knows what we show it. Five rungs of help, each without and with running the code; with nothing to go on, only without. Qiskit, which the agents know from training, is the baseline. The tasks are small programs, not decoders yet. | in-context learning |
+| w1 | The reader is a program. For every frame it looks at the checks that fired, finds the likeliest error and sends the fix. Somebody has to write it, and more and more often that somebody is a coding agent. New hardware can bring a new language: this one is Rhyme, and the agent has hardly seen it. So we cover the language and uncover a little at a time: from nothing, through the function signatures and the reference, to all its public documentation. What it writes for us are small programs, not a whole decoder yet. | in-context learning |
 | w2 | (Placeholder: written with the claim, from the results.) | pass rate |
-| p15+ | The study: one agent family, small tasks, the public documentation, few runs per cell. It says nothing about other agents or about large programs. | |
+| p15+ | The study: one agent family, small tasks, few runs of each. It says nothing about other agents, or about a whole decoder. | |
 | p16+ | The note from page {m1}, answered: and someone has to write it. | |
 | p17+ | Two open questions, one about the reader and one about its writer. | |
 | b11 | An exact task has one right answer, so every shot must give it. The others have a spread; the distance is half the sum of the differences. For Grover's search over 8 values, two rounds is right; one or three miss the limit. | total variation distance |
