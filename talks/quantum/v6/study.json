@@ -1,0 +1,14 @@
+{
+  "about": "The setup of the study on the block's pages: what the agents saw and how a program passed. No results.",
+  "shots": 4000,
+  "tvd_max": 0.05,
+  "runs_allowed": 5,
+  "rungs": [
+    { "label": ["nothing"], "without": "R0", "with": null },
+    { "label": ["function", "signatures"], "without": "RS0", "with": "RS2" },
+    { "label": ["language", "reference"], "without": "RL0", "with": "RL2" },
+    { "label": ["reference", "and tutorials"], "without": "RT0", "with": "RT2" },
+    { "label": ["docs server", "to search"], "without": "RM0", "with": "RM2" }
+  ],
+  "baseline": { "label": ["Qiskit"], "without": "Q0", "with": "Q2" }
+}

@@ -1,6 +1,6 @@
 # Speaker notes
 
-What the slides no longer say, so the speakers do. One field term per page, said once, out loud. Each row belongs to the page with that id in `index.html`; `{p9}` in a note becomes that page’s number.
+What the slides no longer say, so the speakers do. One field term per page, said once, out loud. Each row belongs to the page with that id in `index.html`; `{p9}` in a note becomes that page’s number. Rows marked `+` are said only in the deck with the block “Who writes the reader?”, after the page's own row; `w1` and `b11` exist only there.
 
 | Page | Say | The field's word |
 |---|---|---|
@@ -22,3 +22,9 @@ What the slides no longer say, so the speakers do. One field term per page, said
 | p15 | Distance 3 and 5, the same noise on every operation. | circuit-level noise |
 | p16 | The goal is one answer per round, in time. | real-time decoding |
 | p17 | The open question, then questions. | |
+| m1+ | The pen note, "someone writes this": the decoder is a program, and somebody has to write it. Said once here, answered on page {w1}. | |
+| w1 | The reader is software. On new hardware someone writes it in a new language, and more and more often that someone is a coding agent. Rhyme is new, so the agent has seen little or none of it: it knows what we show it. Five rungs of help, each without and with running the code; with nothing to go on, only without. Qiskit, which the agents know from training, is the baseline. The tasks are small programs, not decoders yet. | in-context learning |
+| p15+ | The study: one agent family, small tasks, the public documentation, few runs per cell. It says nothing about other agents or about large programs. | |
+| p16+ | The note from page {m1}, answered: and someone has to write it. | |
+| p17+ | Two open questions, one about the reader and one about its writer. | |
+| b11 | An exact task has one right answer, so every shot must give it. The others have a spread; the distance is half the sum of the differences. For Grover's search over 8 values, two rounds is right; one or three miss the limit. | total variation distance |
