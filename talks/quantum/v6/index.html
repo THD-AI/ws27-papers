@@ -510,7 +510,7 @@ if (RHYME) {
 if (RHYME) {
   const R = window.RESULTS || null, SRC = 'our own study · Rhyme: RhymeQ, docs.rhymeq.com · pages drawn, not to scale';
   const svg = slide('w2', (R && R.claim) || 'How much does a coding agent need to see?', SRC, [],
-    { sub: R ? 'One square, one program, the tasks always in the same order. Filled: the right answer.' : 'We start small: short programs in Rhyme, a new quantum language, uncovered step by step.' });
+    { sub: R ? 'One square, one program. Filled: the right answer. Empty: a wrong one, or none.' : 'We start small: short programs in Rhyme, a new quantum language, its docs uncovered step by step.' });
   if (!R) {
     study.rungs.forEach((r, i) => {
       const cx = 260 + i * 350;
