@@ -4,11 +4,17 @@
 // to present from and the talk's page on the site (dist/other-half/talk/).
 // Right, Space or a click: next. Left: back. Home, End. N: speaker notes.
 // F: full screen. Ctrl+P: every page, one per sheet, at 13.333 x 7.5 in.
-//   node tools/qtalk-site.mjs [--site]
+//   node tools/qtalk-site.mjs [--site [rhyme]] [--results <results.csv>]
+// Writes quantum-talk.html (today's talk) and quantum-talk-rhyme.html (with the
+// block "Who writes the reader?"). --site publishes the first, --site rhyme the second.
+// --results: the study's table, one row per run (cond, agent, task, attempt,
+// status, passed), for the page after the ladder in quantum-talk-rhyme.html.
+// It stays outside this repository; without it that page is a placeholder.
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { startServer } from './serve.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,6 +47,37 @@ fontCss += `@font-face { font-family: 'Excalifont'; src: url(data:font/woff2;bas
 const img = (f) => `data:image/png;base64,${readFileSync(join(DECK, f)).toString('base64')}`;
 const IMAGES = { 'heap.png': img('heap.png'), 'read.png': img('read.png') };
 
+// The study's results, counted per condition: a run counts once its agent ran,
+// and passes when the scorer said so. Rehearsal rows (the stub) are left out.
+const ri = process.argv.indexOf('--results');
+const RESULTS = ri > 0 ? readResults(resolve(process.argv[ri + 1] || '')) : null;
+
+function readResults(file) {
+  // unpublished numbers: a file inside this public repository, or any checkout of it, is refused
+  const repo = (dir) => { try { return resolve(dir, execFileSync('git', ['-C', dir, 'rev-parse', '--git-common-dir'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()); } catch { return null; } };
+  if (repo(dirname(file)) === repo(ROOT)) throw new Error('--results: keep the results file outside this public repository');
+  const [head, ...rows] = csv(readFileSync(file, 'utf8'));
+  for (const f of ['cond', 'agent', 'task', 'attempt', 'status', 'passed']) if (!head.includes(f)) throw new Error(`--results: no column "${f}"`);
+  const runs = rows.map((r) => Object.fromEntries(head.map((f, i) => [f, r[i]]))).filter((r) => r.status === 'ran' && r.agent !== 'stub');
+  if (!runs.length) throw new Error('--results: no finished run in it');
+  const cells = {}, attempts = {};
+  for (const r of runs) {
+    const c = cells[r.cond] ||= { ran: 0, passed: 0 }, cell = [r.cond, r.agent, r.task].join();
+    c.ran++; if (r.passed === 'True') c.passed++;
+    attempts[cell] = (attempts[cell] || 0) + 1;
+  }
+  return { runs: runs.length, agents: [...new Set(runs.map((r) => r.agent))].sort(), pilot: Math.max(...Object.values(attempts)) === 1, cells };
+}
+// quoted fields may hold commas, quotes and line breaks (a run's reason does)
+function csv(text) {
+  const rows = [[]];
+  for (const [, quoted, plain, end] of text.matchAll(/(?:"((?:[^"]|"")*)"|([^",\r\n]*))(,|\r?\n|$)/g)) {
+    rows.at(-1).push(quoted !== undefined ? quoted.replace(/""/g, '"') : plain);
+    if (end !== ',') rows.push([]);
+  }
+  return rows.filter((r) => r.length > 1);
+}
+
 // Two decks from one source: today's talk, and the one with the block "Who
 // writes the reader?". Which one is presented and published is a choice of
 // file, never a code change; --site publishes today's.
@@ -58,6 +95,7 @@ async function buildDeck(query, file) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewport({ width: 1920, height: 1080 });
+  if (RESULTS) await page.evaluateOnNewDocument((r) => { window.RESULTS = r; }, RESULTS);
   await page.goto(`http://localhost:${port}/talks/quantum/${VER}/index.html${query}`, { waitUntil: 'networkidle0' });
   if (errors.length) throw new Error(errors.join('\n'));
   await page.waitForFunction('window.DONE', { timeout: 30000 });
@@ -100,9 +138,12 @@ async function buildDeck(query, file) {
   return html;
 }
 
-if (process.argv.includes('--site')) {
+const si = process.argv.indexOf('--site');
+if (si > 0) {
+  const deck = process.argv[si + 1] === 'rhyme' ? 'rhyme' : 'today';
+  if (deck === 'rhyme' && (!RESULTS || RESULTS.pilot || built.rhyme.includes('[The claim,'))) throw new Error('--site rhyme: the results page is still a placeholder, a pilot or without its claim');
   const dir = join(ROOT, 'dist', 'other-half', 'talk');
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), built.today);
-  console.log('wrote', join(dir, 'index.html'));
+  writeFileSync(join(dir, 'index.html'), built[deck]);
+  console.log('wrote', join(dir, 'index.html'), `(${deck})`);
 }
