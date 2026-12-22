@@ -7,7 +7,6 @@ body{margin:0;background:#888}
 .s svg{position:absolute;left:0;top:0}
 </style>
 <body>
-<div class=s id=p1></div><div class=s id=p2></div><div class=s id=m1></div><div class=s id=p3></div><div class=s id=p4></div><div class=s id=p5></div><div class=s id=p6></div><div class=s id=p7></div><div class=s id=p8></div><div class=s id=p9></div><div class=s id=p10></div><div class=s id=p11></div><div class=s id=p12></div><div class=s id=p13></div><div class=s id=p14></div><div class=s id=p15></div><div class=s id=p16></div><div class=s id=p17></div><div class=s id=b1></div><div class=s id=b2></div><div class=s id=b3></div><div class=s id=b4></div><div class=s id=b5></div><div class=s id=b6></div><div class=s id=b7></div><div class=s id=b8></div><div class=s id=b9></div>
 <script type=module>
 // The quantum talk, v6. Every page drawn in code from the article's own
 // figure code (lib/fig.js, articles/other-half/figures/shared.js) and data.
@@ -24,6 +23,15 @@ body{margin:0;background:#888}
 //   outline with a dot;
 // - the section: which part of the machine the page is about (the chip, the
 //   hints, the reader), named beside the page number, as the Renovate talk does.
+
+// The deck: its pages in order, by id. A page's number is its place in this
+// list, never typed; its notes are the row of the same id in notes.md.
+const ORDER = ['p1', 'p2', 'm1', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17'];
+const BACKUPS = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'];
+const pageNo = (id) => { const k = ORDER.indexOf(id.replace(/-\d+$/, '')); if (k < 0) throw new Error('not a page of this deck: ' + id); return k + 1; };
+for (const id of [...ORDER, ...BACKUPS]) document.body.appendChild(Object.assign(document.createElement('div'), { className: 's', id }));
+window.DECK = { order: ORDER, backups: BACKUPS }; // for tools/qtalk-site.mjs
+
 const L = new URL('../../../', location.href).href; // the repository root, served
 const F = await import(L + 'lib/fig.js');
 const S = await import(L + 'articles/other-half/figures/shared.js');
@@ -91,14 +99,15 @@ function spine(svg, where) {
     x -= name.length * 15.5 + 40;
   }
 }
-function slide(id, title, n, foot, where, o = {}) {
+// o.sub: the line under the title; o.bare: no page number (the title page)
+function slide(id, title, foot, where, o = {}) {
   const svg = F.h('svg', { viewBox: '0 0 1920 1080', width: 1920, height: 1080 });
   document.getElementById(id).appendChild(svg);
   if (title) T(svg, 80, 140, title, { size: 68, weight: TW, family: 'serif' });
   if (o.sub) T(svg, 80, 214, o.sub, SUB);
   if (where) spine(svg, where);
   if (foot) T(svg, 80, 1054, foot, { family: 'mono', size: 18, fill: MUTED });
-  if (n) T(svg, 1840, 1056, typeof n === 'string' ? 'backup ' + n.slice(1) : n + ' / 18', { family: 'mono', size: 24, fill: MUTED, anchor: 'end' });
+  if (!o.bare) T(svg, 1840, 1056, BACKUPS.includes(id) ? 'backup ' + id.slice(1) : pageNo(id) + ' / ' + ORDER.length, { family: 'mono', size: 24, fill: MUTED, anchor: 'end' });
   return svg;
 }
 // A build: the page drawn k times, one more part each click, as the Renovate
@@ -116,7 +125,7 @@ function hbar(svg, x, y, w, h, o) { rect(svg, x, y, Math.max(2, w), h, { rx: 4, 
 
 // ---------------- 1: the title, the device and the question
 {
-  const svg = slide('p1', null, null, null, null);
+  const svg = slide('p1', null, null, null, { bare: true });
   F.h('image', { href: 'heap.png', x: 520, y: 250, width: 1440, height: 810 }, svg);
   T(svg, 80, 250, 'The other half', { size: 112, weight: TW, family: 'serif' });
   T(svg, 80, 370, 'of a quantum', { size: 112, weight: TW, family: 'serif' });
@@ -129,7 +138,7 @@ function hbar(svg, x, y, w, h, o) { rect(svg, x, y, Math.max(2, w), h, { rx: 4, 
 
 // ---------------- 2: the headline, and what was underneath (pair)
 {
-  const svg = slide('p2', 'Willow’s real news wasn’t the speed', 2,
+  const svg = slide('p2', 'Willow’s real news wasn’t the speed',
     'speed: Google blog, 9 Dec 2024 · errors: Nature 638 (2025), Table S1', null);
   // left: the headline, quiet
   T(svg, 80, 300, 'the headline', { ...CAP, size: 30 });
@@ -153,7 +162,7 @@ function hbar(svg, x, y, w, h, o) { rect(svg, x, y, Math.max(2, w), h, { rx: 4, 
 
 // ---------------- 3: the map: the spine drawn large (sequence; builds chip, hints, reader, fix)
 build('m1', 4, (pid, st) => {
-  const svg = slide(pid, 'A quantum computer is two machines', 3, '', null,
+  const svg = slide(pid, 'A quantum computer is two machines', '', null,
     { sub: 'Every round, the chip sends a frame of hints; an ordinary computer reads it.' });
   const cy = 520;
   const G = deckGrid(svg, { checks: lat.checks, d: 3, cx: 300, cy, pitch: 110, qr: 18 });
@@ -188,7 +197,7 @@ build('m1', 4, (pid, st) => {
 
 // ---------------- 4: the same recordings, two readers (pair; builds matching, then the network)
 build('p3', 2, (pid, st) => {
-  const svg = slide(pid, 'Same recordings, a second reader', 4, 'Nature 638 (2025) · network: Bausch et al., Nature 635 (2024)', 'reader');
+  const svg = slide(pid, 'Same recordings, a second reader', 'Nature 638 (2025) · network: Bausch et al., Nature 635 (2024)', 'reader');
   const y0 = 250, fh = 70;
   for (let i = 0; i < 23; i++) { const fw = (1440 + 6) / 23 - 6, x = 240 + i * (fw + 6), lit = (i * 5) % 3 === 0; frame(svg, x, y0, fw, fh, lit ? { dot: AMBER, sw: 2, stroke: AMBER, fill: AMBER_T } : { sw: 2 }); }
   T(svg, 960, y0 - 22, 'the same recordings from Willow’s largest grid (97 qubits), read afterwards', { ...CAP, size: 30, anchor: 'middle' });
@@ -208,7 +217,7 @@ build('p3', 2, (pid, st) => {
 
 // ---------------- 5: a few slips in a thousand (sequence)
 build('p4', 3, (pid, st) => {
-  const svg = slide(pid, 'Even good hardware slips a few times in a thousand', 5,
+  const svg = slide(pid, 'Even good hardware slips a few times in a thousand',
     'Nature 638 (2025), Table S4, 72-qubit chip · Gidney and Ekerå (2021)', 'chip',
     { sub: 'Google’s 72-qubit chip: a two-qubit gate slips about 3 times in 1,000.' });
   const px = 18, x0 = 80, y0 = 320, cols = 40, slips = new Set([137, 512, 838]);
@@ -228,7 +237,7 @@ build('p4', 3, (pid, st) => {
 
 // ---------------- 6: measuring, so the chip asks "same or different?" (pair)
 {
-  const svg = slide('p5', 'Measuring a qubit destroys its superposition', 6, '', 'chip');
+  const svg = slide('p5', 'Measuring a qubit destroys its superposition', '', 'chip');
   // measure one qubit, the mix is gone; so the chip only compares
   const my = 500;
   circle(svg, 740, my, 110, { fill: PAPER, stroke: INK, 'stroke-width': 4 });
@@ -244,7 +253,7 @@ build('p4', 3, (pid, st) => {
 
 // ---------------- 7: two ways to go wrong (pair of cards)
 build('p6', 2, (pid, st) => {
-  const svg = slide(pid, 'Two ways to go wrong: a flip, and a phase error', 7, '', 'chip',
+  const svg = slide(pid, 'Two ways to go wrong: a flip, and a phase error', '', 'chip',
     { sub: 'A qubit holds some 0, some 1, and a sign between them.' });
   const F2 = { family: 'serif', size: 64, italic: true, fill: INK };
   line(svg, 960, 280, 960, 880, { stroke: RULE, 'stroke-width': 2 });
@@ -262,7 +271,7 @@ build('p6', 2, (pid, st) => {
 
 // ---------------- 8: bigger grids help, once qubits are good enough (sequence)
 build('p7', 3, (pid, st) => {
-  const svg = slide(pid, 'Bigger grids help, once qubits are good enough', 8, 'Nature 638 (2025) · threshold: Fowler et al. (2012)', 'chip',
+  const svg = slide(pid, 'Bigger grids help, once qubits are good enough', 'Nature 638 (2025) · threshold: Fowler et al. (2012)', 'chip',
     { sub: 'Under a threshold (about 1 slip in 100 per operation), bigger grids make fewer errors; above it, more.' });
   const pitch = 54, base = 650;
   [[3, 17, 712, 330], [5, 49, 349, 960], [7, 97, 171, 1590]].slice(0, st).forEach(([d, q, err, cx], k) => {
@@ -280,7 +289,7 @@ build('p7', 3, (pid, st) => {
 
 // ---------------- 9: the checks see only a change (pair)
 build('p8', 2, (pid, st) => {
-  const svg = slide(pid, 'The checks never see the qubits, only a change', 9, '', 'film',
+  const svg = slide(pid, 'The checks never see the qubits, only a change', '', 'film',
     { sub: 'A check fires only in the round its answer changes.' });
   line(svg, 960, 280, 960, 880, { stroke: RULE, 'stroke-width': 2 });
   T(svg, 80, 330, 'one check, round by round', { ...LAB, weight: 500 });
@@ -302,7 +311,7 @@ build('p8', 2, (pid, st) => {
 
 // ---------------- 10: one frame of hints (drawing)
 {
-  const svg = slide('p9', 'Each round, the chip puts out one frame of hints', 10, '', 'film',
+  const svg = slide('p9', 'Each round, the chip puts out one frame of hints', '', 'film',
     { sub: 'About 90,000 rounds in a tenth of a second.' });
   F.h('image', { href: 'heap.png', x: 12, y: 170, width: 1320, height: 742 }, svg);
   const run = film.runs[0];
@@ -320,7 +329,7 @@ build('p8', 2, (pid, st) => {
 
 // ---------------- 11: the mistake that sets off no check (pair)
 build('p10', 2, (pid, st) => {
-  const svg = slide(pid, 'The one mistake that matters sets off no check', 11,
+  const svg = slide(pid, 'The one mistake that matters sets off no check',
     'distance 5 · only the flip checks drawn', 'reader',
     { sub: 'Flips in a line across the grid look like no error at all.' });
   line(svg, 960, 280, 960, 900, { stroke: RULE, 'stroke-width': 2 });
@@ -342,7 +351,7 @@ build('p10', 2, (pid, st) => {
 
 // ---------------- 12: fewer errors, less likely (pair; the layout he liked)
 build('p11', 2, (pid, st) => {
-  const svg = slide(pid, 'Fewer errors, less likely', 12, 'distance 3 · 5% error per qubit · our own count', 'reader',
+  const svg = slide(pid, 'Fewer errors, less likely', 'distance 3 · 5% error per qubit · our own count', 'reader',
     { sub: 'Same fired checks, two explanations.' });
   line(svg, 960, 280, 960, 900, { stroke: RULE, 'stroke-width': 2 });
   const ex = lat.example, pitch = 150, cy = 520;
@@ -370,7 +379,7 @@ build('p11', 2, (pid, st) => {
 
 // ---------------- 13: a better reader removed one error in six (sequence; builds row by row)
 build('p12', 3, (pid, st) => {
-  const svg = slide(pid, 'A better reader removed one error in six', 13,
+  const svg = slide(pid, 'A better reader removed one error in six',
     st >= 3 ? 'Nature 638 (2025) · distance 9: our estimate, 171 ÷ 2.04' : 'Nature 638 (2025)', 'reader',
     { sub: 'Same recordings, a better decoder: part of what a bigger grid buys, with no new qubits.' });
   const x0 = 640, k = 5.9, h = 96;
@@ -393,7 +402,7 @@ build('p12', 3, (pid, st) => {
 
 // ---------------- 14: could the network keep up? one clock, two lanes (sequence; builds frames, reader, queue)
 build('p13', 3, (pid, st) => {
-  const svg = slide(pid, 'Could the network keep up?', 14, 'Nature 638 (2025), Sec. V · 24 µs: Bausch et al. (2024)', st >= 2 ? 'reader' : 'film');
+  const svg = slide(pid, 'Could the network keep up?', 'Nature 638 (2025), Sec. V · 24 µs: Bausch et al. (2024)', st >= 2 ? 'reader' : 'film');
   const x0 = 360, x1 = 1840, tmax = 25.4, X = (t) => x0 + (x1 - x0) * t / tmax, n = 23;
   const fy = 320, fh = 120;
   T(svg, 80, fy + 54, 'the chip', { ...LAB, size: 40, weight: 500 });
@@ -424,7 +433,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- 15: we trained one ourselves (sequence, built like page 13)
 {
-  const svg = slide('p14', 'We trained one ourselves', 15,
+  const svg = slide('p14', 'We trained one ourselves',
     'our own runs · distance 5 · noise 0.5% · 10 million test runs each', 'reader',
     { sub: 'Simulated noise, failed runs per 10,000: lower is better. Not comparable with Google’s numbers.' });
   const x0 = 640, k = 7.15, h = 96;
@@ -443,7 +452,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- 16: what our results don't show (sequence of three)
 {
-  const svg = slide('p15', 'What our results don’t show', 16, 'the article, section 10 and “What we could not show”', []);
+  const svg = slide('p15', 'What our results don’t show', 'the article, section 10 and “What we could not show”', []);
   const item = (x0, n, head, sub, strong) => {
     const x = strong ? x0 : x0 - 40;
     if (strong) rect(svg, x0, 260, 540, 600, { rx: 12, fill: BLUE_T, stroke: BLUE, 'stroke-width': 4 });
@@ -459,7 +468,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- 17: the reading (page 1's scene, resolved: the film runs into the reader)
 {
-  const svg = slide('p16', null, 17, '', null);
+  const svg = slide('p16', null, '', null);
   F.h('image', { href: 'read.png', x: 80, y: -16, width: 1760, height: 990 }, svg);
   T(svg, 80, 140, 'Half of a quantum computer is an ordinary one, reading', { size: 68, weight: TW, family: 'serif' });
   T(svg, 80, 214, 'Reading every frame accurately and in time is still being built.', SUB);
@@ -470,7 +479,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- 18: the question (bookend of page 1)
 {
-  const svg = slide('p17', null, 18, '', null);
+  const svg = slide('p17', null, '', null);
   F.h('image', { href: 'heap.png', x: 900, y: 330, width: 1000, height: 562 }, svg);
   T(svg, 80, 250, 'Can a decoder', { size: 104, weight: TW, family: 'serif', fill: BLUE });
   T(svg, 80, 366, 'that learns', { size: 104, weight: TW, family: 'serif', fill: BLUE });
@@ -484,7 +493,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B1: where matching picks the less likely answer
 {
-  const svg = slide('b1', 'Where matching picks the less likely answer', 'B1',
+  const svg = slide('b1', 'Where matching picks the less likely answer',
     'distance 3 · 5% error per qubit, X, Z or Y equally · checks never wrong · our own count, exact', 'reader');
   T(svg, 80, 300, 'All 256 patterns the 8 checks', { ...LAB, size: 34 });
   T(svg, 80, 344, 'can show, one square each.', { ...LAB, size: 34 });
@@ -497,7 +506,7 @@ build('p13', 3, (pid, st) => {
   T(svg, 140, 672, 'the rest: matching’s answer', { ...LAB, size: 32 });
   T(svg, 140, 712, 'is the likeliest', { ...LAB, size: 32 });
   T(svg, 80, 800, 'Rare: under 1% of all runs.', { ...CAP, size: 30 });
-  T(svg, 80, 842, 'Ringed: the pattern on page 12.', { ...CAP, size: 30 });
+  T(svg, 80, 842, `Ringed: the pattern on page ${pageNo('p11')}.`, { ...CAP, size: 30 });
   const pitch = 40, gx = 1060, gy = 260, ord = syn.grid.order;
   for (const c of syn.cells) {
     const x = gx + c.col * pitch, y = gy + c.row * pitch, st = c.state;
@@ -510,7 +519,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B2: the learning curves
 {
-  const svg = slide('b2', 'How the network learned', 'B2',
+  const svg = slide('b2', 'How the network learned',
     'our own runs · noise 0.5% · curve points on 1 million probe runs per seed', 'reader',
     { sub: 'Share of runs wrong as training goes on. Blue: our network, one line per seed. Flat: matching.' });
   const panel = (p, x0, title) => {
@@ -542,7 +551,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B3: every noise level (the table he liked)
 {
-  const svg = slide('b3', 'Our network beat plain matching up to 0.6%', 'B3',
+  const svg = slide('b3', 'Our network beat plain matching up to 0.6%',
     'our own runs · distance 5 · about 250 million examples · 5 seeds, 10 million runs per level', 'reader');
   const rows = [['0.1%', '0.0099%', '0.0136%', '0.0105%'], ['0.2%', '0.079%', '0.102%', '0.073%'], ['0.3%', '0.276%', '0.330%', '0.243%'], ['0.4%', '0.670%', '0.756%', '0.564%'], ['0.5%', '1.331%', '1.411%', '1.090%'], ['0.6%', '2.260%', '2.309%', '1.835%'], ['0.8%', '5.090%', '4.898%', '4.094%'], ['1.0%', '9.074%', '8.379%', '7.335%']];
   const cx = [80, 420, 780, 1140], y0 = 270, rh = 74;
@@ -555,12 +564,12 @@ build('p13', 3, (pid, st) => {
     r.forEach((v, i) => T(svg, cx[i], y, v, { family: 'mono', size: 34, weight: i === 1 && beats ? 500 : 400, fill: i === 1 ? (beats ? BLUE : QUIET) : i === 3 ? INK : QUIET }));
   });
   T(svg, 1560, 470, 'Blue: our network', { ...LAB, size: 28, fill: BLUE }); T(svg, 1560, 506, 'beat plain matching.', { ...LAB, size: 28, fill: BLUE });
-  T(svg, 1560, 600, 'Band: 0.5%, the level', { ...CAP, size: 26 }); T(svg, 1560, 634, 'of page 15.', { ...CAP, size: 26 });
+  T(svg, 1560, 600, 'Band: 0.5%, the level', { ...CAP, size: 26 }); T(svg, 1560, 634, `of page ${pageNo('p14')}.`, { ...CAP, size: 26 });
 }
 
 // ---------------- B4: correlated matching's defect
 {
-  const svg = slide('b4', 'Correlated matching misses six single errors', 'B4',
+  const svg = slide('b4', 'Correlated matching misses six single errors',
     'our own check · PyMatching 2.4.0 · distance 3 · second script by a coding agent', 'reader',
     { sub: 'Each of the 219 single errors in the simulator, applied alone. At distance 3 every one should be fixed.' });
   const bar = (y, nWrong, lab, sub) => {
@@ -579,7 +588,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B5: Nvidia builds for the reading half
 {
-  const svg = slide('b5', 'Nvidia builds for this half', 'B5',
+  const svg = slide('b5', 'Nvidia builds for this half',
     'Fortune 9 Jan 2025 · NBC 20 Mar 2025 · Nvidia newsroom 28 Oct 2025, Apr 2026', 'reader');
   const y = 560, x0 = 160, x1 = 1760, t0 = 2025.0, t1 = 2026.33, X = (t) => x0 + (x1 - x0) * (t - t0) / (t1 - t0);
   line(svg, x0, y, x1, y, { stroke: INK, 'stroke-width': 3 });
@@ -602,7 +611,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B6: other labs, other hardware
 {
-  const svg = slide('b6', 'Other labs, other hardware', 'B6',
+  const svg = slide('b6', 'Other labs, other hardware',
     'as cited in the article, sections 7 and 8 · status as of November 2026', []);
   T(svg, 80, 214, 'Solid rule: reviewed. Dashed rule: preprint or press release, not yet reviewed.', SUB);
   const rows = [
@@ -624,7 +633,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B7: what the encryption estimates assume (the pair he liked)
 {
-  const svg = slide('b7', 'What the encryption estimates assume', 'B7',
+  const svg = slide('b7', 'What the encryption estimates assume',
     'Gidney and Ekerå, Quantum 5, 433 (2021) · Gidney, arXiv:2505.15917 (2025, preprint)', []);
   const col = (x, head, sub, lines, dashed) => {
     rect(svg, x - 30, 250, 800, 560, dashed ? { fill: 'none', stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '12 9', rx: 8 } : { fill: 'none', stroke: INK, 'stroke-width': 3, rx: 8 });
@@ -640,7 +649,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B8: training and decoding times (a table)
 {
-  const svg = slide('b8', 'Training took minutes; decoding, longer', 'B8',
+  const svg = slide('b8', 'Training took minutes; decoding, longer',
     'our own timings · decoding on one laptop core, emulated · rough: repeats varied by half', 'reader');
   const table = (x, y, head, rows) => {
     T(svg, x, y, head, { ...LAB, size: 32, weight: 500 });
@@ -654,7 +663,7 @@ build('p13', 3, (pid, st) => {
 
 // ---------------- B9: what one check does in a round
 {
-  const svg = slide('b9', 'What one check does in a round', 'B9',
+  const svg = slide('b9', 'What one check does in a round',
     'the surface code’s usual circuit, simplified · one round on Willow: 1.1 µs', 'chip');
   const cx = 1320, cy = 560, hs = 220;
   rect(svg, cx - hs, cy - hs, 2 * hs, 2 * hs, { fill: AMBER_T, stroke: AMBER, 'stroke-width': 4, rx: 6 });

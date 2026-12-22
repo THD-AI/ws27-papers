@@ -132,7 +132,7 @@ function consoleShow() {
   var p = PAGES[n];
   document.getElementById('pnow').innerHTML = art(n);
   document.getElementById('next').innerHTML = n + 1 < PAGES.length ? '<div class="frame">' + art(n + 1) + '</div>' : '<div class="end">the end</div>';
-  document.getElementById('where').textContent = p.backup ? 'backup ' + p.id.slice(1) + ' of 9' : 'page ' + p.label;
+  document.getElementById('where').textContent = p.backup ? 'backup ' + p.id.slice(1) + ' of ' + DATA.backups : 'page ' + p.label;
   document.getElementById('pnotes').innerHTML = words(p);
 }
 setInterval(function () {
@@ -164,8 +164,8 @@ addEventListener('keydown', function (e) {
   else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); }
   else if (e.key === 'g' || e.key === 'G') {
     // a page number, as printed on the page; its first step
-    var k = parseInt(prompt('Go to page (1–18)'), 10), at = -1;
-    for (var j = 0; j < PAGES.length && at < 0; j++) if (PAGES[j].label === k + ' / 18') at = j;
+    var k = parseInt(prompt('Go to page (1–' + DATA.total + ')'), 10), at = -1;
+    for (var j = 0; j < PAGES.length && at < 0; j++) if (PAGES[j].label === k + ' / ' + DATA.total) at = j;
     if (at >= 0) show(at);
   }
   else if ((e.key === 'p' || e.key === 'P') && !AUDIENCE) presenter(!document.body.classList.contains('presenter'));
