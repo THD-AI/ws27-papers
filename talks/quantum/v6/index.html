@@ -353,7 +353,12 @@ build('p11', 2, (pid, st) => {
     return G;
   };
   draw(520, ex.plain_matching.errors);
-  if (st >= 2) { const G2 = draw(1400, ex.read_together.errors); const [x, y] = G2.pos(5); guess(svg, x, y, 32, 'Z'); }
+  if (st >= 2) {
+    // Y on 0 with Z on 8 or Z on 5, never both: either one fires the three checks, both together leave x1 silent
+    const G2 = draw(1400, ex.read_together.errors), [x, y] = G2.pos(5), y8 = G2.pos(8)[1];
+    guess(svg, x, y, 32, 'Z');
+    T(svg, x + 37, (y + y8) / 2 + 14, 'or', { size: 52, family: 'sans', weight: 600, anchor: 'middle', fill: BLUE });
+  }
   const res = (cx, k, lab, strong) => {
     T(svg, cx, 800, lab, { ...LAB, size: 34, anchor: 'middle', fill: strong ? BLUE : INK });
     T(svg, cx, 890, String(k), { ...BIG, size: 72, anchor: 'middle', fill: strong ? BLUE : QUIET });
