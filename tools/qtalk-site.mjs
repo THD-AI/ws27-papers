@@ -4,12 +4,14 @@
 // to present from and the talk's page on the site (dist/other-half/talk/).
 // Right, Space or a click: next. Left: back. Home, End. N: speaker notes.
 // F: full screen. Ctrl+P: every page, one per sheet, at 13.333 x 7.5 in.
-//   node tools/qtalk-site.mjs [--site [rhyme]] [--results <results.csv>]
+//   node tools/qtalk-site.mjs [--site [rhyme]] [--results <results.csv> [--claim <title>] [--ring <cond>]]
 // Writes quantum-talk.html (today's talk) and quantum-talk-rhyme.html (with the
 // block "Who writes the reader?"). --site publishes the first, --site rhyme the second.
 // --results: the study's table, one row per run (cond, agent, task, attempt,
 // status, passed), for the page after the ladder in quantum-talk-rhyme.html.
 // It stays outside this repository; without it that page is a placeholder.
+// --claim and --ring give that page its title and the number the pen rings: they
+// say what the results are, so they stay out of the source as well.
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,8 +51,8 @@ const IMAGES = { 'heap.png': img('heap.png'), 'read.png': img('read.png') };
 
 // The study's results, counted per condition: a run counts once its agent ran,
 // and passes when the scorer said so. Rehearsal rows (the stub) are left out.
-const ri = process.argv.indexOf('--results');
-const RESULTS = ri > 0 ? readResults(resolve(process.argv[ri + 1] || '')) : null;
+const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] || '' : null; };
+const RESULTS = arg('--results') === null ? null : { ...readResults(resolve(arg('--results'))), claim: arg('--claim'), ring: arg('--ring') };
 
 function readResults(file) {
   // unpublished numbers: a file inside this public repository, or any checkout of it, is refused
@@ -141,7 +143,7 @@ async function buildDeck(query, file) {
 const si = process.argv.indexOf('--site');
 if (si > 0) {
   const deck = process.argv[si + 1] === 'rhyme' ? 'rhyme' : 'today';
-  if (deck === 'rhyme' && (!RESULTS || RESULTS.pilot || built.rhyme.includes('[The claim,'))) throw new Error('--site rhyme: the results page is still a placeholder, a pilot or without its claim');
+  if (deck === 'rhyme' && (!RESULTS || RESULTS.pilot || !RESULTS.claim)) throw new Error('--site rhyme: the results page is still a placeholder, a pilot or without its claim');
   const dir = join(ROOT, 'dist', 'other-half', 'talk');
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), built[deck]);

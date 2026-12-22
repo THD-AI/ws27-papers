@@ -37,7 +37,7 @@ raw/         heap.png and read.png as the forge made them
 The same source also draws a second deck, with the block "Who writes the reader?" after our own network: `index.html?deck=rhyme`, built every time as `quantum-talk-rhyme.html` beside `quantum-talk.html`. Today's talk stays the default and must not change by a pixel.
 
 - **Page ids.** `ORDER` in `index.html` is the one list of pages. Page numbers, notes and references to other pages all follow from it. In `notes.md`, a row `m1+` adds to page `m1`'s notes in the second deck only.
-- **The results page** (`w2`) is a labelled placeholder until it gets the study's table: `node tools/qtalk-site.mjs --results <results.csv>`. That file stays outside this repository, and the tool refuses one inside it.
+- **The results page** (`w2`) is a labelled placeholder until it gets the study's table: `node tools/qtalk-site.mjs --results <results.csv> --claim "<title>" --ring <condition>`. That file, the claim and the ring stay outside this repository, and the tool refuses one inside it.
 - **Publishing it:** `--site rhyme` instead of `--site`. It stops while the results page is a placeholder, a pilot or has no claim yet.
 - **The gate:** `node tools/qtalk-diff.mjs <folder of reference frames>` compares every frame of today's talk with the references; one different pixel fails.
 

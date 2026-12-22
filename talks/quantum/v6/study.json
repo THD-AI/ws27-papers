@@ -1,14 +1,14 @@
 {
-  "about": "The setup of the study on the block's pages: what the agents saw and how a program passed. No results.",
+  "about": "The setup of the study on the block's pages: what the agents saw and how a program passed. No results. seen: how far the drawn sheet is uncovered, a picture and not a measurement.",
   "shots": 4000,
   "tvd_max": 0.05,
   "runs_allowed": 5,
   "rungs": [
-    { "label": ["nothing"], "without": "R0", "with": null },
-    { "label": ["function", "signatures"], "without": "RS0", "with": "RS2" },
-    { "label": ["language", "reference"], "without": "RL0", "with": "RL2" },
-    { "label": ["reference", "and tutorials"], "without": "RT0", "with": "RT2" },
-    { "label": ["docs server", "to search"], "without": "RM0", "with": "RM2" }
+    { "label": "nothing", "seen": 0, "without": "R0", "with": null },
+    { "label": "function signatures", "seen": 0.2, "without": "RS0", "with": "RS2" },
+    { "label": "language reference", "seen": 0.45, "without": "RL0", "with": "RL2" },
+    { "label": "reference and tutorials", "seen": 0.65, "without": "RT0", "with": "RT2" },
+    { "label": "all its public docs", "seen": 1, "without": "RM0", "with": "RM2" }
   ],
-  "baseline": { "label": ["Qiskit"], "without": "Q0", "with": "Q2" }
+  "baseline": { "label": "Qiskit", "without": "Q0", "with": "Q2" }
 }
