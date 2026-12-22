@@ -21,6 +21,7 @@ index.html   the source: every page drawn in code at 1920 × 1080 from the artic
 player.html  the player the build pours the pages into (the Renovate talk's player)
 notes.md     what is said on each page, and the field's word for it, said once
 heap.png     the drawing on pages 1, 10 and 18
+study.json   the setup of the study on the block's pages (no results)
 read.png     the drawing on page 17 (new in v6: page 1's scene resolved)
 raw/         heap.png and read.png as the forge made them
 ```
@@ -30,6 +31,15 @@ raw/         heap.png and read.png as the forge made them
 - **Look:** serve the repository root (`node tools/serve.mjs`) and open `talks/quantum/v6/index.html`.
 - **Present:** `node tools/qtalk-site.mjs` writes `.shots/deck/quantum-v6/quantum-talk.html`, one file with everything embedded. Keys: Right, Space, a click or the wheel for the next step; Left back; G to a page number; N notes; F full screen; P presenter mode in two windows. Ctrl+P prints each page once, complete. Nothing but the slide shows on screen: the key hint that sat on the dark bars around it is gone (27 Nov).
 - **Publish:** after `node lib/build.mjs`, `node tools/qtalk-site.mjs --site`, then `node tools/talk-card.mjs`, then deploy `dist/` as the main README says. `--deck <folder>` builds another deck folder under `talks/quantum/` (v6 is the only one now).
+
+## The deck with the block
+
+The same source also draws a second deck, with the block "Who writes the reader?" after our own network: `index.html?deck=rhyme`, built every time as `quantum-talk-rhyme.html` beside `quantum-talk.html`. Today's talk stays the default and must not change by a pixel.
+
+- **Page ids.** `ORDER` in `index.html` is the one list of pages. Page numbers, notes and references to other pages all follow from it. In `notes.md`, a row `m1+` adds to page `m1`'s notes in the second deck only.
+- **The study's page** (`w2`) is complete without results: it shows the question and the test. With `node tools/qtalk-site.mjs --results <results.csv> --claim "<title>"` every program becomes one square, each agent on its own row, never a percentage. The table and the claim stay outside this repository; the tool refuses a table inside it, and one with programs the two readers have not judged.
+- **Publishing it:** `--site rhyme` instead of `--site`. With results it stops until they have a claim.
+- **The gate:** `node tools/qtalk-diff.mjs <folder of reference frames>` compares every frame of today's talk with the references; one different pixel fails.
 
 ## The drawings
 
