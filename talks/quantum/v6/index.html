@@ -540,7 +540,7 @@ if (RHYME) {
     });
     line(svg, 1540, 262, 1540, 870, { stroke: RULE, 'stroke-width': 2 });
     T(svg, 1690, 370, 'Qiskit', { ...LAB, size: 44, weight: 500, anchor: 'middle' });
-    ['a language it', 'knows, no docs'].forEach((t, k) => T(svg, 1690, 460 + k * 34, t, { ...LAB, size: 28, anchor: 'middle' }));
+    ['well known,', 'no docs'].forEach((t, k) => T(svg, 1690, 460 + k * 34, t, { ...LAB, size: 28, anchor: 'middle' }));
     column(1690, study.baseline);
     for (const [w, a, b] of [['without', 'handed in', 'untested'], ['with', 'after up to', `${study.runs_allowed} test runs`]]) {
       T(svg, 80, yRow[w] + 38, a, { ...LAB, size: 34, weight: 500 }); T(svg, 80, yRow[w] + 80, b, { ...LAB, size: 34, weight: 500 });
