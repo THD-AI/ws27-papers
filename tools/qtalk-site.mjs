@@ -1,4 +1,4 @@
-// Builds the 18-page Quantum talk (talks/quantum/v6; --deck <folder> for another) as ONE self-contained
+// Builds the Quantum talk (talks/quantum/v6; --deck <folder> for another) as ONE self-contained
 // page: every page drawn once from the deck's source, the two drawings and
 // the fonts embedded, no server or network at the talk. It is both the file
 // to present from and the talk's page on the site (dist/other-half/talk/).
@@ -52,6 +52,7 @@ const raw = await page.evaluate(() => [...document.querySelectorAll('.s')].map((
   // the page's title: its big serif lines, in order
   title: [...el.querySelectorAll('text')].filter((t) => parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) >= 60 && /Newsreader/.test(t.getAttribute('font-family') || getComputedStyle(t).fontFamily) && !/Mono/.test(t.getAttribute('font-family') || getComputedStyle(t).fontFamily) && (t.getAttribute('font-style') || getComputedStyle(t).fontStyle) !== 'italic').map((t) => t.textContent).join(' '),
 })));
+const { order, backups } = await page.evaluate(() => window.DECK);
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
@@ -60,25 +61,24 @@ if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 const img = (f) => `data:image/png;base64,${readFileSync(join(DECK, f)).toString('base64')}`;
 const IMAGES = { 'heap.png': img('heap.png'), 'read.png': img('read.png') };
 
-// 4. Page numbers and speaker notes (notes.md: a table, one row per page).
+// 4. Page numbers and speaker notes, both by page id: the number is the page's
+// place in the deck's order, the notes its row in notes.md. A build step
+// ('m1-1', 'm1-2', ...) shares both with the page it builds.
+const pageNo = (id) => { const k = order.indexOf(id); if (k < 0) throw new Error(`notes.md: no page ${id} in this deck`); return k + 1; };
 const notes = {};
 for (const row of readFileSync(join(DECK, 'notes.md'), 'utf8').split(/\r?\n/)) {
-  const m = row.match(/^\|\s*(\d+)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$/);
-  if (m) notes[m[1]] = { say: m[2].replace(/&#124;/g, '|'), term: m[3] };
+  const m = row.match(/^\|\s*([a-z]\d+)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$/);
+  if (m) notes[m[1]] = { say: m[2].replace(/&#124;/g, '|').replace(/\{([a-z]\d+)\}/g, (_, id) => pageNo(id)), term: m[3] };
 }
-let n = 0;
-// a build step ('m1-1', 'm1-2', ...) shares the number and notes of the page it builds
 const PAGES = raw.map(({ id, svg, title }) => {
-  const backup = id.startsWith('b'), step = /-\d+$/.test(id);
-  const num = backup ? 0 : step ? n + 1 : ++n;
-  const label = backup ? `backup ${id.slice(1)}` : `${num} / 18`;
-  const note = backup ? null : notes[num];
-  return { id, label, backup, title: title || (num === 1 && !backup ? 'The other half of a quantum computer' : ''), svg, say: note ? note.say : '', term: note ? note.term : '' };
+  const base = id.replace(/-\d+$/, ''), backup = backups.includes(base), note = notes[base];
+  if (!backup && !note) throw new Error(`notes.md has no row for page ${base}`);
+  const label = backup ? `backup ${id.slice(1)}` : `${pageNo(base)} / ${order.length}`;
+  return { id, label, backup, title: title || (base === 'p1' ? 'The other half of a quantum computer' : ''), svg, say: backup ? '' : note.say, term: backup ? '' : note.term };
 });
-if (n !== 18) throw new Error(`expected 18 main pages, found ${n}`);
 
 // 5. The player (talks/quantum/<deck>/player.html) with the fonts and pages poured in.
-const data = { pages: PAGES.map(({ svg, ...p }) => p), svgs: PAGES.map((p) => p.svg), images: IMAGES };
+const data = { total: order.length, backups: Math.max(...backups.map((id) => +id.slice(1))), pages: PAGES.map(({ svg, ...p }) => p), svgs: PAGES.map((p) => p.svg), images: IMAGES };
 const html = readFileSync(join(DECK, 'player.html'), 'utf8')
   .replace('/*__FONTS__*/', () => fontCss)
   .replace('/*__DATA__*/null', () => JSON.stringify(data).replace(/<\//g, '<\\/'));
