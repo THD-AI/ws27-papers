@@ -4,11 +4,11 @@
   "tvd_max": 0.05,
   "runs_allowed": 5,
   "rungs": [
-    { "label": "nothing", "seen": 0, "without": "R0", "with": null },
-    { "label": "function signatures", "seen": 0.2, "without": "RS0", "with": "RS2" },
-    { "label": "language reference", "seen": 0.45, "without": "RL0", "with": "RL2" },
-    { "label": "reference and tutorials", "seen": 0.65, "without": "RT0", "with": "RT2" },
-    { "label": "all its public docs", "seen": 1, "without": "RM0", "with": "RM2" }
+    { "label": ["nothing"], "seen": 0, "without": "R0", "with": null },
+    { "label": ["the function", "signatures"], "seen": 0.2, "without": "RS0", "with": "RS2" },
+    { "label": ["the language", "reference"], "seen": 0.45, "without": "RL0", "with": "RL2" },
+    { "label": ["reference", "and tutorials"], "seen": 0.65, "without": "RT0", "with": "RT2" },
+    { "label": ["all its", "public docs"], "seen": 1, "without": "RM0", "with": "RM2" }
   ],
   "baseline": { "label": "Qiskit", "without": "Q0", "with": "Q2" }
 }
