@@ -37,56 +37,72 @@ for (const b of css.split('/* ').slice(1).filter((x) => /^(latin|latin-ext) \*\/
 const excali = readFileSync(join(ROOT, 'lib', 'vendor', 'excalifont', 'Excalifont.woff2')).toString('base64');
 fontCss += `@font-face { font-family: 'Excalifont'; src: url(data:font/woff2;base64,${excali}) format('woff2'); }\n`;
 
-// 2. Every page, drawn once by the source page; its SVG kept as it is.
-const { server, port } = await startServer(ROOT, 0);
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
-const page = await browser.newPage();
-const errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
-await page.setViewport({ width: 1920, height: 1080 });
-await page.goto(`http://localhost:${port}/talks/quantum/${VER}/index.html`, { waitUntil: 'networkidle0' });
-await page.waitForFunction('window.DONE', { timeout: 30000 });
-await page.evaluate(() => document.fonts.ready);
-const raw = await page.evaluate(() => [...document.querySelectorAll('.s')].map((el) => ({
-  id: el.id, svg: el.innerHTML,
-  // the page's title: its big serif lines, in order
-  title: [...el.querySelectorAll('text')].filter((t) => parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) >= 60 && /Newsreader/.test(t.getAttribute('font-family') || getComputedStyle(t).fontFamily) && !/Mono/.test(t.getAttribute('font-family') || getComputedStyle(t).fontFamily) && (t.getAttribute('font-style') || getComputedStyle(t).fontStyle) !== 'italic').map((t) => t.textContent).join(' '),
-})));
-const { order, backups } = await page.evaluate(() => window.DECK);
-await browser.close();
-server.close();
-if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-
-// 3. The drawings, embedded once each and referenced by every page that uses them.
+// 2. The drawings, embedded once each and referenced by every page that uses them.
 const img = (f) => `data:image/png;base64,${readFileSync(join(DECK, f)).toString('base64')}`;
 const IMAGES = { 'heap.png': img('heap.png'), 'read.png': img('read.png') };
 
-// 4. Page numbers and speaker notes, both by page id: the number is the page's
-// place in the deck's order, the notes its row in notes.md. A build step
-// ('m1-1', 'm1-2', ...) shares both with the page it builds.
-const pageNo = (id) => { const k = order.indexOf(id); if (k < 0) throw new Error(`notes.md: no page ${id} in this deck`); return k + 1; };
-const notes = {};
-for (const row of readFileSync(join(DECK, 'notes.md'), 'utf8').split(/\r?\n/)) {
-  const m = row.match(/^\|\s*([a-z]\d+)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$/);
-  if (m) notes[m[1]] = { say: m[2].replace(/&#124;/g, '|').replace(/\{([a-z]\d+)\}/g, (_, id) => pageNo(id)), term: m[3] };
-}
-const PAGES = raw.map(({ id, svg, title }) => {
-  const base = id.replace(/-\d+$/, ''), backup = backups.includes(base), note = notes[base];
-  if (!backup && !note) throw new Error(`notes.md has no row for page ${base}`);
-  const label = backup ? `backup ${id.slice(1)}` : `${pageNo(base)} / ${order.length}`;
-  return { id, label, backup, title: title || (base === 'p1' ? 'The other half of a quantum computer' : ''), svg, say: backup ? '' : note.say, term: backup ? '' : note.term };
-});
+// Two decks from one source: today's talk, and the one with the block "Who
+// writes the reader?". Which one is presented and published is a choice of
+// file, never a code change; --site publishes today's.
+const { server, port } = await startServer(ROOT, 0);
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
+const built = {};
+try {
+  built.today = await buildDeck('', 'quantum-talk.html');
+  built.rhyme = await buildDeck('?deck=rhyme', 'quantum-talk-rhyme.html');
+} finally { await browser.close(); server.close(); }
 
-// 5. The player (talks/quantum/<deck>/player.html) with the fonts and pages poured in.
-const data = { total: order.length, backups: Math.max(...backups.map((id) => +id.slice(1))), pages: PAGES.map(({ svg, ...p }) => p), svgs: PAGES.map((p) => p.svg), images: IMAGES };
-const html = readFileSync(join(DECK, 'player.html'), 'utf8')
-  .replace('/*__FONTS__*/', () => fontCss)
-  .replace('/*__DATA__*/null', () => JSON.stringify(data).replace(/<\//g, '<\\/'));
-writeFileSync(join(OUT, 'quantum-talk.html'), html);
-console.log('wrote', join(OUT, 'quantum-talk.html'), `${(html.length / 1e6).toFixed(1)} MB`, `${PAGES.length} pages`);
+async function buildDeck(query, file) {
+  // 3. Every page, drawn once by the source page; its SVG kept as it is.
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewport({ width: 1920, height: 1080 });
+  await page.goto(`http://localhost:${port}/talks/quantum/${VER}/index.html${query}`, { waitUntil: 'networkidle0' });
+  if (errors.length) throw new Error(errors.join('\n'));
+  await page.waitForFunction('window.DONE', { timeout: 30000 });
+  await page.evaluate(() => document.fonts.ready);
+  const raw = await page.evaluate(() => [...document.querySelectorAll('.s')].map((el) => ({
+    id: el.id, svg: el.innerHTML,
+    // the page's title: its big serif lines, in order
+    title: [...el.querySelectorAll('text')].filter((t) => parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) >= 60 && /Newsreader/.test(t.getAttribute('font-family') || getComputedStyle(t).fontFamily) && !/Mono/.test(t.getAttribute('font-family') || getComputedStyle(t).fontFamily) && (t.getAttribute('font-style') || getComputedStyle(t).fontStyle) !== 'italic').map((t) => t.textContent).join(' '),
+  })));
+  const { order, backups } = await page.evaluate(() => window.DECK);
+  await page.close();
+
+  // 4. Page numbers and speaker notes, both by page id: the number is the page's
+  // place in the deck's order, the notes its row in notes.md; a row 'm1+' adds
+  // to page m1's in the deck with the block. A build step ('m1-1', 'm1-2', ...)
+  // shares both with the page it builds.
+  const pageNo = (id) => { const k = order.indexOf(id); if (k < 0) throw new Error(`no page ${id} in this deck`); return k + 1; };
+  const say = (t) => t.replace(/&#124;/g, '|').replace(/\{([a-z]\d+)\}/g, (_, id) => pageNo(id));
+  const notes = {};
+  for (const row of readFileSync(join(DECK, 'notes.md'), 'utf8').split(/\r?\n/)) {
+    const m = row.match(/^\|\s*([a-z]\d+)(\+?)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$/);
+    if (!m || ![...order, ...backups].includes(m[1]) || (m[2] && !query)) continue;
+    if (m[2]) notes[m[1]].say += ' ' + say(m[3]);
+    else notes[m[1]] = { say: say(m[3]), term: m[4] };
+  }
+  const PAGES = raw.map(({ id, svg, title }) => {
+    const base = id.replace(/-\d+$/, ''), backup = backups.includes(base), note = notes[base] || { say: '', term: '' };
+    if (!backup && !notes[base]) throw new Error(`notes.md has no row for page ${base}`);
+    const label = backup ? `backup ${id.slice(1)}` : `${pageNo(base)} / ${order.length}`;
+    return { id, label, backup, title: title || (base === 'p1' ? 'The other half of a quantum computer' : ''), svg, ...note };
+  });
+
+  // 5. The player (talks/quantum/<deck>/player.html) with the fonts and pages poured in.
+  const data = { total: order.length, backups: Math.max(...backups.map((id) => +id.slice(1))), pages: PAGES.map(({ svg, ...p }) => p), svgs: PAGES.map((p) => p.svg), images: IMAGES };
+  const html = readFileSync(join(DECK, 'player.html'), 'utf8')
+    .replace('/*__FONTS__*/', () => fontCss)
+    .replace('/*__DATA__*/null', () => JSON.stringify(data).replace(/<\//g, '<\\/'));
+  writeFileSync(join(OUT, file), html);
+  console.log('wrote', join(OUT, file), `${(html.length / 1e6).toFixed(1)} MB`, `${PAGES.length} pages`);
+  return html;
+}
+
 if (process.argv.includes('--site')) {
   const dir = join(ROOT, 'dist', 'other-half', 'talk');
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), html);
+  writeFileSync(join(dir, 'index.html'), built.today);
   console.log('wrote', join(dir, 'index.html'));
 }

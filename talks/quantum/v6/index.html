@@ -24,10 +24,13 @@ body{margin:0;background:#888}
 // - the section: which part of the machine the page is about (the chip, the
 //   hints, the reader), named beside the page number, as the Renovate talk does.
 
+// Two decks from this one source: today's talk, and with ?deck=rhyme the talk
+// with the block "Who writes the reader?" after our own network.
+const RHYME = new URLSearchParams(location.search).get('deck') === 'rhyme';
 // The deck: its pages in order, by id. A page's number is its place in this
 // list, never typed; its notes are the row of the same id in notes.md.
-const ORDER = ['p1', 'p2', 'm1', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17'];
-const BACKUPS = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'];
+const ORDER = ['p1', 'p2', 'm1', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', ...(RHYME ? ['w1'] : []), 'p15', 'p16', 'p17'];
+const BACKUPS = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', ...(RHYME ? ['b11'] : [])];
 const pageNo = (id) => { const k = ORDER.indexOf(id.replace(/-\d+$/, '')); if (k < 0) throw new Error('not a page of this deck: ' + id); return k + 1; };
 for (const id of [...ORDER, ...BACKUPS]) document.body.appendChild(Object.assign(document.createElement('div'), { className: 's', id }));
 window.DECK = { order: ORDER, backups: BACKUPS }; // for tools/qtalk-site.mjs
@@ -87,9 +90,9 @@ function frame(svg, x, y, w, h, o = {}) {
 // the spine, as the Renovate talk draws its cable: one hairline from the
 // chip's mark (left) to the reader's (right); only the page's part is lit,
 // as a short bar in its colour, and named.
-// where: 'chip' | 'film' | 'reader', a list of them, [] (none lit), or null (no spine)
+// where: 'chip' | 'film' | 'reader' | 'writer' (who makes the reader), a list of them, [] (none lit), or null (no spine)
 const DIM = '#A9AEB7';
-const SEG = { chip: [80, 640, INK, 'the chip'], film: [660, 1260, AMBER, 'the hints'], reader: [1280, 1840, BLUE, 'the reader'] };
+const SEG = { chip: [80, 640, INK, 'the chip'], film: [660, 1260, AMBER, 'the hints'], reader: [1280, 1840, BLUE, 'the reader'], writer: [1280, 1840, INK, 'the writer'] };
 function spine(svg, where) {
   const W = [].concat(where || []);
   let x = 1712;
@@ -192,6 +195,10 @@ build('m1', 4, (pid, st) => {
     T(svg, 635, 920, 'quantum', { ...CAP, anchor: 'middle' });
     path(svg, 'M1250 862V880H1840V862', { stroke: BLUE, 'stroke-width': 3.5, fill: 'none' });
     T(svg, 1545, 920, 'ordinary: this talk', { ...CAP, anchor: 'middle', fill: BLUE });
+    if (RHYME) {
+      T(svg, 1376, 320, 'someone writes this', { size: 44, hand: true, fill: BLUE });
+      path(svg, 'M1362 308 Q1322 318 1318 392', { stroke: BLUE, 'stroke-width': PEN, 'stroke-linecap': 'round', fill: 'none', 'stroke-dasharray': '10 8' });
+    }
   }
 });
 
@@ -450,20 +457,71 @@ build('p13', 3, (pid, st) => {
   T(svg, x0, 870, 'failed runs per 10,000', CAP);
 }
 
-// ---------------- 16: what our results don't show (sequence of three)
+// ================= THE BLOCK "Who writes the reader?" (?deck=rhyme only)
+// Ink only: grey is "writes only", ink "writes and runs it", dashed is Qiskit,
+// on the ladder and in the chart after it.
+const study = RHYME ? await (await fetch('study.json')).json() : null;
+const WAY = { without: { fill: QUIET }, with: { fill: INK } };
+
+// ---------------- the help ladder (sequence, as page 8; builds rungs, both ways, the baseline)
+if (RHYME) build('w1', 3, (pid, st) => {
+  const svg = slide(pid, 'Who writes the reader?', 'our own study · Rhyme is RhymeQ’s language, docs.rhymeq.com', 'writer',
+    { sub: 'Coding agents write small quantum programs in Rhyme, a new language. Each rung shows more of it.' });
+  const base = 540, X = (i) => 440 + i * 255, qx = 1740;
+  // one sheet of help, standing on the line; the shorter its lines, the less it says
+  const sheet = (x, h, w, full) => {
+    rect(svg, x - w / 2, base - h, w, h, { fill: PAPER, stroke: INK, 'stroke-width': 3 });
+    for (let y = base - h + 24, k = 0; y < base - 12; y += 20, k++) line(svg, x - w / 2 + 16, y, x - w / 2 + 16 + (w - 32) * (full ? (k % 4 === 3 ? 0.6 : 1) : 0.5), y, { stroke: QUIET, 'stroke-width': 4 });
+  };
+  const HELP = [
+    () => {},
+    (x) => sheet(x, 90, 110, false),
+    (x) => sheet(x, 170, 110, true),
+    (x) => { sheet(x - 48, 170, 84, true); sheet(x + 48, 170, 84, true); },
+    (x) => { for (const d of [-66, -22, 22, 66]) sheet(x + d, 230, 84, true); },
+  ];
+  line(svg, 330, base, 1570, base, { stroke: INK, 'stroke-width': 3 });
+  T(svg, 80, base - 34, 'what the', { ...LAB, weight: 500 });
+  T(svg, 80, base + 6, 'agent sees', { ...LAB, weight: 500 });
+  study.rungs.forEach((r, i) => {
+    HELP[i](X(i));
+    r.label.forEach((t, k) => T(svg, X(i), base + 52 + k * 40, t, { ...LAB, anchor: 'middle' }));
+  });
+  const mark = (x, y, way, on) => (on ? rect(svg, x - 24, y - 24, 48, 48, { rx: 4, ...WAY[way] }) : T(svg, x, y + 11, '–', { ...LAB, anchor: 'middle', fill: MUTED }));
+  const ways = [['without', 726, 'writes only', null], ['with', 836, 'writes, runs,', 'fixes']];
+  if (st >= 2) for (const [way, y, a, b] of ways) {
+    T(svg, 80, y + (b ? -8 : 12), a, { ...LAB, weight: 500 });
+    if (b) T(svg, 80, y + 32, b, { ...LAB, weight: 500 });
+    study.rungs.forEach((r, i) => mark(X(i), y, way, r[way]));
+  }
+  if (st >= 2) T(svg, 330, 930, `The same tasks on every rung. “Runs” means up to ${study.runs_allowed} tries before handing in.`, { ...CAP, size: 30 });
+  if (st >= 3) {
+    line(svg, 1605, 270, 1605, 880, { stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '12 9' });
+    line(svg, 1650, base, 1830, base, { stroke: INK, 'stroke-width': 3 });
+    T(svg, qx, 330, 'the baseline:', { ...LAB, anchor: 'middle' });
+    T(svg, qx, 382, 'Qiskit', { ...LAB, size: 44, weight: 600, anchor: 'middle' });
+    T(svg, qx, 422, 'well known', { ...CAP, size: 28, anchor: 'middle' });
+    T(svg, qx, base + 52, 'nothing', { ...LAB, anchor: 'middle' });
+    for (const [way, y] of ways) mark(qx, y, way, study.baseline[way]);
+  }
+});
+
+// ---------------- 16: what our results don't show (sequence of three; the block adds the study)
 {
   const svg = slide('p15', 'What our results don’t show', 'the article, section 10 and “What we could not show”', []);
+  const xs = RHYME ? [80, 510, 940, 1450] : [80, 690, 1300], W = RHYME ? 430 : 540;
   const item = (x0, n, head, sub, strong) => {
     const x = strong ? x0 : x0 - 40;
-    if (strong) rect(svg, x0, 260, 540, 600, { rx: 12, fill: BLUE_T, stroke: BLUE, 'stroke-width': 4 });
+    if (strong) rect(svg, x0, 260, W, 600, { rx: 12, fill: BLUE_T, stroke: BLUE, 'stroke-width': 4 });
     T(svg, x + 40, 400, n, { ...BIG, size: 56, fill: strong ? BLUE : MUTED });
     head.forEach((h, i) => T(svg, x + 40, 520 + i * 52, h, { ...LAB, size: 40, weight: 500, fill: strong ? BLUE : INK }));
     sub.forEach((h, i) => T(svg, x + 40, 660 + i * 42, h, { ...CAP, size: 30 }));
   };
-  item(80, '1', ['No faster', 'quantum algorithms'], ['A decoder lets a calculation', 'run longer. The quantum', 'part runs no faster.'], false);
-  item(690, '2', ['Small grids,', 'simulated noise'], ['Distance 3 and 5, the same', 'noise on every operation.', 'About larger grids, nothing.'], false);
-  item(1300, '3', ['Real recordings:', 'untested'], ['Every run of ours is a', 'simulation. The real chip', 'is the test still open.'], true);
-  T(svg, 1340, 820, 'the next step', { size: 34, family: 'sans', weight: 600, fill: BLUE });
+  item(xs[0], '1', ['No faster', 'quantum algorithms'], ['A decoder lets a calculation', 'run longer. The quantum', 'part runs no faster.'], false);
+  item(xs[1], '2', ['Small grids,', 'simulated noise'], ['Distance 3 and 5, the same', 'noise on every operation.', 'About larger grids, nothing.'], false);
+  item(xs[2], '3', ['Real recordings:', 'untested'], ['Every run of ours is a', 'simulation. The real chip', 'is the test still open.'], true);
+  T(svg, xs[2] + 40, 820, 'the next step', { size: 34, family: 'sans', weight: 600, fill: BLUE });
+  if (RHYME) item(xs[3], '4', ['The agents:', 'a small study'], ['One agent family, small', 'tasks, public docs only,', 'few runs per cell.'], false);
 }
 
 // ---------------- 17: the reading (page 1's scene, resolved: the film runs into the reader)
@@ -475,6 +533,8 @@ build('p13', 3, (pid, st) => {
   penRing(svg, 1495, 772, 325, 190, { stroke: BLUE, width: PEN + 1, seed: 7, start: 0.4 });
   path(svg, 'M1440 588 Q1420 540 1350 512', { stroke: BLUE, 'stroke-width': PEN, 'stroke-linecap': 'round', fill: 'none', 'stroke-dasharray': '10 8' });
   T(svg, 920, 450, 'one answer', { size: 44, hand: true, fill: BLUE }); T(svg, 920, 500, 'per round, in time', { size: 44, hand: true, fill: BLUE });
+  // the answer to page 3's note
+  if (RHYME) { T(svg, 920, 584, '…and someone', { size: 44, hand: true, fill: BLUE }); T(svg, 920, 634, 'has to write it', { size: 44, hand: true, fill: BLUE }); }
 }
 
 // ---------------- 18: the question (bookend of page 1)
@@ -485,8 +545,13 @@ build('p13', 3, (pid, st) => {
   T(svg, 80, 366, 'that learns', { size: 104, weight: TW, family: 'serif', fill: BLUE });
   T(svg, 80, 482, 'keep up with', { size: 104, weight: TW, family: 'serif', fill: BLUE });
   T(svg, 80, 598, 'a real chip?', { size: 104, weight: TW, family: 'serif', fill: BLUE });
-  T(svg, 82, 760, 'Questions welcome. The article, with every figure:', { ...CAP, size: 30 });
-  T(svg, 82, 820, 'thd-ai.github.io/ws27-papers/other-half/', { ...BIG, size: 34 });
+  const dy = RHYME ? 100 : 0;
+  if (RHYME) {
+    T(svg, 82, 704, 'How little does an agent need', { size: 44, family: 'sans', weight: 500 });
+    T(svg, 82, 760, 'to see to write one?', { size: 44, family: 'sans', weight: 500 });
+  }
+  T(svg, 82, 760 + dy, 'Questions welcome. The article, with every figure:', { ...CAP, size: 30 });
+  T(svg, 82, 820 + dy, 'thd-ai.github.io/ws27-papers/other-half/', { ...BIG, size: 34 });
 }
 
 // ================= BACKUPS (shown only when a question asks for them)
@@ -681,6 +746,35 @@ build('p13', 3, (pid, st) => {
     T(svg, 150, 330 + i * 120, t, { ...LAB, size: 34, fill: i === 3 ? AMBER : INK, weight: i === 3 ? 500 : 400 });
   });
   T(svg, 80, 880, 'Every check on the grid does this at once, every round.', { ...CAP, size: 30 });
+}
+
+// ---------------- B11: how a program passed (the block's; B10 waits for the run counts)
+if (RHYME) {
+  const svg = slide('b11', 'How a program passed', `total variation distance · Grover’s search, 8 values, 1 marked · exact values, before shot noise`, null,
+    { sub: `Every program runs ${study.shots.toLocaleString('en')} shots on a simulator.` });
+  T(svg, 80, 330, 'one right answer', { ...LAB, size: 36, weight: 500 });
+  T(svg, 80, 384, 'Every shot must', LAB);
+  T(svg, 80, 426, 'give it.', LAB);
+  T(svg, 80, 540, 'a spread of answers', { ...LAB, size: 36, weight: 500 });
+  T(svg, 80, 594, `At most ${study.tvd_max} from the`, LAB);
+  T(svg, 80, 636, 'right spread, as here:', LAB);
+  // Grover's search over 8 values: the chance of the marked one after r rounds;
+  // the other seven share the rest, so the distance is the difference in that chance
+  const p = (r) => Math.sin((2 * r + 1) * Math.asin(1 / Math.sqrt(8))) ** 2, best = 2;
+  const x0 = 900, k = 1150, h = 84;
+  T(svg, 560, 330, 'Grover’s search, by rounds', { ...LAB, size: 36, weight: 500 });
+  [1, 2, 3].forEach((r, i) => {
+    const y = 400 + i * 140, d = Math.abs(p(r) - p(best)), ok = d <= study.tvd_max;
+    T(svg, 560, y + 38, `${r} round${r > 1 ? 's' : ''}`, { ...LAB, size: 36, weight: 500 });
+    T(svg, 560, y + 78, ok ? 'passes' : 'fails', { ...CAP, size: 30, weight: ok ? 600 : 400, fill: ok ? INK : MUTED });
+    if (d > 0) hbar(svg, x0, y, d * k, h, { fill: QUIET });
+    T(svg, x0 + Math.max(d, study.tvd_max) * k + 24, y + h / 2 + 18, d ? d.toFixed(2) : '0', { ...BIG, size: 52 });
+  });
+  line(svg, x0, 380, x0, 790, { stroke: INK, 'stroke-width': 2 });
+  const lx = x0 + study.tvd_max * k;
+  line(svg, lx, 380, lx, 790, { stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '12 9' });
+  T(svg, lx, 834, `the limit, ${study.tvd_max}`, { ...LAB, size: 30, anchor: 'middle' });
+  T(svg, x0, 890, 'distance from the right spread', CAP);
 }
 
 window.DONE = true;
