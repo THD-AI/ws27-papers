@@ -97,7 +97,10 @@ function build(el, ctx) {
   const offset = d.years.map(() => 0);
   const compact = bands.map((b) => b.us.map((u, i) => { const at = offset[i]; offset[i] += u.cells; return at; }));
   const stackTop = offset.map((n) => base0 - Math.ceil(n / S.cols) * S.p);   // top of each year's stack
-  const split = (gg) => ease(span(gg, G(1, 0.05), G(1, 1.8)));
+  // the totals ride on this one: a number has to be readable while it moves, so
+  // it goes at 1.5 times its mean speed at most (ease goes at 3 times)
+  const calm = (p) => p * p * (3 - 2 * p);
+  const split = (gg) => calm(span(gg, G(1, 0.05), G(1, 1.8)));
   const splitK = (gg, k) => ease(span(gg, G(1, bandWin(k)[0]), G(1, bandWin(k)[1])));
 
   // years under the columns
