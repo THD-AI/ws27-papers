@@ -39,7 +39,7 @@ function build(el, ctx) {
   const dist = Math.round(Math.sqrt(Math.log2(cnt.patterns) + 1));   // d * d - 1 checks
   const err = `${Math.round(d.conditions.error_per_storing_qubit * 100)}%`;
   const svg = svgRoot(el, W, H,
-    `The eight checks of the smallest grid can fire in ${cnt.patterns} patterns. In ${cnt.differs} of them plain matching's answer is less likely than another; in ${cnt.tie_best} more, two answers are exactly as likely. `
+    `The eight checks of the smallest grid can fire in ${cnt.patterns} patterns. In ${cnt.differs} of them plain matching's answer is less likely than another; in ${cnt.tie_best} more, two or more answers are exactly as likely. `
     + `They occur in about ${share} of cases; in ${none} of cases no check fires. Counted by us at distance ${dist} with ${err} error per storing qubit and checks that are never wrong.`);
   svg.style.color = C.ink;
   const st = stage();
