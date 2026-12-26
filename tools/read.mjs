@@ -102,7 +102,7 @@ async function walkScene(index) {
 
     // the active passage is the one at the trigger line
     let want = 0;
-    let begun = passages[0].getBoundingClientRect().top <= line + 0.5 || (Math.min(stage.bottom, vh) - Math.max(stage.top, 0)) / Math.max(1, Math.min(stage.height, vh)) >= 0.4;
+    let begun = passages[0].getBoundingClientRect().top <= line + 0.5 || (Math.min(stage.bottom, vh) - Math.max(stage.top, 0)) / Math.max(1, Math.min(stage.height, vh)) >= (matchMedia('(pointer: coarse)').matches || stage.height > vh ? 0.4 : 0.7);   // startAt() in lib/article.js
     passages.forEach((p, i) => { if (p.getBoundingClientRect().top <= line + 0.5) want = i; });
     // a passage whose words have left the window hands over to the next one
     while (want < passages.length - 1 && words(passages[want]).bottom < floor + 12) { want++; begun = true; }
