@@ -2,7 +2,7 @@
   "id": "numbers",
   "reading": {
     "a": "The announcement said 40 of 100 contacts; the company's own slide says 32, and those are contacts that start with the software, not ones it finished.",
-    "b": "A customer account contacted care 7 times a year in 2021 and about 3 times in 2026; the software agents arrived late in that fall."
+    "b": "A customer account contacted care 7 times a year at the end of 2021, 3.3 times at the end of 2025 and 3.1 times in mid-2026; the software agents arrived late in that fall."
   },
   "tag": "company-reported",
   "plateA": {
@@ -86,12 +86,20 @@
       "years": [
         2022,
         2023,
-        2024,
-        2025
+        2024
       ],
       "value": null,
-      "note": "{a} to {b}: no figures published",
+      "note": "{a} to {b}: no figures found",
       "source": "R6-06"
+    },
+    "mid": {
+      "year": 2025,
+      "quarter": 4,
+      "value": 3.3,
+      "decimals": 1,
+      "when": "Q4 2025",
+      "source": "CXD-2026",
+      "why": "From T-Mobile's earnings presentation of 11 February 2026, as Customer Experience Dive reports it; the slide itself did not open. Kept out of `points`, which holds the two values of the investor-day slide."
     },
     "fall": {
       "value": 55,
@@ -112,7 +120,7 @@
       "source": "R6-14"
     },
     "unitWord": "contacts a year",
-    "drawing": "The two values are drawn as numbers over their dates on one axis; nothing joins them, because the values between are not published."
+    "drawing": "The two values of the slide are drawn as numbers over their dates on one axis, with the small 3.3 of the end of 2025 between them; nothing joins them, because no figures were found for 2022 to 2024."
   },
   "headline": {
     "a": "United States · of 100 contacts at T-Mobile US: how many did the software handle?",

@@ -4,6 +4,18 @@ Read `SPEC.md` first (figure contract, design system). Each figure below says wh
 
 Honesty rules that override looks: where a value is not published, draw the absence (an empty slot with an italic note "not published"), never an estimate. Never connect two measured points with a line that suggests the path between them. Company-reported figures carry a small mono tag `company-reported`.
 
+## Facts checked again (26 December 2026)
+
+Labels and values only; steps, durations and movement are unchanged. Where a section below still describes an earlier wording, the data files win.
+
+- **`numbers`**: plate B carries the one value found in between, 3.3 at Q4 2025 (CXD-2026, field `mid`), small and joined to nothing; the note on the gap now says "2022 to 2024: no figures found".
+- **`obstacles`**: the 2026 survey (R7-06, as of 24 November 2026): 65, 61, 60, 47, 41, 36. The two legal rows changed places.
+- **`rewire`**: "stayed with the bot" (T-Mobile's slide says "AI Chat Containment" and doesn't define it); the 14 ways are counted across nine countries.
+- **`repaint`**: "partly taken back later"; Klarna kept its assistant (CXD-2025).
+- **`permits`**: "lawsuits and most state rules, afterwards": California also asks for a risk assessment before some processing (CCPA-2025).
+- **`pairs`**: the Telekom column covers Germany or Europe; row 2 has a figure (100%, a target), row 4 the German one (2.1 million).
+- **`attitudes`**, **`exits`**, **`walls`**: headline, description and label say what the sources cover.
+
 ## Motion timing (17 November 2026): triggered by scroll, played by time
 
 A step now starts when its passage is reached and plays its timeline (t 0 to 1) over a set time; each figure exports `durations` in seconds, one per step (dotUni `docs/papers/innovation/loop-motion.md`). Inside a step things arrive in reading order at least 0.15 s apart, a label 0.2 to 0.4 s after what it names, and the timeline is busy over about 75% or more of t (measured as in `tools/timing.mjs`).
@@ -91,16 +103,16 @@ Five-second reading: "each row sets an American figure against a German one, and
 
 A designed table, not a chart. Ten rows. Columns: what is counted; United States; Germany; why they do not compare. The two values of a row sit on two short measuring strips that visibly do not share a scale or unit (different tick spacing, unit written at the end of each strip). The last column is one italic line. Row 6 is the only one marked "partly comparable". No red, no crosses.
 
-| # | What | United States | Germany | Why not |
+| # | What | T-Mobile US | Telekom, Germany or Europe | Why not |
 | --- | --- | --- | --- | --- |
-| 1 | Fewer contacts | more than 55% fewer contacts per account, Q4 2021 to Q2 2026 (achieved) | 50 to 55% fewer calls and chats by 2030 against 2023 (target) | achieved against target; per account against absolute |
-| 2 | Share handled by AI | about 32% of postpaid customers' contacts start with an AI agent, Q2 2026 | "every customer interaction … handled by AI or even assisted" | started by AI against touched by AI |
-| 3 | Chatbot success | 78% of chats never reach a person, Q2 2026 (25% in Q2 2024) | more than a third of requests resolved immediately, 2024 | not reaching a person is not the same as resolved |
-| 4 | Volume | no absolute number published | 2.6 million calls deflected by bots, first half of 2026 (Europe column of the slide; another slide gives 2.1 million for Germany) | no American number, no German total |
+| 1 | Fewer contacts | more than 55% fewer contacts per account, Q4 2021 to Q2 2026 (achieved) | 50 to 55% fewer calls and chats by 2030 against 2023, Telekom outside the US (target) | achieved against target; per account against absolute |
+| 2 | Share handled by AI | about 32% of postpaid customers' contacts start with an AI agent, Q2 2026 | 100% of calls handled first by AI by 2030, Telekom outside the US (target) | achieved against target; contacts against calls |
+| 3 | Chatbot success | 78% of chats stay with the bot, Q2 2026 (25% in Q2 2024) | more than a third of requests resolved immediately, 2024 | staying with the bot is not the same as resolved |
+| 4 | Volume | no absolute number published | 2.1 million calls deflected by the bot in Germany, first half of 2026 (R10-50); 2.6 million in Telekom's October release (R6-01) | no American number, no German total |
 | 5 | Voice bot | 21% more handled automatically than by the old phone menu | none for Germany; 49% in Greece for one product | other country, other measure |
 | 6 | Help for staff | assistant used in 74% of interactions; satisfaction up 12% where used | more than 12,000 staff on one desktop; calls 7% shorter | both assist people; different measures (partly comparable) |
-| 7 | Done digitally | more than 80% of upgrades, Q3 2026 | up to 70% of tariff changes by 2030 (target) | different transactions; achieved against target |
-| 8 | Satisfaction | score of 46 (one survey) | score above 67 (another kind of score) | two different scores |
+| 7 | Done digitally | more than 80% of upgrades, Q3 2026 | up to 70% of renewals and tariff changes by 2030, Telekom outside the US (target) | different transactions; achieved against target |
+| 8 | Satisfaction | score of 46 (one survey) | score above 67, Germany and Europe (another kind of score) | two different scores |
 | 9 | Savings | about 3 billion dollars of profit contribution by 2027 against 2025 | about 2.5 billion euros gross by 2030 against 2023, whole group outside the US | scope, measure and base year differ |
 | 10 | Cost of staff change | 531 million dollars of severance to September 2026 | not published | only one side is filed |
 
@@ -110,24 +122,24 @@ Sources for all rows: R6-06, R6-02, R6-03, R6-04, R6-16, R6-12, R6-14, R6-09, R6
 
 Five-second reading: "missing knowledge comes first; the law comes second and third".
 
-- Step 0: all six rows; missing knowledge in the field and the accent, 72% ringed, "first: know-how".
-- Step 1: unclear legal consequences (62%) and data protection (60%) take the field and the accent with the bracket "the law: second and third" (section 7 picks them up); missing knowledge back to plain ink, its label stays, muted.
+- Step 0: all six rows; missing knowledge in the field and the accent, 65% ringed, "first: know-how".
+- Step 1: data protection (61%) and unclear legal consequences (60%) take the field and the accent with the bracket "the law: second and third" (section 7 picks them up); missing knowledge back to plain ink, its label stays, muted.
 - Print: as before, knowledge in the field and the law rows marked quietly by the bracket.
 
-Six rows of unit dots, one dot is 2 percentage points, 50 dots to a full row, counted from zero at the left. Order as given. Missing knowledge in the accent; the two legal rows marked quietly, the others in ink. The value in mono at the end of each row. Note at the top row: "one dot is 2% of firms". Source R7-06 (Federal Statistical Office, 2025; firms that considered AI and do not use it; several answers possible; the six most named of the listed reasons are shown, and the figure's note says so).
+Six rows of unit dots, one dot is 2 percentage points, 50 dots to a full row, counted from zero at the left. Order as given. Missing knowledge in the accent; the two legal rows marked quietly, the others in ink. The value in mono at the end of each row. Note at the top row: "one dot is 2% of firms". Source R7-06 (Federal Statistical Office, 2026; firms that considered AI and do not use it; several answers possible; the six most named of the listed reasons are shown, and the figure's note says so).
 
 | Reason | % |
 | --- | --- |
-| Missing knowledge | 72 |
-| Unclear legal consequences | 62 |
-| Data protection | 60 |
-| Systems that do not fit | 45 |
-| Data not available or not good enough | 44 |
-| Cost | 32 |
+| Missing knowledge | 65 |
+| Data protection | 61 |
+| Unclear legal consequences | 60 |
+| Systems that do not fit | 47 |
+| Data not available or not good enough | 41 |
+| Cost | 36 |
 
 ## `exits` (scene, 3 steps): the agreed routes out
 
-Five-second reading: "about four thousand positions a year leave Telekom in Germany by agreed routes, most by partial retirement; severance is the one that doubled".
+Five-second reading: "about four thousand positions a year leave Telekom in Germany by agreed routes, most by partial retirement; severance is the one that almost doubled".
 
 - Step 0: one stack of marks per year, routes not told apart, the totals above each stack and "about 4,000 a year" (data: `average`, 20,223 over five years, rounded as in the text).
 - Step 1: each stack splits into the five routes on shared base lines; route labels arrive.
