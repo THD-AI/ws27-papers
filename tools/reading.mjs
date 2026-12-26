@@ -134,7 +134,7 @@ function recorder() {
   const R = { frames: [], runs: [], rests: [], pinned: [], moved: [], back: [], on: true };
   window.__reading = R;
   const at = new Map(players.map((p) => [p, { pos: p.pos, run: null }]));
-  const stages = [...document.querySelectorAll('.scene.is-live .scene-stage')].map((el) => ({ el, top: null }));
+  const stages = [...document.querySelectorAll('.scene.is-live .scene-stage')].map((el) => ({ el, away: null }));   // away: since when it is not in its place
   const blocks = [...document.querySelectorAll('main.body > *, .passage')].map((el) => ({ el, y: null }));
   const rail = document.querySelector('.rail-pin .fig-margin');
   let last = performance.now(), y0 = scrollY, turn = 0, railY = null, railDir = 0;
@@ -164,12 +164,15 @@ function recorder() {
     const y = scrollY, dy = y - y0;
     R.frames.push([+(now - last).toFixed(1), +dy.toFixed(1), document.documentElement.dataset.moving ? 1 : 0, Math.round(scrollX)]);
     for (const p of players) look(p, now);
-    // A pinned figure stays where it is while the page moves under it.
+    // A pinned figure stays where it is while the page moves under it. Leaving
+    // its place for a frame or two and coming back is a jerk; coming to it and
+    // being let go at the end of its scene are not.
     for (const s of stages) {
-      const css = getComputedStyle(s.el), top = s.el.getBoundingClientRect().top;
-      const pinned = css.position === 'sticky' && Math.abs(top - parseFloat(css.top)) < 6;
-      if (pinned && s.top !== null && Math.abs(top - s.top) > 0.5) R.pinned.push({ y: Math.round(y), by: +(top - s.top).toFixed(1), dy: +dy.toFixed(1), off: +(top - parseFloat(css.top)).toFixed(1), fig: s.el.closest('.scene').querySelector('[data-fig]')?.dataset.fig });
-      s.top = pinned ? top : null;
+      const css = getComputedStyle(s.el), off = css.position === 'sticky' ? s.el.getBoundingClientRect().top - parseFloat(css.top) : NaN;
+      if (Math.abs(off) <= 0.5) {
+        if (s.away?.frames > 0 && s.away.frames <= 3) R.pinned.push({ y: Math.round(y), by: s.away.by, fig: s.el.closest('.scene').querySelector('[data-fig]')?.dataset.fig });
+        s.away = { frames: 0, by: 0 };
+      } else if (s.away) { s.away.frames++; if (!(Math.abs(off) <= Math.abs(s.away.by))) s.away.by = +off.toFixed(1); }
     }
     // Every tenth frame: has a block of the text another place in the page?
     // All that lies below one change moves with it, so the first counts.
