@@ -234,7 +234,9 @@ function build(el, ctx) {
     text(after, wb, y3 - 11, `± ${us(live.plus_minus)}`, { family: 'mono', size: 11.5, anchor: 'end', fill: C.ink });
     const bg = g(l3);
     bracket(bg, xLast, y3 + 14, x(live.value), y3 + 14, 5, { stroke: C.ink, 'stroke-width': 1 });
-    const lab = text(bg, xLast, y3 + 35, `${live.label_on_page}:`, { ...noteO, hand: true });   // the ring's words
+    // the ring's words; on the narrow screen layout they are longer than the
+    // room to the right of the bracket's start, so they end with the lanes
+    const lab = text(bg, narrow && !print ? right : xLast, y3 + 35, `${live.label_on_page}:`, { ...noteO, hand: true, anchor: narrow && !print ? 'end' : 'start' });
     const big = narrow
       ? text(bg, xLast + 8, lab.bottom + 22, us(live.value), { family: 'mono', size: 15, weight: 500 })
       : text(bg, lab.right + 18, y3 + 35.5, us(live.value), { family: 'mono', size: 15, weight: 500 });
