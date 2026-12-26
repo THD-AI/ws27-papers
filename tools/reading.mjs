@@ -1,7 +1,7 @@
 // Reading: what a reader has on the screen while the page moves.
 //
 //   node tools/reading.mjs <slug> [device ...] [--pace slow,read,skim,flick,back] [--input keys,sideways,reduced]
-//        [--steps] [--shots] [--dist <folder>] [--out <folder>] [--headed]
+//        [--steps] [--shots] [--query a=b] [--dist <folder>] [--out <folder>] [--headed]
 //
 // motion.mjs asks whether a step is triggered by scroll and played by time,
 // timing.mjs how long it takes at reading pace, perf.mjs whether frames are
@@ -65,13 +65,13 @@ const INPUTS = ['keys', 'sideways', 'reduced'];
 const args = process.argv.slice(2);
 const has = (n) => args.includes('--' + n);
 const option = (n, d) => (has(n) ? args[args.indexOf('--' + n) + 1] : d);
-const [slug, ...names] = args.filter((a, i) => !a.startsWith('--') && !['--pace', '--input', '--dist', '--out'].includes(args[i - 1]));
+const [slug, ...names] = args.filter((a, i) => !a.startsWith('--') && !['--pace', '--input', '--query', '--dist', '--out'].includes(args[i - 1]));
 const list = (s) => s.split(',').filter(Boolean);
 const paces = list(option('pace', has('input') || has('steps') ? '' : Object.keys(PACES).join(',')));
 const inputs = list(option('input', ''));
 const wrong = [...names.filter((n) => !DEVICES[n]), ...paces.filter((p) => !PACES[p]), ...inputs.filter((i) => !INPUTS.includes(i))];
 if (!slug || wrong.length) {
-  console.error(`usage: node tools/reading.mjs <slug> [${Object.keys(DEVICES).join(' | ')} ...] [--pace ${Object.keys(PACES)}] [--input ${INPUTS}] [--steps] [--shots] [--dist <folder>] [--out <folder>] [--headed]${wrong.length ? '\nnot known: ' + wrong.join(', ') : ''}`);
+  console.error(`usage: node tools/reading.mjs <slug> [${Object.keys(DEVICES).join(' | ')} ...] [--pace ${Object.keys(PACES)}] [--input ${INPUTS}] [--steps] [--shots] [--query a=b] [--dist <folder>] [--out <folder>] [--headed]${wrong.length ? '\nnot known: ' + wrong.join(', ') : ''}`);
   process.exit(2);
 }
 const devices = names.length ? names : Object.keys(DEVICES);
@@ -325,7 +325,7 @@ async function open(d, reduced = false) {
   const page = await browser.newPage();
   if (reduced) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.setViewport({ width: d.width, height: d.height, isMobile: !!d.touch, hasTouch: !!d.touch, deviceScaleFactor: d.touch ? 2 : 1 });
-  await page.goto(`http://localhost:${port}/${slug}/`, { waitUntil: 'networkidle0', timeout: 90000 });
+  await page.goto(`http://localhost:${port}/${slug}/?${option('query', '')}`, { waitUntil: 'networkidle0', timeout: 90000 });
   await page.waitForFunction(() => document.documentElement.dataset.ready === '1', { timeout: 30000 });
   await wait(600);
   return { page, cdp: await page.createCDPSession() };
