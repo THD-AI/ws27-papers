@@ -1,6 +1,6 @@
 // Reading: what a reader has on the screen while the page moves.
 //
-//   node tools/reading.mjs <slug> [device ...] [--pace slow,skim,flick,back] [--input keys,sideways,reduced]
+//   node tools/reading.mjs <slug> [device ...] [--pace slow,read,skim,flick,back] [--input keys,sideways,reduced]
 //        [--steps] [--shots] [--dist <folder>] [--out <folder>] [--headed]
 //
 // motion.mjs asks whether a step is triggered by scroll and played by time,
@@ -18,8 +18,9 @@
 //   - sideways: can the page be pushed sideways?
 //   - reduced: with prefers-reduced-motion, does anything still play?
 // --steps, without scrolling: how fast the parts of each drawing move, in
-// pixels and in screens a second, at the engine's own pace; lettering apart,
-// as it has to be slower to be read while it moves.
+// pixels and in screens a second, at the engine's own pace. Three kinds, as an
+// eye does three things with them: what travels is followed, lettering that
+// travels is read on the way, and a line being drawn stays and is seen after.
 //
 // --shots writes a picture at every rest into <device>-<pace>/, for whoever
 // looks; a run with pictures is no measure of late frames.
@@ -53,6 +54,8 @@ const DEVICES = {
 // in ms, or 'played': until the drawing has come to rest, at most 3.5 s.
 const PACES = {
   slow: { touch: { far: 0.3, speed: 500, rest: 'played' }, wheel: { notches: 1, gap: 0, rest: 'played' } },
+  // a careful reader as people swipe: short, let go while moving, the page runs on
+  read: { touch: { far: 0.2, speed: 900, rest: 'played', fling: true }, wheel: { notches: 2, gap: 90, rest: 'played' } },
   skim: { touch: { far: 0.6, speed: 1200, rest: 500 }, wheel: { notches: 3, gap: 80, rest: 600 } },
   flick: { touch: { far: 0.7, speed: 3500, rest: 120, fling: true }, wheel: { notches: 10, gap: 35, rest: 200 } },
   back: { up: true, touch: { far: 0.6, speed: 1200, rest: 500 }, wheel: { notches: 3, gap: 80, rest: 600 } },
@@ -225,7 +228,7 @@ function speeds() {
     for (let k = 0; k < p.seq.length; k++) {
       const seconds = window.__engine.duration(p, k), n = Math.round(seconds * 60);
       const past = [];
-      let best = { v: 0 }, letters = 0, together = 0;
+      let best = { v: 0 }, travels = 0, letters = 0, drawn = 0, together = 0;
       for (let f = 0; f <= n; f++) {
         window.__engine.at(p, k + f / n);
         const o = svg.getBoundingClientRect();
@@ -243,12 +246,14 @@ function speeds() {
           const dx = Math.max(Math.abs(a[0] - b[0]), Math.abs(a[2] - b[2])), dy = Math.max(Math.abs(a[1] - b[1]), Math.abs(a[3] - b[3]));
           const tip = a[4] && b[4] ? Math.hypot(a[4][0] - b[4][0], a[4][1] - b[4][1]) : 0, move = Math.hypot(dx, dy), v = Math.max(tip, move) * 60 / TENTH;
           if (v > 5) many++;
-          if (parts[i].nodeName === 'text') letters = Math.max(letters, v);
+          if (parts[i].nodeName === 'text') letters = Math.max(letters, move * 60 / TENTH);
+          else if (tip) drawn = Math.max(drawn, tip * 60 / TENTH);
+          else travels = Math.max(travels, move * 60 / TENTH);
           if (v > best.v) best = { v, at: f / 60, what: parts[i].nodeName + (tip >= move ? ', drawn' : ', moved'), across: tip >= move && tip ? Math.abs(a[4][0] - b[4][0]) > Math.abs(a[4][1] - b[4][1]) : dx > dy };
         });
         together = Math.max(together, many);
       }
-      rows.push({ fig: slot.id, role: slot.role, step: p.seq[k], seconds: +seconds.toFixed(2), pxPerS: Math.round(best.v), screensPerS: +(best.v / (best.across ? innerWidth : innerHeight)).toFixed(2), at: +(best.at || 0).toFixed(2), what: best.what || 'only fades', lettersPxPerS: Math.round(letters), parts: parts.length, together, width: Math.round(box.width), height: Math.round(box.height) });
+      rows.push({ fig: slot.id, role: slot.role, step: p.seq[k], seconds: +seconds.toFixed(2), pxPerS: Math.round(best.v), screensPerS: +(best.v / (best.across ? innerWidth : innerHeight)).toFixed(2), at: +(best.at || 0).toFixed(2), what: best.what || 'only fades', travels: Math.round(travels), letters: Math.round(letters), drawn: Math.round(drawn), parts: parts.length, together, width: Math.round(box.width), height: Math.round(box.height) });
     }
     window.__engine.at(p, keep);
   }
