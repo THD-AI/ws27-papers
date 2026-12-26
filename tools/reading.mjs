@@ -1,7 +1,7 @@
 // Reading: what a reader has on the screen while the page moves.
 //
 //   node tools/reading.mjs <slug> [device ...] [--pace slow,read,skim,flick,back] [--input keys,sideways,reduced]
-//        [--steps] [--shots] [--query a=b] [--dist <folder>] [--out <folder>] [--headed]
+//        [--steps] [--shots] [--query a=b] [--finger <px a second>] [--dist <folder>] [--out <folder>] [--headed]
 //
 // motion.mjs asks whether a step is triggered by scroll and played by time,
 // timing.mjs how long it takes at reading pace, perf.mjs whether frames are
@@ -65,13 +65,13 @@ const INPUTS = ['keys', 'sideways', 'reduced'];
 const args = process.argv.slice(2);
 const has = (n) => args.includes('--' + n);
 const option = (n, d) => (has(n) ? args[args.indexOf('--' + n) + 1] : d);
-const [slug, ...names] = args.filter((a, i) => !a.startsWith('--') && !['--pace', '--input', '--query', '--dist', '--out'].includes(args[i - 1]));
+const [slug, ...names] = args.filter((a, i) => !a.startsWith('--') && !['--pace', '--input', '--query', '--finger', '--dist', '--out'].includes(args[i - 1]));
 const list = (s) => s.split(',').filter(Boolean);
 const paces = list(option('pace', has('input') || has('steps') ? '' : Object.keys(PACES).join(',')));
 const inputs = list(option('input', ''));
 const wrong = [...names.filter((n) => !DEVICES[n]), ...paces.filter((p) => !PACES[p]), ...inputs.filter((i) => !INPUTS.includes(i))];
 if (!slug || wrong.length) {
-  console.error(`usage: node tools/reading.mjs <slug> [${Object.keys(DEVICES).join(' | ')} ...] [--pace ${Object.keys(PACES)}] [--input ${INPUTS}] [--steps] [--shots] [--query a=b] [--dist <folder>] [--out <folder>] [--headed]${wrong.length ? '\nnot known: ' + wrong.join(', ') : ''}`);
+  console.error(`usage: node tools/reading.mjs <slug> [${Object.keys(DEVICES).join(' | ')} ...] [--pace ${Object.keys(PACES)}] [--input ${INPUTS}] [--steps] [--shots] [--query a=b] [--finger <px a second>] [--dist <folder>] [--out <folder>] [--headed]${wrong.length ? '\nnot known: ' + wrong.join(', ') : ''}`);
   process.exit(2);
 }
 const devices = names.length ? names : Object.keys(DEVICES);
@@ -288,7 +288,7 @@ async function move(page, cdp, d, pace, aside = 0) {
     // an emulated phone's page at all.
     const m = pace.touch, far = [aside * d.width * 0.45, down * d.height * m.far], length = Math.hypot(...far);
     const from = [x + far[0] / 2, (d.height + far[1]) / 2];
-    const t0 = performance.now(), clock = Date.now(), points = Math.ceil(length / m.speed / 0.016);
+    const t0 = performance.now(), clock = Date.now(), points = Math.ceil(length / Number(option('finger', m.speed)) / 0.016);
     const touch = (type, ms, p) => cdp.send('Input.dispatchTouchEvent', { type, timestamp: (clock + ms) / 1000, touchPoints: p ? [{ x: Math.round(p[0]), y: Math.round(p[1]) }] : [] });
     await touch('touchStart', 0, from);
     for (let i = 1; i <= points; i++) {
@@ -343,6 +343,7 @@ function line(name, { frames, runs, rests, pinned, moved, back }) {
     + `frames over 25 ms ${f.filter((q) => q[0] > 25).length} of ${f.length} (${f.filter((q) => q[0] > 25 && q[2]).length} while drawing), longest ${Math.round(Math.max(0, ...f.map((q) => q[0])))} ms`;
 }
 async function record(page, name, d, pace) {
+  await wait(150);   // a step in its last frames comes to its end
   const data = await page.evaluate(() => window.__reading.stop());
   writeFileSync(join(out, `${name}-${pace}.json`), JSON.stringify({ device: { name, ...d }, pace, ...data }));
   return data;
