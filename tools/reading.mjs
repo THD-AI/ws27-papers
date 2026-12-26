@@ -140,8 +140,8 @@ function recorder() {
     const a = at.get(p);
     if (p.pos === a.pos) return;
     const on = shown(p) && seen(drawing(p.slot)) > 0, dir = Math.sign(p.pos - a.pos);
-    const k = dir > 0 ? Math.floor(a.pos + 1e-6) : Math.ceil(a.pos - 1e-6) - 1;   // the step being played
-    if (!on && !a.run) { a.pos = p.pos; return; }                                 // set where nobody sees it
+    const k = dir > 0 ? Math.floor(a.pos + 0.0011) : Math.ceil(a.pos - 0.0011) - 1;   // the step being played
+    if ((!on && !a.run) || Math.abs(p.pos - a.pos) < 0.0011) { a.pos = p.pos; return; }                                 // set where nobody sees it
     if (a.run && (a.run.k !== k || a.run.dir !== dir)) {
       // it came to its end but for a rounding error, and the next step has begun
       if (a.run.dir > 0 && a.pos > a.run.k + 0.999) { a.run.done = true; a.run.end = viewOf(p, a.run.k); }
