@@ -84,6 +84,13 @@
    "per_100000_rounds": 350,
    "source": "GQA-2024"
   },
+  "matching_afterwards": {
+   "errors_per_round_percent": 0.27,
+   "plus_minus": 0.008,
+   "per_100000_rounds": 270,
+   "where": "supplement, Table S1 (Libra); in the text only, not drawn",
+   "source": "GQA-2024"
+  },
   "network_afterwards": {
    "errors_per_round_percent": 0.269,
    "plus_minus": 0.008,

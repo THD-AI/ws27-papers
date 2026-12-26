@@ -5,7 +5,7 @@
     "url": "https://doi.org/10.1038/s41586-024-08449-y",
     "type": "peer-reviewed article",
     "date": "9 December 2024 (online); volume dated 2025",
-    "note": "Also arXiv:2408.13687. Main text read in full and checked on 15 November 2026. Table S1 of the supplement (errors per round at distances 3 and 5) confirmed against the arXiv PDF on 16 November 2026. An Author Correction of 28 April 2026 exists (Nature 653, E5, DOI 10.1038/s41586-026-10559-8). Its open-access text was read on 16 November 2026 through a summarising fetch: it corrects labels in Fig. 3a (the axis now reads \"Repetition code distance\", and the key reads \"Ref. 17\" and \"This work\") and reports no change to data or conclusions. No number used here comes from that figure."
+    "note": "Also arXiv:2408.13687. Main text read in full and checked on 15 November 2026. Table S1 of the supplement (errors per round at distances 3 and 5) confirmed against the arXiv PDF on 16 November 2026; its offline matching value for the 72-qubit chip and the description of the live decoder (supplement III.D.2) on 26 December 2026. An Author Correction of 28 April 2026 exists (Nature 653, E5, DOI 10.1038/s41586-026-10559-8). Its open-access text was read on 16 November 2026 through a summarising fetch: it corrects labels in Fig. 3a (the axis now reads \"Repetition code distance\", and the key reads \"Ref. 17\" and \"This work\") and reports no change to data or conclusions. No number used here comes from that figure."
   },
   "GQA-2023": {
     "title": "Suppressing quantum errors by scaling a surface code logical qubit",
@@ -37,7 +37,15 @@
     "url": "https://doi.org/10.22331/q-2025-01-20-1600",
     "type": "peer-reviewed article",
     "date": "2025",
-    "note": "The paper behind PyMatching 2. Bibliographic data checked against Crossref; we used the software (version 2.4.0)."
+    "note": "The paper behind PyMatching 2; its abstract calls matching the most widely used decoder for several families of codes, surface codes included. Bibliographic data checked against Crossref; we used the software (version 2.4.0)."
+  },
+  "HMNF-2026": {
+    "title": "Correlated decoding loses the surface code's effective distance below threshold",
+    "publisher": "Hernando-Fuente, Majaniemi, van Nieuwenburg and Frohnert (Leiden University, Riverlane) · arXiv:2610.26785",
+    "url": "https://arxiv.org/abs/2610.26785",
+    "type": "preprint, not peer-reviewed",
+    "date": "19 October 2026 (v2 6 November 2026)",
+    "note": "Read in full (v2) on 26 December 2026. Tested with PyMatching 2.3.0 and Riverlane's own decoder. At distance 3 a single error defeats the two-pass method; under the noise model of its main results it does worse than plain matching there below 0.04%. Under uniform noise (its Fig. 6), the model closest to ours, it stays ahead at distance 3 at every level shown, down to about 0.007%. For matching it splits combined errors by kind of check; we used the simulator's default split."
   },
   "STIM-2021": {
     "title": "Stim: a fast stabilizer circuit simulator",
@@ -152,7 +160,7 @@
     "note": "results/correlated-check-2026-11-15.json. The single-mechanism result at distance 3 was reproduced by a second script written by a second AI agent; the pair check at distance 5 was not repeated."
   },
   "OWN-ENUM": {
-    "title": "All errors on the distance-3 grid, counted: 256 check patterns; on 24 the standard decoder’s answer is less likely than another, on 144 two answers are exactly as likely",
+    "title": "All errors on the distance-3 grid, counted: 256 check patterns; on 24 the standard decoder’s answer is less likely than another, on 144 two or more answers are exactly as likely",
     "publisher": "This work",
     "url": "",
     "type": "own measurement",
