@@ -1,18 +1,18 @@
 {
   "id": "pairs",
-  "headline": "United States and Germany · ten pairs of figures, and why none compares fully",
-  "reading": "Each row sets an American figure against a German one, and in every row they count different things.",
+  "headline": "T-Mobile US and Telekom · ten pairs of figures, and why none compares fully",
+  "reading": "Each row sets an American figure against one from Telekom in Germany or Europe, and in every row they count different things.",
   "note": "None compares fully; row 6 does in part.",
   "tag": "company-reported",
   "columns": [
     "What is counted",
     "T-Mobile US",
-    "Telekom, Germany",
+    "Telekom, Germany or Europe",
     "Why they do not compare"
   ],
   "short": {
     "us": "US",
-    "de": "DE"
+    "de": "DT"
   },
   "key": {
     "reported": "reported",
@@ -50,7 +50,7 @@
         ],
         "show": "50–55%",
         "status": "target",
-        "text": "fewer calls and chats by 2030 against 2023 (target)"
+        "text": "fewer calls and chats by 2030 against 2023, Telekom outside the US (target)"
       },
       "why": "achieved against target; per account against absolute",
       "source": [
@@ -71,12 +71,12 @@
         "text": "of postpaid customers' contacts start with an AI agent, Q2 2026"
       },
       "de": {
-        "value": null,
-        "absent": "no number",
-        "note": "The German side is a sentence, not a figure.",
-        "text": "“every customer interaction … handled by AI or even assisted”"
+        "value": 100,
+        "show": "100%",
+        "status": "target",
+        "text": "of calls handled first by AI by 2030, Telekom outside the US (target)"
       },
-      "why": "started by AI against touched by AI",
+      "why": "achieved against target; contacts against calls",
       "source": [
         "R6-06",
         "R6-02",
@@ -91,7 +91,7 @@
         "value": 78,
         "show": "78%",
         "status": "reported",
-        "text": "of chats never reach a person, Q2 2026 ([[25%]] in Q2 2024)"
+        "text": "of chats stay with the bot, Q2 2026; [[25%]] in Q2 2024"
       },
       "de": {
         "value": 0.3333,
@@ -100,7 +100,7 @@
         "status": "reported",
         "text": "of requests resolved immediately, 2024"
       },
-      "why": "not reaching a person is not the same as resolved",
+      "why": "staying with the bot is not the same as resolved",
       "source": [
         "R6-06",
         "R6-02",
@@ -125,10 +125,10 @@
         "text": "no absolute number published"
       },
       "de": {
-        "value": 2.6,
-        "show": "2.6 million",
+        "value": 2.1,
+        "show": "2.1 million",
         "status": "reported",
-        "text": "calls handled by Frag Magenta, first half of 2026, by Telekom's release"
+        "text": "calls deflected by the bot in Germany, first half of 2026 ([[2.6 million]] in Telekom's October release)"
       },
       "why": "no American number, no German total",
       "source": [
@@ -214,7 +214,7 @@
         "bound": "upto",
         "show": "up to 70%",
         "status": "target",
-        "text": "of tariff changes by 2030 (target)"
+        "text": "of renewals and tariff changes by 2030, Telekom outside the US (target)"
       },
       "why": "different transactions; achieved against target",
       "source": [
@@ -238,7 +238,7 @@
         "bound": "more",
         "show": "> 67",
         "status": "reported",
-        "text": "score (another kind of score)"
+        "text": "score, Germany and Europe (another kind of score)"
       },
       "why": "two different scores",
       "source": [
@@ -294,7 +294,7 @@
         "value": 531,
         "show": "$531 m",
         "status": "reported",
-        "text": "of severance to September 2026, in a restructuring that reduced organisational layers that the filings don't tie to the agents"
+        "text": "of severance to September 2026, in a restructuring to cut layers and duplicate roles that the filings don't tie to the agents"
       },
       "de": {
         "value": null,
