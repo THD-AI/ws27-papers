@@ -100,7 +100,12 @@ function build(el, ctx) {
       line(levels, R.x, yy, xr, yy, { stroke: C.ink, 'stroke-width': 1, 'stroke-dasharray': k === 'table' ? '1 4' : null, 'stroke-linecap': 'round' });
     }
     const lines = pn.curves.map((cv) => {
-      const pts = cv.points.map((q) => [x(q.training_shots), y(q.rate)]);
+      // a line starts where it comes in at the top edge: the part above the
+      // plate can't be seen, but it would be drawn and moved all the same.
+      // It starts a few units higher, so the clip and not its end meets the edge.
+      const all = cv.points.map((q) => [x(q.training_shots), y(q.rate)]);
+      const top = R.y - 4, k = all.findIndex((q) => q[1] >= top);
+      const pts = k > 0 ? [[lerp(all[k - 1][0], all[k][0], (top - all[k - 1][1]) / (all[k][1] - all[k - 1][1])), top], ...all.slice(k)] : all;
       const pth = path(body, pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(2)} ${q[1].toFixed(2)}`).join(''), { stroke: C.ink, 'stroke-width': 1.1, 'stroke-opacity': 0.85, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
       const wh = g(body);
       cv.points.forEach((q) => { if (q.rate <= YTOP) line(wh, x(q.training_shots), y(q.ci95[0]), x(q.training_shots), y(q.ci95[1]), { stroke: C.ink, 'stroke-width': 0.8 }); });
@@ -245,7 +250,7 @@ function build(el, ctx) {
   text(ig, I.x, I.y - 6, tall ? `distance ${d3.distance}: ends below both` : `distance ${d3.distance}: the network ends below both`, mono);
   st.fade(ig, 1.3, 1.45);
   st.on((gg) => {
-    const m = ease(span(gg, 1.02, 1.4));
+    const m = ease(span(gg, 1, 1.45));
     p3rKeep(m > 0);
     if (m <= 0) { p3.root.removeAttribute('transform'); p3.root.style.opacity = ''; return; }
     const kx = lerp(1, I.w / R.w, m), ky = lerp(1, I.h / R.h, m);
