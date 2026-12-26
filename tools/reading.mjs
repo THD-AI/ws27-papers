@@ -280,21 +280,23 @@ const rest = (page, how) => (how !== 'played' ? wait(how) : page.evaluate(() => 
 async function move(page, cdp, d, pace, aside = 0) {
   const x = Math.round(d.width / 2), up = pace.up ? -1 : 1, down = aside === 1 ? 0 : up;
   if (d.touch) {
-    // A finger as it moves: down, a point every few ms, up. With fling it
-    // leaves the glass while moving, and the page runs on by itself.
-    // (Input.synthesizeScrollGesture does not move an emulated phone's page.)
+    // A finger as it moves: down, a point every 16 ms, up. With fling it
+    // leaves the glass while moving, and the page runs on by itself: the
+    // browser takes the speed from the times sent along, without them it is
+    // lost (169 px of finger: 153 px of page without, about 290 with; a real
+    // phone runs on for longer). Input.synthesizeScrollGesture does not move
+    // an emulated phone's page at all.
     const m = pace.touch, far = [aside * d.width * 0.45, down * d.height * m.far], length = Math.hypot(...far);
     const from = [x + far[0] / 2, (d.height + far[1]) / 2];
-    const touch = (type, p) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: Math.round(p[0]), y: Math.round(p[1]) }] : [] });
-    await touch('touchStart', from);
-    const t0 = performance.now();
-    for (let share = 0; share < 1;) {
-      share = Math.min(1, ((performance.now() - t0) / 1000) * m.speed / length);
-      await touch('touchMove', [from[0] - far[0] * share, from[1] - far[1] * share]);
-      await wait(6);
+    const t0 = performance.now(), clock = Date.now(), points = Math.ceil(length / m.speed / 0.016);
+    const touch = (type, ms, p) => cdp.send('Input.dispatchTouchEvent', { type, timestamp: (clock + ms) / 1000, touchPoints: p ? [{ x: Math.round(p[0]), y: Math.round(p[1]) }] : [] });
+    await touch('touchStart', 0, from);
+    for (let i = 1; i <= points; i++) {
+      await wait(Math.max(0, i * 16 - (performance.now() - t0)));
+      await touch('touchMove', i * 16, [from[0] - far[0] * i / points, from[1] - far[1] * i / points]);
     }
-    if (!m.fling) await wait(90);
-    await touch('touchEnd');
+    if (!m.fling) await wait(120);
+    await touch('touchEnd', points * 16 + (m.fling ? 2 : 120));
   } else {
     const m = pace.wheel;
     for (let i = 0; i < m.notches; i++) {
