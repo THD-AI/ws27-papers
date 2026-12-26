@@ -77,7 +77,7 @@ Checked before every round, with the tools in `tools/`:
 - **Facts.** Every claim has a source in `sources.json` that was opened. The build fails on an unknown id.
 - **Render.**
   - `node tools/read.mjs <slug>` reports no problems: passages and the pinned figure stay in step, with no empty stretches.
-  - `node tools/shots.mjs <slug> --matrix` is clean at 17 sizes: no overflow, no text below the size floor.
+  - `node tools/shots.mjs <slug> --matrix` is clean at 23 sizes, monitors turned upright and wide ones included: no overflow, no text below the size floor.
   - The lab audit (`.shots/lab/shoot.mjs`) is clean for every changed figure, in wide, tall and print.
 - **Print.**
   - No page more than a quarter empty except the last.
@@ -113,6 +113,7 @@ The aim is every reader at 8 or more and a median near 9. Seven is acceptable wh
 - **A step must be triggered by the scroll and played by time.** A scroll-scrubbed step has no duration of its own: it lasts as long as the reader's scrolling. Drawn over 30–60 px it was one wheel tick, "bang, bang"; stretched to 320–400 px it lasted 10–30 s at reading pace and changed the figure while the passage before was still being read, a "jump scare" with a mouse wheel. Measure motion in seconds for real readers (a wheel, a trackpad), not in pixels of scroll.
 - **A reader who can drive the live page finds what stills can't: resize, rotation, flicks.** The third motion round passed every sheet and every timing run, yet a QA reader with puppeteer on the live page found that resizing a window mid-step set the figure, then scrolled again and replayed it; that turning a phone landed one passage early; that tablets held upright got no scroll telling at all, against the spec; and that a fast flick jumped to the second-last step. Each web round now has one reader who resizes, turns and flicks the live page, not only reads it.
 - **Timing is judged in seconds per transition.** `tools/timing.mjs` gives each step's real duration and when it completes against the reading of its passage; a motion editor reads those numbers and returns a retime table (figure, step, now, should be, why) that the figure builders apply. Pixels of scroll and frame sheets alone don't say whether a change is a flash, a build or a wait.
+- **A script that scrolls is not a finger.** On touch screens a drawing plays only while the page moves and rests when the finger does (11 December). A tool that sets the position by script and then waits sees neither. `tools/reading.mjs` swipes, turns the wheel and presses keys through the browser's own input.
 - **A web fix creates the next complaint.** Readers judge the experience as it is, so each fix needs a fresh look on all six devices, not only the one where the complaint came from.
 - **A merge does not deploy.** The site is the `gh-pages` branch, and each push replaces all of it. So a deploy runs every step from an up-to-date `main`, not only the step for the part that changed:
   - `node lib/build.mjs`, then `node tools/deck-offline.mjs renovate --site`, `node tools/qtalk-site.mjs --site` (without it the Quantum talk drops off the site) and `node tools/talk-card.mjs`;
@@ -136,6 +137,7 @@ node tools/perf.mjs <slug>                 # scroll trace: long tasks, layout sh
 node tools/motion.mjs <slug> [--frames <scene>[:<step>]]   # each step triggered by scroll, played by time; frame sequence of one step
 node tools/timing.mjs [slug] [WxH] [--wheel|--trackpad]     # real-time durations for a wheel and a trackpad reader at reading pace
 node tools/timing.mjs --video [slug]       # reading-pace videos into .shots/video/
+node tools/reading.mjs <slug> [device ...] [--pace …] [--input keys,sideways,reduced] [--steps]   # with a real finger, wheel and keys: what is in view when a step starts and ends, share of figure and text, jitter, speeds
 node tools/round.mjs <slug> <outDir>       # ALL reading material for a round from one build, with a manifest
 node tools/cards.mjs                       # social preview images
 node .shots/lab/shoot.mjs name="fig=<id>&layout=wide&step=2&t=1"   # one figure state
