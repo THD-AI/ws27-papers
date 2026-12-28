@@ -36,7 +36,7 @@ The table is our estimate of the best possible at distance 3, and the network's 
 It is unfair to the network: matching won't have the exact model on a chip. So the comparison leans towards matching.
 
 **Simulation or real data?** (B8)
-Only simulation. The test on Google's public recordings is the second half of our stop rule, and it is still open.
+Every run of ours shown in the talk is a simulation. Google's public recordings are the second half of our stop rule, and they are not part of this talk.
 
 **Is the correlated-matching problem a library bug or your mistake?** (B4)
 We don't know the cause. Plain matching corrects all 219 single error mechanisms; correlated matching gets 6 wrong in our setup (PyMatching 2.4.0, called as documented), and a second script written separately found the same six. We state it for our setup only and don't count the distance-3 lead over correlated matching.
