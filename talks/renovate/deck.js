@@ -13,15 +13,14 @@ if (PRINT) document.documentElement.classList.add('is-print');
 const FACES = ['400 40px "Libre Franklin"', '500 40px "Libre Franklin"', '600 40px "Libre Franklin"', '700 40px "Libre Franklin"',
   'italic 400 40px "Newsreader"', '400 40px "Newsreader"', '500 40px "Newsreader"', '400 40px "JetBrains Mono"'];
 
+// data/ is the talk's own copy, as it stood on 12 December 2026 (see README).
 async function loadData() {
-  const ids = ['numbers', 'exits', 'attitudes', 'obstacles', 'rewire', 'repaint', 'plan', 'permits', 'walls', 'pairs'];
+  const ids = ['numbers', 'exits', 'attitudes', 'obstacles', 'rewire', 'repaint', 'plan', 'permits', 'pairs'];
   const out = {};
   await Promise.all(ids.map(async (id) => {
-    const r = await fetch(`../../articles/renovate/data/${id}.json`);
+    const r = await fetch(`data/${id}.json`);
     out[id] = await r.json();
   }));
-  const s = await (await fetch('../../articles/renovate/sources.json')).json();
-  out.sources = s;
   return out;
 }
 
