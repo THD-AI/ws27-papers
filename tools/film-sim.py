@@ -2,7 +2,8 @@
 # the distance-7 surface code, as Stim simulates it. A lit point is a
 # detection event: a check whose answer changed since the round before.
 # Data only; the figure is drawn in JavaScript (figures/film.js).
-#   <seminar venv python> tools/film-sim.py > articles/other-half/data/film.json
+#   pip install stim==1.16.0   (the version recorded in film.json)
+#   python tools/film-sim.py > articles/other-half/data/film.json
 import json, sys
 import stim
 

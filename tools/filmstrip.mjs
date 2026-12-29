@@ -28,7 +28,7 @@ const server = http.createServer(async (req, res) => {
 await new Promise(r => server.listen(0, r));
 const port = server.address().port;
 
-const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
 const page = await browser.newPage();
 await page.setViewport({ width, height, deviceScaleFactor: 1 });
 await page.goto(`http://localhost:${port}/${slug}/`, { waitUntil: 'networkidle0' });

@@ -1,6 +1,6 @@
 # Questions to expect, and short answers
 
-For the five minutes after the talk. The questions are the ones the round 11 readers (the course professor and an AI-sceptical listener) said they would ask. Each answer uses only facts already in the article and the deck; the backup slide that helps is named. Say them in your own words, not from this page.
+For the five minutes after the talk of 12 December 2026. The answers use facts from the slides and from the article as they stood that day; where a slide or backup helps, it is named. The article has been corrected since, so where the two differ, trust the article.
 
 ## 1. Slide 4 says nobody can tell how much was the agents. Why copy the rebuild, then?
 
@@ -16,7 +16,7 @@ Today's cost per finished request against the agent's, with repeat contacts not 
 
 ## 4. "No dismissals" – but 4,000 positions a year still go. Isn't that replacement, only slower?
 
-Partly, yes, and that's why the title says it. Positions go by agreed routes, and any saving has to fit into those 4,000 a year. My point is what the agents are for: the people who stay are the first to train, and the agent works with them. At T-Mobile, in about three of four conversations, the staff see the system's recommendations. (Slide 6 notes, B1 row 6)
+Partly, yes, and that's why the title says it. Positions go by agreed routes, and any saving has to fit into those 4,000 a year. My point is what the agents are for: the people who stay are the first to train, and the agent works with them. At T-Mobile, in about three of four conversations, the staff see the system's recommendations. (B1, row 6)
 
 ## 5. Does the agreement cover outsourced call-centre staff? What happens after 2028?
 

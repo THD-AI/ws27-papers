@@ -1,4 +1,5 @@
-"""Clean a forge drawing for the big screen, as the Renovate drawings were cleaned
+"""Clean a drawing made with an image model for the big screen, as the Renovate
+drawings were cleaned
 (articles/renovate/art/SOURCES.md): the faint haze away from the strokes removed,
 the strokes set to solid ink, and the image doubled so the edges hold at 4K.
 

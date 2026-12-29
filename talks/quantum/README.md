@@ -1,7 +1,13 @@
 # The talk: The other half of a quantum computer
 
-Quantum Computing seminar, TH Deggendorf, group talk, Saturday 9 January 2027, 15 minutes.
+Quantum Computing seminar, TH Deggendorf, group talk, Saturday 9 January 2027, 15 minutes. It tells the article [The other half of a quantum computer](https://thd-ai.github.io/ws27-papers/other-half/) in eighteen pages, with nine backups for questions.
 
-The talk is in [`v6/`](v6/README.md): eighteen pages and nine backups, built by `node tools/qtalk-site.mjs` into one file to present from and the talk's page on the site. The same source builds a second deck with the block "Who writes the reader?" (see its README). [QUESTIONS.md](QUESTIONS.md) is the drill for the questions (its slide numbers are the first deck's).
+**Open the talk:** [thd-ai.github.io/ws27-papers/other-half/talk/](https://thd-ai.github.io/ws27-papers/other-half/talk/). Right, Space or a click: next. Left: back. N: notes. F: full screen. P: presenter mode in two windows.
 
-Earlier decks are kept under tags, not in this folder: the first sixteen-slide deck and its redesign (`talks/quantum/index.html`, `slides/`, `kit.js`, `tools/qdeck.mjs`, `tools/qdeck-site.mjs`) under `archive/quantum-deck-16`; v3.1, v4 and the player under `archive/quantum-deck-v31`, `archive/quantum-deck-v4` and `archive/quantum-deck-player`.
+- [`rehearsal/`](rehearsal/README.md): the kit for the speakers, with the script, the teleprompter, the study book and practice questions.
+- [`QUESTIONS.md`](QUESTIONS.md): questions we expect, with short answers and the page to open for each.
+- [`v6/`](v6/README.md): the source of the pages, the speaker notes and how to build them.
+
+The drawings were made with an image model, after a photograph by Lars Ploughman, CC BY-SA 2.0. [v6/README.md](v6/README.md#the-drawings) says how, and what is still open.
+
+Earlier decks are kept under the tags `archive/quantum-deck-16`, `archive/quantum-deck-v31`, `archive/quantum-deck-v4`, `archive/quantum-deck-v5` and `archive/quantum-deck-player`.

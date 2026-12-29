@@ -1,36 +1,30 @@
-# The opening drawing
+# The drawings
 
-`hero-line.png` and `hero-field.png` are the two layers of one drawing: the pen line, and the one colour field behind it. Both are 1536 × 1024 px with a transparent background. They are unchanged copies of `scenes/other-half/layers/whole-line.png` and `whole-field.png` in the Paper Studio (`PROJECTS/21-Paper-Studio`), copied on 16 November 2026. On 23 November 2026 the field's knock-outs of the pen line were closed (a morphological closing of its alpha, radius 6 px, `PROJECTS/21-Paper-Studio/forge/close-field.cjs`), so the field no longer shows a white ghost of the line where the two layers drift apart on scroll.
+The drawings of this article were made with an image model, not by hand. The model for the opening drawing was OpenAI's `gpt-image-2.6-sunburst`. Every number, chip check and label on the page is drawn by the page's own code, not by the model.
 
-| File | SHA-256 |
+| File | What it is |
 | --- | --- |
-| `hero-line.png` | `c0dd67ed0e68880006f599dd849675aab26618784b1a77c3e4ee4f6db9c97f03` |
-| `hero-field.png` | `5c52f8bd50e0bf45a6c03536d3350cb3919fbc4b6d028309a1b85ffe6237c7ea` |
+| `hero-line.png`, `hero-field.png` | The opening drawing in two layers: the pen line, and the one colour field behind it. 1536 × 1024 px, transparent |
+| `film-line.png`, `film-field.png` | The drawing of section 4, also in two layers: refrigerator and servers joined by a strip of film |
+| `film-frame.png` | One frame of that strip, enlarged |
+| `card.png` | The preview image for links, built by `tools/cards.mjs` from the opening drawing |
 
-## How it was made
+The opening drawing was split by colour into its two layers. Both layers were then recoloured to the article's palette (16 November 2026), and the thin gaps in the colour field were closed (23 November 2026). No line was redrawn.
 
-The drawing was made by an image model (OpenAI image API, model `gpt-image-2.6-sunburst`, as recorded in the forge's `raw/whole/r2/draw.json`), not by hand. The model was given three references and a written board (`forge/boards/whole.json`): Alexander Rudaev's own line reference for the hand, and two photographs of real hardware for the objects. The approved image is candidate 2 of round 2 of the board `whole` (15 November 2026). It was then split by colour into the line layer and the field layer with `forge/split.mjs`. Nothing was redrawn or retouched.
-
-No text, number or mark on the page comes from the model. The chip, the checks and every number are exact marks placed on top by the page.
-
-## References, as recorded in the forge's `refs/SOURCES.md`
+## References for the opening drawing
 
 | Reference | What it is | Page | Author | Licence |
 | --- | --- | --- | --- | --- |
-| `hand.png` | The hand: a crop of Alexander's own LinkedIn banner | – | Alexander Rudaev | Own work, all rights reserved |
-| `cryostat-ibm-q-ces.jpg` | "IBM Q at CES": the open dilution refrigerator of an IBM superconducting quantum computer, front view | https://commons.wikimedia.org/wiki/File:IBM_Q_at_CES_(39660636671).jpg | Lars Ploughman (via Flickr) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
-| `dell-poweredge.jpg` | "Dell PowerEdge Servers": two rack servers in a rack | https://commons.wikimedia.org/wiki/File:Dell_PowerEdge_Servers.jpg | Dsv | Public domain (released by the author) |
+| Line reference | The hand: a drawing by Alexander Rudaev | – | Alexander Rudaev | Own work, all rights reserved |
+| "IBM Q at CES" | The open dilution refrigerator of an IBM superconducting quantum computer, front view | https://commons.wikimedia.org/wiki/File:IBM_Q_at_CES_(39660636671).jpg | Lars Ploughman (via Flickr) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| "Dell PowerEdge Servers" | Two rack servers in a rack | https://commons.wikimedia.org/wiki/File:Dell_PowerEdge_Servers.jpg | Dsv | Public domain (released by the author) |
 
-The photographs themselves are not in this repository and are not published.
+The photographs are not in this repository. The film drawings were made from Alexander Rudaev's line drawing, a crop of the opening drawing and an earlier version of the film drawing; no further photograph was used.
 
-## Credit
+`film-virgil.woff2` is Virgil, the hand font that Excalidraw used before Excalifont. The labels in the film drawing are set in it. The notice inside the file reads "Copyright (c) 2011 by Your Own Font Foundry" and "Freeware for personal use". Which licence applies to it here has not been settled.
 
-The forge's record asks for this credit when a drawing made from the cryostat photograph is published:
+## Credit and licence
 
-> after a photograph by Lars Ploughman, CC BY-SA 2.0
+The article prints this credit under its title: after a photograph by Lars Ploughman, CC BY-SA 2.0.
 
-It stands in `text.md` in the line that starts with `Drawing:`.
-
-## Open
-
-The forge's record says: "Whether a loose pen drawing of a real machine counts as an adaptation under the share-alike clause is a legal question that has not been checked; decide it before the page goes public." That is still undecided. If the drawing counts as an adaptation, it would have to be offered under CC BY-SA as well.
+Whether a loose pen drawing of a photographed machine is an adaptation under the share-alike clause has not been checked. The question covers the opening drawing and the film drawing, which shows a refrigerator too. A drawing that counts as an adaptation has to be offered under CC BY-SA as well.

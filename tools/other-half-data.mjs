@@ -4,8 +4,8 @@
 //
 //   node tools/other-half-data.mjs [--results <folder>]
 //
-// <folder> is seminar/experiments/results in the Quantum course repository (private). Default: the
-// worktree next to this repository, or the environment variable QEC_RESULTS.
+// <folder> holds the group's result files (seeds, checks and timing as JSON). They are not in this
+// repository. The environment variable QEC_RESULTS can name the folder instead.
 //
 // Writes into articles/other-half/data/:
 //   learning.json         own learning curves, distance 3 and 5            OWN-D3, OWN-D5, OWN-D5-250M
@@ -26,9 +26,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..');
 const OUT = join(repo, 'articles', 'other-half', 'data');
 const argAt = process.argv.indexOf('--results');
-const RESULTS = resolve(argAt > 0 ? process.argv[argAt + 1]
-  : process.env.QEC_RESULTS || join(repo, '../../../../dotUni/.worktrees/quantum-seminar/seminar/experiments/results'));
-if (!existsSync(RESULTS)) { console.error('results folder not found: ' + RESULTS); process.exit(1); }
+const given = (argAt > 0 ? process.argv[argAt + 1] : process.env.QEC_RESULTS) || '';
+const RESULTS = given && resolve(given);
+if (!RESULTS || !existsSync(RESULTS)) { console.error(`results folder not found${RESULTS && `: ${RESULTS}`}; give --results <folder> or set QEC_RESULTS`); process.exit(1); }
 mkdirSync(OUT, { recursive: true });
 
 const read = rel => JSON.parse(readFileSync(join(RESULTS, rel), 'utf8'));
@@ -210,12 +210,12 @@ const qubits = {
 write('qubits.json', qubits);
 
 // ---------------------------------------------------------------- the enumeration at distance 3
-// A port of docs/proposal/paper/data/find_example.py (Quantum course repository), same order of loops.
+// Counts every error pattern exactly, in a fixed order of loops.
 // Every storing qubit suffers X, Z or Y with probability p/3 each; checks are perfect.
 const c3 = code(3), P_ENUM = 0.05;
-{ // the layout must be the proposal's
+{ // the layout must be the one the example was computed for
   const want = { x: [[0, 1, 3, 4], [4, 5, 7, 8], [1, 2], [6, 7]], z: [[1, 2, 4, 5], [3, 4, 6, 7], [0, 3], [5, 8]] };
-  for (const k of ['x', 'z']) c3[k].forEach((c, i) => { if (c.qubits.join() !== want[k][i].join()) throw new Error('layout differs from find_example.py'); });
+  for (const k of ['x', 'z']) c3[k].forEach((c, i) => { if (c.qubits.join() !== want[k][i].join()) throw new Error('layout differs from the one of the example'); });
 }
 const XS = c3.x.map(c => c.qubits), ZS = c3.z.map(c => c.qubits), LX = [0, 3, 6], LZ = [0, 1, 2];
 const all = Array.from({ length: 512 }, (_, i) => Array.from({ length: 9 }, (_, q) => (i >> (8 - q)) & 1));
@@ -270,19 +270,19 @@ const nTie = cells.filter(c => c.state === 'tie').length;
 const nTieBest = cells.filter(c => c.state === 'tie-best').length;
 if (differs.length !== 24) throw new Error('expected 24 patterns where matching is strictly less likely, got ' + differs.length);
 if (cells.length !== 256) throw new Error('expected 256 patterns, got ' + cells.length);
-// The proposal's Figure 1 shows the pattern z2 + x0 + x1. Several differing patterns are equally frequent
+// The article's example is the pattern z2 + x0 + x1. Several differing patterns are equally frequent
 // (mirror images of each other); which of them a sort lists first is decided by rounding, so it is named here
 // and checked to be one of the most frequent.
 const ex = differs.find(c => c.sx === '0010' && c.sz === '1100');
 const mostFrequent = differs.filter(c => +c.total.toPrecision(10) === +differs[0].total.toPrecision(10)).length;
-if (!ex || +ex.total.toPrecision(10) !== +differs[0].total.toPrecision(10)) throw new Error('the proposal\'s example is not among the most frequent differing patterns');
+if (!ex || +ex.total.toPrecision(10) !== +differs[0].total.toPrecision(10)) throw new Error('the article\'s example is not among the most frequent differing patterns');
 const exLikely = likeliestError(ex.sx, ex.sz, ex.ml);
 const firedIds = (bits, cs) => cs.filter((_, i) => bits[i] === '1').map(c => c.id);
 const pops = s => [...s].filter(ch => ch === '1').length;
 const order16 = Array.from({ length: 16 }, (_, i) => i.toString(2).padStart(4, '0')).sort((a, b) => pops(a) - pops(b) || (a < b ? 1 : -1));
 
 write('syndromes.json', {
-  ...head(['port of docs/proposal/paper/data/find_example.py']), source: 'OWN-ENUM',
+  ...head(['exact count of all errors, computed in tools/other-half-data.mjs']), source: 'OWN-ENUM',
   what: 'All 256 patterns of the eight checks at distance 3. For each: does the correction of smallest weight per kind of check (plain matching) belong to the most likely kind of correction?',
   conditions: { error_per_storing_qubit: P_ENUM, error_kinds: 'X, Z or Y, each with a third of that chance', checks: 'perfect, one round' },
   counts: { patterns: cells.length, differs: differs.length, same: cells.filter(c => c.state === 'same').length, tie: nTie, tie_best: nTieBest },
@@ -299,8 +299,8 @@ write('syndromes.json', {
 });
 
 write('lattice.json', {
-  ...head(['port of docs/proposal/paper/data/find_example.py']), source: 'OWN-ENUM',
-  what: 'The surface code at distance 3 and the computed example of the proposal\'s Figure 1.',
+  ...head(['exact count of all errors, computed in tools/other-half-data.mjs']), source: 'OWN-ENUM',
+  what: 'The surface code at distance 3 and the computed example of the article.',
   distance: 3, storing_qubits: 9, helpers: 8, total: 17,
   qubit_position: 'q = row * 3 + col, rows from the top, columns from the left',
   checks: c3.checks.map(checkOut),

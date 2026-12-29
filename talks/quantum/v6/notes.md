@@ -1,10 +1,10 @@
 # Speaker notes
 
-What the slides no longer say, so the speakers do. One field term per page, said once, out loud. Each row belongs to the page with that id in `index.html`; `{p9}` in a note becomes that page’s number. Rows marked `+` are said only in the deck with the block “Who writes the reader?”, after the page's own row; `w1`, `w2` and `b11` exist only there.
+What the slides no longer say, so the speakers do. One field term per page, said once, out loud. Each row belongs to the page with that id in `index.html`; `{p9}` in a note becomes that page’s number.
 
 | Page | Say | The field's word |
 |---|---|---|
-| p1 | (Credit, for the page and if asked; not on the slide.) The drawing here and on pages {p9} and {p17} was made with an image model from Alexander Rudaev's own line reference; the refrigerator is after a photograph by Lars Ploughman, "IBM Q at CES", CC BY-SA 2.0 (Wikimedia Commons). | |
+| p1 | Credit: the drawing here and on pages {p9} and {p17} was made with an image model from Alexander Rudaev's own line reference; the refrigerator is after a photograph by Lars Ploughman, "IBM Q at CES", CC BY-SA 2.0 (Wikimedia Commons). | |
 | p2 | Google, December 2024. The headline was speed: under five minutes against 10 septillion years, a benchmark with no known use. The errors are counted in the stored value, per 100,000 rounds of checks, read by matching, Google's standard decoder. | error suppression |
 | m1 | The map: the chip asks its checks every round, each round gives a frame of hints, an ordinary computer reads them and decides the fix. Everything after this is about the right half. | decoder |
 | p3 | Same chip, same data; only the decoder changed. 143 is the number in the paper's abstract. The network is of AlphaQubit's design, trained on simulations, then on the chip's data. | neural decoder |
@@ -22,10 +22,3 @@ What the slides no longer say, so the speakers do. One field term per page, said
 | p15 | Distance 3 and 5, the same noise on every operation. | circuit-level noise |
 | p16 | The goal is one answer per round, in time. | real-time decoding |
 | p17 | The open question, then questions. | |
-| m1+ | The pen note, "someone writes this": the decoder is a program, and somebody has to write it. Said once here, answered on page {w1}. | |
-| w1 | The same machine as on page {m1}, with the reader opened. It is a program: for every frame it looks at the checks that fired, finds the likeliest fix and sends it. Somebody has to write it. Could a coding agent? The agents have not written a decoder in our study; we start smaller, on the next page. | decoder |
-| w2 | We start small, with short programs instead of a decoder. The language is Rhyme, by RhymeQ: it is new, so an agent has probably hardly seen it. First we show the agent nothing. Then the function signatures: just the names of the commands and what each one takes, with no explanation. Then the reference, then the tutorials too, and at the end all the public documentation. The tasks stay the same. The question is how many of its programs give the right answer. We do it twice: once it hands in its program without running it, once it may run it up to five times first. The exception is the first step: with nothing to read, it never gets to run its program. To compare, the same tasks in Qiskit, which it has probably seen a lot of, with no documentation. (Without results, say: I have no results to show yet; RhymeQ sees them first. If asked: in Qiskit, too, it does the tasks both ways, without running and with up to five runs; the signatures come from the installed package; when a Rhyme program fails, the agent sees only the kind of error, not the message.) | in-context learning |
-| p15+ | The study: one agent family, small tasks, few runs of each. It says nothing about other agents, or about a whole decoder. | |
-| p16+ | The note from page {m1}, answered: and someone has to write it. | |
-| p17+ | Two open questions, one about the reader and one about its writer. | |
-| b11 | An exact task has one right answer, so every shot must give it. The others have a spread; the distance is half the sum of the differences. For Grover's search over 8 values, two rounds is right; one or three miss the limit. | total variation distance |

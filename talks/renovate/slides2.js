@@ -1,12 +1,12 @@
-// Loop 1 of the new deck (CONCEPT.md, "the pick"): one cable through the
-// whole talk, data as an engineer's drafting marks, the claim on the page
-// from the first click. Four key frames first: slides 1, 3, 5 and 13.
-// Every number comes from the article's data files; sources on the page.
+// The slides of the talk. One cable runs through the main slides, and data is
+// drawn with an engineer's drafting marks. Most numbers come from the data
+// files; a few are typed in. Slides with figures from outside name their
+// sources at the bottom.
 import { h, text, textSize } from '../../lib/fig.js';
 
 const C = { paper: '#FBFBFC', ink: '#15171C', muted: '#5C6370', hair: '#C9CDD4', faint: '#E3E6EB', accent: '#1F7A54', field: '#CDE9D9', mid: '#8A9099' };
 const L = 120, R = 1800, W = R - L;
-const LINE = '#505055';   // the ink of the cable, the sockets and (through the ink filter) the drawn plug and keys
+const LINE = '#505055';   // the ink of the cable and the sockets
 const CABLE_Y = 968;   // where the cable crosses the page edges between slides
 
 const T = (p, x, y, s, o = {}) => text(p, x, y, s, { family: 'sans', size: 36, fill: C.ink, free: true, ...o });
@@ -18,25 +18,12 @@ const dot = (p, x, y, r, o = {}) => h('circle', { cx: x, cy: y, r, ...o }, p);
 function svgOf(page) {
   const svg = h('svg', { viewBox: '0 0 1920 1080', width: 1920, height: 1080, role: 'img' });
   page.appendChild(svg);
-  // diagonal hatch: the drafting sign for masonry cut in section
   const defs = h('defs', {}, svg);
-  const pat = h('pattern', { id: 'masonry', width: 18, height: 18, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-  h('line', { x1: 0, y1: 0, x2: 0, y2: 18, stroke: C.mid, 'stroke-width': 2 }, pat);
   const gap = h('pattern', { id: 'gap', width: 14, height: 14, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
   h('line', { x1: 0, y1: 0, x2: 0, y2: 14, stroke: C.mid, 'stroke-width': 2.5 }, gap);
   const ink = h('filter', { id: 'ink', 'color-interpolation-filters': 'sRGB' }, defs);
   h('feColorMatrix', { type: 'matrix', values: '0 0 0 0 0.08  0 0 0 0 0.09  0 0 0 0 0.11  0 0 0 1.6 0' }, ink);
-  // a soft left edge for a drawing that would otherwise end in a hard crop
-  const lg = h('linearGradient', { id: 'fadeL', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
-  h('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': 0 }, lg);
-  h('stop', { offset: 0.14, 'stop-color': '#fff', 'stop-opacity': 1 }, lg);
-  const mk = h('mask', { id: 'fadeLeft', maskContentUnits: 'objectBoundingBox' }, defs);
-  h('rect', { x: 0, y: 0, width: 1, height: 1, fill: 'url(#fadeL)' }, mk);
   [['fadeDown', 1, 0], ['fadeUp', 0, 1]].forEach(([id, a0, a1]) => { const gr = h('linearGradient', { id, x1: 0, x2: 0, y1: 0, y2: 1 }, defs); h('stop', { offset: 0, 'stop-color': C.paper, 'stop-opacity': a0 }, gr); h('stop', { offset: 1, 'stop-color': C.paper, 'stop-opacity': a1 }, gr); });
-  const tg = h('linearGradient', { id: 'fadeTBg', x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
-  [[0, 0], [0.12, 1], [0.88, 1], [1, 0]].forEach(([o, a]) => h('stop', { offset: o, 'stop-color': '#fff', 'stop-opacity': a }, tg));
-  const mt = h('mask', { id: 'fadeTB', maskContentUnits: 'objectBoundingBox' }, defs);
-  h('rect', { x: 0, y: 0, width: 1, height: 1, fill: 'url(#fadeTBg)' }, mt);
   return svg;
 }
 
@@ -68,7 +55,7 @@ function art(p, file, x, y, k, crop, W = 1536, H = 1024, o = {}) {
 }
 // The plug drawn WITH its cord (deck-plug-side.png, 1536 x 1024): the cord, two
 // lines 53 px apart, leaves the left edge centred on y 541; the plug's face is
-// at x 1072, the pin tips at x 1294. At k = 22/53 its cord is the deck's tube.
+// at x 1072, the pin tips at x 1294.
 const SIDE = { w: 1536, h: 1024, cordY: 541, cordW: 53, face: 1072, tip: 1294 };
 // scaled so the drawn cord's line centres (49.5 px apart) sit on the code tube's (22 - 1.6)
 const KSIDE = (22 - 1.6) / 49.5;
@@ -78,8 +65,8 @@ function plugSide(p, x0, cy, o = {}) {
   art(p, 'deck-plug-side.png', x0, cy - SIDE.cordY * k, k, crop);
   return { tip: x0 + SIDE.tip * k, face: x0 + SIDE.face * k };
 }
-// The same plug drawn upright (deck-plug-up.png, 1024 x 1536): pin tips at y 254,
-// cord 51 px wide centred on x 502, straight down. Cropped at row 900; the code
+// The same plug drawn upright (deck-plug-up.png, 1024 x 1536): pin tips at y 268,
+// cord centred on x 502, straight down. Cropped at row 1100; the code
 // cable rises to meet it there.
 const UP = { w: 1024, cut: 1100, cordX: 502.1, cordW: 57, pinTop: 268 };
 // the drawn cord's line centres are 53.75 px apart; the code tube's are 20 - 1.6
@@ -93,7 +80,8 @@ function plugUp(p, cx, tipY) {
   art(p, 'deck-plug-up.png', x, y, k, [0, 0, UP.w, UP.cut], 1024, 1536);
 }
 // A socket face: a plate, a round recess and its own pattern of holes. Each
-// pattern is one way to prove who you are; no two alike, as no two standards are.
+// pattern is one way to prove who you are; they follow the plug types A to O
+// (without M).
 const HOLES = [
   [['v', -0.2, 0], ['v', 0.2, 0]],                                            // A
   [['v', -0.2, -0.08], ['v', 0.2, -0.08], ['c', 0, 0.22]],                    // B
@@ -142,7 +130,7 @@ function dim(svg, x1, x2, y, o = {}) {
   });
 }
 
-// The frame: title (the line he says, on the page from the first click), an
+// The frame: title (the line said aloud, on the page from the first click), an
 // optional line under it, the source, and where we are.
 function frame(svg, s, o = {}) {
   if (s.title) {
@@ -164,7 +152,7 @@ const add = (s) => { SLIDES.push(s); return s; };
 
 // 1 ---------------------------------------------------------------------------
 // An almost empty page: the cable comes in at the left and stops just short of
-// a brick wall. The plug isn't in. Wall and plug are drawn in his line.
+// a brick wall. The plug isn't in. Wall and plug are generated drawings.
 add({
   id: 'title', n: '', builds: 2, start: '0:00', clicks: ['the cable, the wall', 'the question'],
   landings: { 1: "Can Telekom copy what T-Mobile's agents did?" },
@@ -375,7 +363,7 @@ add({
     // rows 893-1193, the middle course centred on row 1040), with the channel cut
     // in code: straight sides, the cable laid in, the right half plastered flush.
     const k = 1.25, x = 1940 - 852 * k, y = 320, top = 885, rows = 307, cy = y + (1040 - top) * k, cut0 = x + 24, mid = 1450, hc = 22;
-    // the ink filter: a washed-out projector lost this wall's thin grey lines (loop 11)
+    // the ink filter: on a washed-out projector this wall's thin grey lines vanish
     art(svg, 'deck-wall.png', x, y, k, [172, top, 852, rows], 1024, 1536, { filter: 'url(#ink)' });
     // soften the crop at top and bottom with paper, so the strip doesn't end in a ruled edge
     [[y, 'fadeDown'], [y + rows * k - 46, 'fadeUp']].forEach(([yy, id]) => h('rect', { x, y: yy, width: 852 * k, height: 46, fill: `url(#${id})` }, svg));
@@ -396,7 +384,7 @@ add({
 });
 
 // ---------------------------------------------------------------------------
-// The rest of the deck, loop 3. Same grammar: solid = built or known, dashed =
+// The remaining slides. Same grammar: solid = built or known, dashed =
 // hidden, planned or unknown, green = the renovated or the current part. The
 // cable rests in the bottom band on evidence slides and acts on device slides.
 // ---------------------------------------------------------------------------
@@ -410,7 +398,6 @@ function bar100(svg, x0, x1, y, hh, v, o = {}) {
   ln(svg, X(v), y, X(v), y + hh, { stroke: o.col || C.accent, 'stroke-width': 4 });
   return X;
 }
-// The drawn key (1536 x 1024, ink x 103-1433, y 283-755): a permission.
 // Three drawn keys with rings (deck-key-1..3.png), short, medium and deep bitting:
 // read, undoable, fraud-prone. Placed by width; yBase = the bottom of the drawing.
 const KEYS = { 1: [1331, 269], 2: [1321, 277], 3: [1423, 280] };
@@ -786,7 +773,7 @@ add({
 // End ---------------------------------------------------------------------------
 add({
   id: 'end', end: true, builds: 1, clicks: ['questions'],
-  notes: '<p>Questions. The backups follow; their page numbers are on the cue sheet.</p>',
+  notes: '<p>Questions. The backups follow on pages 42 to 46.</p>',
   draw(page) {
     const svg = svgOf(page);
     pluggedIn(svg);
@@ -805,7 +792,7 @@ add({
 add({
   id: 'b1', backup: 'B1', n: 'B1', beat: 'Backup', builds: 1, clicks: ['table'], title: 'The ten pairs: none compares fully.',
   source: 'Sources per row in the article, appendix. Company figures; targets and outlooks marked.',
-  notes: '<p>Q3: why not compare the numbers directly?</p>',
+  notes: '<p>Why not compare the numbers directly?</p>',
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -828,7 +815,7 @@ add({
 add({
   id: 'b2', backup: 'B2', n: 'B2', beat: 'Backup', builds: 1, clicks: ['table'], title: 'Which rule bites, and when.',
   source: 'BetrVG §§ 76, 87, 90; GDPR Art. 35; AI Act (Regulation (EU) 2024/1689) as amended by Regulation (EU) 2026/1744.',
-  notes: '<p>Q8–Q11: the law in detail.</p>',
+  notes: '<p>The law in detail.</p>',
   draw(page) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -848,7 +835,7 @@ add({
 
 add({
   id: 'b3', backup: 'B3', n: 'B3', beat: 'Backup', builds: 1, clicks: ['list'], title: 'Keys enforced by the systems, not the model.',
-  notes: '<p>Q12, Q13: prompt injection, fraud.</p>',
+  notes: '<p>Prompt injection and fraud.</p>',
   draw(page) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -868,7 +855,7 @@ add({
 add({
   id: 'b4', backup: 'B4', n: 'B4', beat: 'Backup', builds: 1, clicks: ['bars'], title: 'On AI and jobs, no more worried. On monitoring, near the top of the EU.',
   source: 'Ipsos for Google 2025 and Ipsos AI Monitor 2025, in Stanford HAI AI Index 2026; Special Eurobarometer 554 (EU only).',
-  notes: '<p>Q16: are Germans just against AI?</p>',
+  notes: '<p>Are Germans just against AI?</p>',
   draw(page, b, data) {
     const svg = svgOf(page);
     frame(svg, this);
@@ -923,6 +910,6 @@ add({
   },
 });
 
-// The order of the talk; the file is written in the order the loops built it.
+// The order of the talk; the slides above are not in this order.
 const ORDER = ['title', 'agent', 'number', 'contacts', 'walls', 'rebuilt', 'simplify', 'walkback', 'staff', 'monitoring', 'checks', 'knowhow', 'steps1', 'step5', 'steps68', 'close', 'end', 'b1', 'b2', 'b3', 'b4', 'b5'];
 SLIDES.sort((a, z) => ORDER.indexOf(a.id) - ORDER.indexOf(z.id));

@@ -12,8 +12,7 @@
 //           board as a muted note under it. A second row arrives under it,
 //           "inside the framework agreement (2021)": a short check, so build
 //           and launch come visibly earlier.
-// No analogy in the drawing; the car comparison stays in the article text
-// (data/permits.json keeps its facts under "carsNote", "inFigure": false).
+// No analogy in the drawing; the car comparison is in the article text.
 // Lengths are schematic.
 import {
   mountFigure, svgRoot, colors, g, path, rect, line, text, textSize, stage, clamp, pen,

@@ -92,8 +92,8 @@ export function grid(parent, o) {
   // the fired field lies under the tile's own tint, so a fired check still
   // shows its kind (flips tinted, phase errors open)
   const gF = g(root), gT = g(root), gH = g(root), gQ = g(root), gE = g(root);
-  // lines thin with the pitch below about 20 px, so a small grid does not
-  // turn into black beads; at main's sizes nothing changes
+  // line weight follows the pitch, between 0.7 and 1.9, so a small grid does
+  // not turn into black beads
   const sw = Math.min(1.9, Math.max(0.7, pitch * 0.024)), swThin = Math.max(0.45, sw * 0.56);
   const tiles = {};
   checks.forEach((ch, i) => {

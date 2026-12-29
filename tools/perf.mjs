@@ -9,7 +9,7 @@
 // layout shift, largest contentful paint, and bytes loaded. Phones and
 // tablets run with the CPU slowed four times, as a mid-range phone.
 //
-// Budgets (the playbook's web gate): no long task over 50 ms while
+// Budgets: no long task over 50 ms while
 // scrolling, layout shift under 0.05, at most 5% of frames over 25 ms.
 // Writes .shots/perf-<slug>.md and exits 1 if a budget is missed.
 

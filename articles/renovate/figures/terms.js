@@ -74,8 +74,7 @@ function archive(P, C) {
 function keys(P, C) {
   // a bunch of keys on a split ring, hanging from a hook on a small board:
   // three cut keys of different lengths and bows, fanned out unevenly, none
-  // reaching the ground. (Two upright keys under a round ring, standing on
-  // the ground, were read as a person.)
+  // reaching the ground.
   const cx = 29, cy = 22, rr = 9.5;
   P.shape(box(cx - 14, 2, 28, 6), C.paper, 1.1);                   // the board
   P.line([[cx, 8], [cx, cy - rr + 1.5], [cx + 3, cy - rr - 1]], 1.2);   // the hook
