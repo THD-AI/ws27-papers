@@ -8,7 +8,7 @@
 //   step n (0, 1, 2): question n arrives in full ink; the questions before
 //   it stay where they are and step back to the muted colour. The third,
 //   monitoring of workers (EU only), is the one in the field, its 79% ringed.
-// Print shows all three in full ink, as before.
+// Print shows all three in full ink.
 import {
   mountFigure, svgRoot, colors, g, rect, line, text, textSize, cells, dots, plate, penRing, stage, fmt,
   ease, span,

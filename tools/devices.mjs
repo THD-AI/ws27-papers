@@ -4,7 +4,7 @@
 //
 // Runs tools/filmstrip.mjs for phones and tablets in both orientations, a
 // laptop and a desktop, and copies the sheets into outDir/<device>/ (default
-// .shots/<slug>/devices/). Readers on the web panel get these folders.
+// .shots/<slug>/devices/).
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, copyFileSync, rmSync } from 'node:fs';
@@ -15,8 +15,7 @@ if (!slug) { console.error('usage: node tools/devices.mjs <slug> [outDir]'); pro
 const out = outArg || join('.shots', slug, 'devices');
 const DEVICES = [
   ['phone-portrait', 390, 844, 6],
-  // the devices he reads on (18 November): a 360 x 800 phone, the iPhone SE,
-  // the Surface Pro 10 at 200% in both orientations
+  // a small Android phone, an iPhone SE, and a 2-in-1 tablet both ways
   ['phone-360', 360, 800, 6],
   ['iphone-se', 375, 667, 6],
   ['surface-portrait', 960, 1440, 4],
@@ -32,6 +31,7 @@ const DEVICES = [
 
 for (const [name, w, h, per] of DEVICES) {
   const shots = join('.shots', slug);
+  mkdirSync(shots, { recursive: true });
   for (const f of readdirSync(shots).filter((f) => f.startsWith(`strip-${w}x${h}-`))) rmSync(join(shots, f));
   execFileSync(process.execPath, ['tools/filmstrip.mjs', slug, String(w), String(h), String(per)], { stdio: 'inherit' });
   const dir = join(out, name);

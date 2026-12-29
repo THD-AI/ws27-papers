@@ -7,8 +7,8 @@
 //   step 1: the two legal rows (62%, 60%) take the field and the accent,
 //           with the bracket "the law: second and third"; missing knowledge
 //           goes back to plain ink, its label stays, muted.
-// Print draws the drawing as before: knowledge in the field, the law
-// marked quietly by the bracket.
+// Print: knowledge in the field, the law rows marked quietly by the
+// bracket.
 import {
   mountFigure, svgRoot, colors, g, rect, line, text, cells, dots, plate,
   leader, edge, penRing, stage, fmt, bracket, ease, span,
@@ -68,7 +68,7 @@ function build(el, ctx) {
 
   // Where the field is: step 0 on missing knowledge, step 1 on the two
   // legal rows. On paper the field stays on knowledge and the law rows keep
-  // their quiet bracket, as the drawing was before it was told in steps.
+  // their quiet bracket.
   // in reading order: knowledge gives the field up first (swapOut), then
   // the two legal rows take it (swap), then the bracket, then its words
   const swapOut = (gg) => (ctx.print ? 0 : ease(span(gg, 1.0, 1.34)));

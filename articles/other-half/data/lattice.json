@@ -2,10 +2,10 @@
  "generated": "2026-11-16",
  "generated_by": "tools/other-half-data.mjs",
  "inputs": [
-  "port of docs/proposal/paper/data/find_example.py"
+  "exact count of all errors, computed in tools/other-half-data.mjs"
  ],
  "source": "OWN-ENUM",
- "what": "The surface code at distance 3 and the computed example of the proposal's Figure 1.",
+ "what": "The surface code at distance 3 and the computed example of the article.",
  "distance": 3,
  "storing_qubits": 9,
  "helpers": 8,

@@ -88,7 +88,7 @@ ${css}
 ${body}
 </body></html>`;
 
-// Layout rules, from the social audit:
+// Layout rules:
 //   - no text below 34 px on the 1200 px canvas (about 14 px at feed size);
 //   - the bottom 90 px of the left third stays empty, because X lays the
 //     domain over that corner;

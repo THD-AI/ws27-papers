@@ -10,7 +10,7 @@
 //           group on phones).
 //   step 2: severance in the one field and the accent, "526 in 2021 → 1,016
 //           in 2025" with the pen ring; the other routes step back.
-// Print draws the last step with the other routes in full ink, as before.
+// Print draws the last step with the other routes in full ink.
 import {
   mountFigure, svgRoot, colors, g, rect, text, textSize, cells, dots,
   leader, bracket, penRing, stage, fmt, measure, h, FONTS, ease, span,
@@ -239,8 +239,8 @@ function build(el, ctx) {
   // step 2, severance: the note in the free rows of its band, and the pen ring
   const sev = ringBand.r.values, last = sev.length - 1;
   const ng = g(chart);
-  // Upright sans with tabular lining figures: the mono zero, small and
-  // beside italics, was read as an 8 ("1,816").
+  // Upright sans with tabular lining figures, so that a small zero cannot be
+  // taken for an 8.
   const rx = ringBox.w * (tall ? 0.6 : 0.66), ry = ringBox.h * (tall ? 0.72 : 0.74);
   const nSize = tall ? 14.5 : 16.5;
   const pieces = [
