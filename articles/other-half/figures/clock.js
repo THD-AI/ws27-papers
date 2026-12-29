@@ -265,7 +265,7 @@ function build(el, ctx) {
       line(axg, x(t), ay, x(t), ay + 5, { stroke: C.ink, 'stroke-width': 1 });
       text(axg, x(t), ay + 18, t === 0 ? '0' : String(t), { ...mono, anchor: 'middle' });
     }
-    // this view's own time: after the run ends (decision D1, reviews/v3-decisions)
+    // this view's own time: it starts when the run ends
     if (narrow) text(axg, B.x, ay + 36, 'after the run ends ·\nµs after the last round', { ...mono, lh: 15 });
     else text(axg, xLast - 12, ay + 4, 'after the run ends ·\nµs after the last round', { ...mono, anchor: 'end', lh: 14 });
 

@@ -38,7 +38,7 @@
    "kind": "measured on the 72-qubit chip at distance 5, for runs of up to 1,000,000 rounds (1.1 seconds); the delay stays roughly constant, so the decoder keeps pace",
    "keeps_pace": true,
    "time_needed_per_round": null,
-   "time_needed_per_round_note": "not in our notes; the paper states that a live decoder needs less than 1.1 per round and that this one's delay did not grow",
+   "time_needed_per_round_note": "not known to us; the paper states that a live decoder needs less than 1.1 per round and that this one's delay did not grow",
    "where": "Sec. V; Fig. 4d",
    "source": "GQA-2024",
    "label_on_page": "answer after the last round, average"
@@ -51,7 +51,7 @@
    "kind": "claimed in a preprint that has not been peer-reviewed: faster than 1 per round on commercial accelerators, surface code up to distance 11 (abstract)",
    "keeps_pace": "claimed",
    "source": "AQ2-2025",
-   "verified": "Read 16 November 2026 from the arXiv HTML through a summarising fetch: timed on Trillium TPU accelerators; the figure comparing speed and accuracy uses simulated noise; no loop with a quantum chip is reported. Whether the timing itself ran on simulated data could not be verified, so the tag on the page does not say so.",
+   "verified": "The arXiv HTML was read on 16 November 2026 in a summary by an AI assistant, not word for word: timed on Trillium TPU accelerators; the figure comparing speed and accuracy uses simulated noise; no loop with a quantum chip is reported. Whether the timing itself ran on simulated data could not be verified, so the tag on the page does not say so.",
    "tag_on_page": "claimed · under 1 µs per round on accelerator chips · up to distance 11 · preprint, not peer-reviewed"
   }
  ],

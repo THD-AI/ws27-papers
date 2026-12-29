@@ -1,6 +1,6 @@
 // syndromes: all 256 patterns of the eight checks at distance 3, one small
 // square each. A filled square is a pattern where plain matching's answer is
-// less likely than another (24 of them; on 144 more, two answers tie exactly). One pattern is shown enlarged, so
+// less likely than another (24 of them; on 144 more, two or more answers tie exactly). One pattern is shown enlarged, so
 // that a square can be read as "which of the 8 checks fired". States, order
 // and counts are from data/syndromes.json; nothing is sized or shaded by
 // probability.
