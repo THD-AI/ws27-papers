@@ -173,7 +173,7 @@ A preprint from December 2025 reports a network that keeps pace: under one milli
 
 We can't build a chip and we can't match Google's network. We can measure, in simulation, what a small neural decoder costs to train and run. The short answer: on the smallest grid our network soon beats plain matching; one grid larger it needs about 250 million examples to do so, and even then it stays behind correlated matching except at the lowest noise level. We simulate the surface code with Stim, a free simulator written at Google, and use its standard noise model. {{STIM-2021}}
 
-We wanted three measurements. First, whether a small network beats matching, and how many more examples it needs at distance 5 than at 3. Second, how long each decoder takes per run of three or five rounds on the same machine, next to how often it's wrong. Third, whether a network trained in simulation still works on the recordings Google has made public {{GQA-DATA-2022 GQA-DATA-2024}}, before and after it has seen some of them. We did the first, part of the second, and not the third.
+We wanted three measurements. First, whether a small network beats matching, and how many more examples it needs at distance 5 than at 3. Second, how long each decoder takes per run of three or five rounds on the same machine, next to how often it's wrong. Third, whether a network trained in simulation still works on the recordings Google has made public {{GQA-DATA-2022 GQA-DATA-2024}}, before and after it has seen some of them. This article reports the first and part of the second. The third is not in it.
 
 **What we ran.** One simulated run stores a logical qubit for as many rounds of checks as the grid's distance: three rounds at distance 3, five at distance 5. Every operation in the simulated circuit goes wrong with the same chance, which we call the noise level. Unless we say otherwise it is 0.5%, five times the one slip per thousand that the estimate in section 1 assumed. Every training step draws 4,096 fresh runs at one of seven noise levels between 0.2% and 1%, and afterwards every decoder reads the same 2 million fresh runs at each noise level. {{OWN-D3 OWN-D5}} No training batch is reused. The network is small and plain: three layers of 256 units. That makes 138,241 adjustable numbers at distance 3 and 162,817 at distance 5, few enough to train in minutes on a GPU. It is told only which checks fired, never how the grid is laid out. It gives one answer per run: was the stored value flipped or not.
 
@@ -239,7 +239,7 @@ Decoding we timed only roughly: on one laptop core, with an untrained network of
 
 :::
 
-Before starting we wrote down what would make us drop the idea: if the network needs so many more examples at distance 5 that a laptop can't train it, or if it loses on real recordings, then for a group like ours a neural decoder isn't worth its cost. We now have numbers for the first. On a laptop the long run would take under two hours per seed, so by the rule we set, the idea survives. But it took about 250 million examples to pass plain matching, and correlated matching, which needs no training and is free to download, stayed about a fifth ahead. {{OWN-D3 OWN-D5 OWN-D5-250M}} The second test, real recordings, is still open.
+Before starting we wrote down what would make us drop the idea: if the network needs so many more examples at distance 5 that a laptop can't train it, or if it loses on real recordings, then for a group like ours a neural decoder isn't worth its cost. We now have numbers for the first. On a laptop the long run would take under two hours per seed, so by the rule we set, the idea survives. But it took about 250 million examples to pass plain matching, and correlated matching, which needs no training and is free to download, stayed about a fifth ahead. {{OWN-D3 OWN-D5 OWN-D5-250M}} The second test, real recordings, is not part of this article.
 
 ## 10. What this doesn't show
 
@@ -249,7 +249,7 @@ Our numbers come from small grids and from a network far smaller than Google's. 
 
 ## What we could not show
 
-- How any of our decoders would do on a real chip. Every run of ours is a simulation with the same noise on every operation, unlike a real chip's errors (section 6), and matching was handed the exact error model. {{OWN-D3 OWN-D5 OWN-D5-250M OWN-TIME}}
+- How any of our decoders would do on a real chip. Every run of ours here is a simulation with the same noise on every operation, unlike a real chip's errors (section 6), and matching was handed the exact error model. {{OWN-D3 OWN-D5 OWN-D5-250M OWN-TIME}}
 - How our network does on the other of the two kinds of value a logical qubit can hold. We trained and tested it on one; only the check of the two matching decoders in section 9 covers both.
 - How many examples our network needs to reach correlated matching at distance 5, and whether it learns distance 7 at all.
 - Why correlated matching gets exactly those single errors and pairs wrong, and whether another version of the library does too. A preprint names a cause in the method (section 9), but its setup isn't ours.

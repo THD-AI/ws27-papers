@@ -9,7 +9,7 @@ What a reader should take from each figure in five seconds, where its data comes
 These come before looks.
 
 - The group's own results and Google's never share a plate or an axis. Each figure says whose numbers it shows.
-- Everything of ours is simulation, counting or arithmetic. No figure says what our decoders would do on a real chip.
+- Everything of ours in this article is simulation, counting or arithmetic. No figure says what our decoders would do on a real chip.
 - Our measured results are shown with 95% intervals, never as an average without the seeds behind it, and with the number of seeds. Seeds run later as a repeat are drawn like the others.
 - A claim that has not been reviewed is drawn dashed and open-ended, with the word "claimed".
 - An unknown value is left out or named as unknown, never estimated. No curve runs past its last point.
