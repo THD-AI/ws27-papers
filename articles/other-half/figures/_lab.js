@@ -13,7 +13,7 @@
 // across both columns and 86.5 mm in one.
 
 const FIGS = {
-  qubits:      { role: 'margin', steps: 6 },
+  qubits:      { role: 'margin', steps: 5 },
   lattice:     { role: 'scene',  steps: 6 },
   line:        { role: 'column', steps: 1 },
   syndromes:   { role: 'wide',   steps: 1 },
@@ -21,6 +21,7 @@ const FIGS = {
   learning:    { role: 'scene',  steps: 3 },
   noise:       { role: 'wide',   steps: 1 },
   clock:       { role: 'scene',  steps: 5 },
+  film:        { role: 'scene',  steps: 3 },
 };
 const MM = 96 / 25.4;
 

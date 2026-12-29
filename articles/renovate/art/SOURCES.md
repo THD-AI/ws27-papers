@@ -1,40 +1,31 @@
-# Sources of the opening drawing
+# Sources of the drawings
 
-The house drawing was generated with an image model from Alexander's own reference drawing. It was not drawn by hand.
+The drawings in this folder, except the preview card, were made with an image model from Alexander Rudaev's own line drawing. They were not drawn by hand. No text or number comes from the model.
 
-## Files
-
-| File | What it is |
-| --- | --- |
-| `house-line.png` | The pen line only, transparent background, ink colour `#26241F` |
-| `house-field.png` | The clay field only, one flat shape, colour `#E3C9B8`, transparent background |
-
-## How it was made
-
-- Date: 16 November 2026.
-- Tool: the Paper Studio forge, `PROJECTS/21-Paper-Studio/forge`, board `boards/house.json`.
-- Model: `gpt-image-2.6-sunburst` through the OpenAI image edits endpoint, `quality=xhigh`, `complexity=high`, `background=transparent`, size 2048×1152.
-- Rounds: three rounds of four candidates, twelve images in total. Approved: round 3, candidate 1 (`forge/raw/house/r3/c1.png`, copied by the forge to `forge/out/house.png`; the entry is in `forge/out/manifest.json`). The approval is an agent's first pass; Alexander has not looked yet.
-- Contact sheet of all rounds: `forge/raw/house/sheet.png`.
-
-## References passed to the model
-
-| File | Origin | Licence |
+| File | What it is | Used by |
 | --- | --- | --- |
-| `forge/refs/hand.png` | A crop of Alexander's own LinkedIn banner, used as the reference for the line and the colour field | Own work, all rights reserved |
+| `house-line.png` | The opening drawing, pen line only, `#15171C` | the article |
+| `house-field.png` | The opening drawing, colour field only, `#CDE9D9` | the article |
+| `card.png` | The preview card, rendered by `tools/cards.mjs` from the article's own figures | link previews |
+| `deck-wall.png`, `deck-plug-side.png`, `deck-plug-up.png`, `deck-key-1.png` to `deck-key-3.png` | A brick wall, a plug from two sides, three keys | the talk (`talks/renovate/`) |
 
-No other reference was passed. No photograph of a house or of a building site was used, so there is no third-party licence to credit.
+## How they were made
 
-## What was done after the model
+The model was `gpt-image-2.6-sunburst`, through OpenAI's image edits endpoint. The opening drawing is from 16 November 2026, the talk's drawings from 19 November 2026.
 
-- The approved image was split into line and field with `forge/split.mjs`.
-- Line layer: faint haze away from any stroke was removed (pixels that are not within two pixels of solid ink), and the ink was set to `#26241F`.
-- Field layer: the thin gaps that the line left in the field were closed, only the largest piece was kept, and the colour was set to `#E3C9B8`. The model's own field was darker (about `#D9BBAA`).
-- A flat `house.png` (the two cleaned layers on white, drawn only by the first deck) is kept under the tag `archive/renovate-deck-v1`.
-- Both files were rebuilt from raw pixels. They carry no prompt, key, EXIF, XMP or C2PA data; the PNG chunks are IHDR, pHYs, IDAT and IEND only.
+In the opening drawing, the faint haze away from the strokes was removed and the ink set to one colour. It was then split into its line and its field, the gaps that the line left in the field were closed, and both layers were set to the article's colours. The two files were rebuilt from raw pixels, so they carry no metadata from the model.
 
-## The deck's drawings (19 November 2026)
+In the talk, the slide code sets the ink of the keys and of the cut wall on slide 14.
 
-The deck draws six drawings: `deck-wall.png`, `deck-plug-side.png`, `deck-plug-up.png`, `deck-key-1.png`, `deck-key-2.png` and `deck-key-3.png`. They were made with the Paper Studio forge (`PROJECTS/21-Paper-Studio/forge`, the wall, plug and key boards), model `gpt-image-2.6-sunburst`, image edits with two references each: his own line drawing (`refs/hand.png`, own work) for the hand, and one real photograph from Wikimedia Commons for the object (origin, author and licence in the forge's `refs/sources.json`: BKS door key, CC BY-SA 4.0, Pittigrilli; CEE 7/7 plug, public domain, SomnusDe; brick wall, CC BY 4.0, PantheraLeo1359531). The approved candidates are in the forge's `out/manifest.json`. No text or numbers are generated; everything exact on a slide is drawn by code.
+## References given to the model
 
-Drawings the deck no longer uses (the wall chase and cable duct boards, the first key and plug, the plug body and the projector variants `*-proj.png`) were replaced and are kept under the tag `archive/renovate-deck-art-unused`.
+| Reference | For | Author | Licence |
+| --- | --- | --- | --- |
+| A line drawing (a crop of his LinkedIn banner) | the hand, in all drawings | Alexander Rudaev | own work, all rights reserved |
+| [Door key for lock type BKS Janus on keyring (cropped)](https://commons.wikimedia.org/wiki/File:Door_key_for_lock_type_BKS_Janus_on_keyring_(cropped).jpg) | the keys | Pittigrilli | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [CEE-7-7-Stecker](https://commons.wikimedia.org/wiki/File:CEE-7-7-Stecker.jpg) | the plug | SomnusDe | public domain |
+| [Textur einer Ziegelwand](https://commons.wikimedia.org/wiki/File:Textur_einer_Ziegelwand_20200704_DSC2676.jpg) | the wall | PantheraLeo1359531 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+
+No photograph was used for the opening drawing. The photographs are not in this repository. Whether the share-alike licence of the key photograph applies to the drawn keys has not been checked.
+
+Earlier drawings are kept under the tags `archive/renovate-deck-v1` and `archive/renovate-deck-art-unused`.

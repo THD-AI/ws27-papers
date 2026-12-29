@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>The other half of a quantum computer: the talk</title>
-<!-- The talk's player: the Renovate talk's player (tools/deck-offline.mjs), the
-     same keys and look, plus the mouse wheel (a clicker or the Flipper's Slides
-     remote scrolls) and a presenter mode in two windows.
+<!-- The talk's player: one file, no server needed. Keys as in the Renovate talk,
+     plus the mouse wheel and a presenter mode in two windows.
      tools/qtalk-site.mjs pours the fonts and pages in. -->
 <style>
 /*__FONTS__*/
@@ -84,7 +83,7 @@ function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 var slide = document.getElementById('slide'), notes = document.getElementById('notes');
 var n = Math.max(0, Math.min(PAGES.length - 1, (parseInt((location.hash || '').slice(1), 10) || 1) - 1));
 var AUDIENCE = /[?&]audience\b/.test(location.search);
-if (AUDIENCE) document.body.classList.add('audience', 'clean');
+if (AUDIENCE) document.body.classList.add('audience');
 var win = null, chan = null, t0 = null;
 
 function words(p) {
@@ -155,7 +154,6 @@ addEventListener('resize', function () { fit(); mode(); });
 document.addEventListener('fullscreenchange', mode);
 addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  document.body.classList.add('clean');
   if (['ArrowRight', ' ', 'PageDown', 'Enter', 'ArrowDown'].indexOf(e.key) >= 0) { e.preventDefault(); show(n + 1); }
   else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].indexOf(e.key) >= 0) { e.preventDefault(); show(n - 1); }
   else if (e.key === 'Home') show(0);
@@ -170,7 +168,7 @@ addEventListener('keydown', function (e) {
   }
   else if ((e.key === 'p' || e.key === 'P') && !AUDIENCE) presenter(!document.body.classList.contains('presenter'));
 });
-// The wheel: one notch, one page. A clicker or the Flipper's Slides remote scrolls.
+// The wheel: one notch, one page. Some clickers scroll instead of sending keys.
 var wheelAt = 0, wheelSum = 0;
 addEventListener('wheel', function (e) {
   if (e.target.closest && e.target.closest('#pnotes, #notes')) return; // the notes scroll
@@ -178,9 +176,9 @@ addEventListener('wheel', function (e) {
   var now = Date.now();
   if (now - wheelAt > 400) wheelSum = 0;
   wheelSum += e.deltaY;
-  if (Math.abs(wheelSum) >= 30 && now - wheelAt > 250) { document.body.classList.add('clean'); show(n + (wheelSum > 0 ? 1 : -1)); wheelAt = now; wheelSum = 0; }
+  if (Math.abs(wheelSum) >= 30 && now - wheelAt > 250) { show(n + (wheelSum > 0 ? 1 : -1)); wheelAt = now; wheelSum = 0; }
 }, { passive: false });
-slide.addEventListener('click', function () { document.body.classList.add('clean'); show(n + 1); });
+slide.addEventListener('click', function () { show(n + 1); });
 addEventListener('beforeprint', function () {
   var pr = document.getElementById('print');
   // every page once, complete: a build's earlier steps are left out

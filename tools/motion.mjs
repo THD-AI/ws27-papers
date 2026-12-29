@@ -4,10 +4,10 @@
 //   node tools/motion.mjs <slug> --frames <scene>[:<step>] [WxH] [--out <dir>] [--n 12]
 //
 // The scroll decides which step a figure shows, a clock decides how it gets
-// there (lib/article.js, "Scroll decides which step, time decides how").
-// Before that, steps were scrubbed by the scroll: over one wheel tick they
-// went "bang, bang" (17 November), at reading pace they lasted half a
-// minute. This tool scrolls each scene, each figure in the text, each margin
+// there (lib/article.js, "Scroll decides which step, time decides how"): a
+// step tied to the scroll itself would last one wheel tick or half a minute,
+// depending on the reader. This tool scrolls each scene, each figure in the
+// text, each margin
 // still and the margin scene in small steps (8 px, two frames each, in the
 // browser's real time) and checks that
 //   - between triggers the drawing does not change with the scroll (no step

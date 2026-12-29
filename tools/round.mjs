@@ -1,12 +1,12 @@
-// Reading material for one reader round, all from one build.
+// Everything a reviewer reads, all from one build.
 //
 //   node tools/round.mjs <slug> <outDir>
 //
 // Builds dist/, renders the paper (shots --quick writes print.pdf), the
 // device read-through sheets and the paper pages (pdftocairo), and writes
 // MANIFEST.md with the commit, the build time and what each folder holds.
-// Readers get <outDir> and nothing older: in two rounds a reader checked a
-// PDF made before that round's edits, because --matrix doesn't render print.
+// Fails if print.pdf was not rendered in this run, so the paper and the
+// screens always show the same text.
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readdirSync, statSync, rmSync, existsSync } from 'node:fs';
