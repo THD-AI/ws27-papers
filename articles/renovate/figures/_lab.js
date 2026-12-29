@@ -8,9 +8,8 @@
 //            own colours), audit=0 to hide the checks
 //
 // Frame widths follow lib/article.css: scenes about 708 px beside the text
-// at 1440, wide figures up to 928, column figures 552, phones 355, the
-// margin scene 224 (184 as a still on phones, 44 mm in print), print 180 mm
-// across both columns and 86.5 mm in one.
+// at 1440, wide figures up to 928, column figures 552, phones 355; print
+// 180 mm across both columns and 86.5 mm in one.
 
 const FIGS = {
   numbers:   { role: 'scene',  steps: 5 },
@@ -34,17 +33,15 @@ const auditEl = document.getElementById('audit');
 function frameWidth(id, layout, print) {
   if (q.get('w')) return Number(q.get('w'));
   const role = FIGS[id].role;
-  if (role === 'margin') return print ? Math.round(44 * MM) : layout === 'wide' ? 224 : 184;
   if (print) return Math.round((role === 'column' ? 86.5 : 180) * MM);
   if (layout === 'tall') return 355;
   return role === 'scene' ? 708 : role === 'wide' ? 928 : 552;
 }
 
-// What the shell passes: margin scenes are always 'tall'; in print a column
-// figure is 'tall', scenes and wide figures are 'wide'.
+// What the shell passes: in print a column figure is 'tall', scenes and wide
+// figures are 'wide'; on screen the layout asked for.
 function shellLayout(id, layout, print) {
   const role = FIGS[id].role;
-  if (role === 'margin') return 'tall';
   if (print) return role === 'column' ? 'tall' : 'wide';
   return layout;
 }
@@ -66,14 +63,13 @@ async function mountOne(parent, id, step, t, layout, print, title) {
   frame.style.aspectRatio = String(mod.aspect?.[lay] || (lay === 'tall' ? 0.8 : 1.6));
   cell.append(frame);
   parent.append(cell);
-  const margin = FIGS[id].role === 'margin';
   const ctx = {
-    layout: lay, print: print && !margin,
+    layout: lay, print,
     reduced: q.get('reduced') !== '0' || print, data, css,
   };
   const handle = mod.default(frame, ctx);
-  const s = print && !margin ? mod.steps - 1 : step;
-  handle.set(s, print && !margin ? 1 : t);
+  const s = print ? mod.steps - 1 : step;
+  handle.set(s, print ? 1 : t);
   return { frame, id, step: s, print, handle, steps: mod.steps };
 }
 
@@ -209,7 +205,6 @@ function index() {
       nav.append(document.createElement('br'));
     }
     const p = document.createElement('a'); p.href = `?fig=${id}&step=0&t=1&layout=wide&print=1`; p.textContent = 'print'; nav.append(p);
-    if (f.role === 'margin') { const s = document.createElement('a'); s.href = `?fig=${id}&sheet=1&print=1`; s.textContent = 'print sheet'; nav.append(s); }
   }
   lab.replaceWith(nav);
 }
@@ -225,7 +220,7 @@ async function main() {
   if (q.get('sheet') === '1') {
     const sheet = document.createElement('div');
     sheet.className = 'sheet';
-    const cols = Number(q.get('cols')) || (layout === 'tall' || FIGS[id].role === 'margin' ? 3 : 2);
+    const cols = Number(q.get('cols')) || (layout === 'tall' ? 3 : 2);
     sheet.style.gridTemplateColumns = `repeat(${cols}, max-content)`;
     lab.append(sheet);
     const ts = (q.get('ts') || '1').split(',').map(Number);

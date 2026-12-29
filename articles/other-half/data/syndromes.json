@@ -2,7 +2,7 @@
  "generated": "2026-11-23",
  "generated_by": "tools/other-half-data.mjs",
  "inputs": [
-  "port of docs/proposal/paper/data/find_example.py"
+  "exact count of all errors, computed in tools/other-half-data.mjs"
  ],
  "source": "OWN-ENUM",
  "what": "All 256 patterns of the eight checks at distance 3. For each: does the correction of smallest weight per kind of check (plain matching) belong to the most likely kind of correction?",

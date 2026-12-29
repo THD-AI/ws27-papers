@@ -1,48 +1,43 @@
 # WS27 papers
 
-Two long-form articles by Alexander Rudaev, winter semester 2026/27, TH Deggendorf. Each is one web page that tells its argument while you scroll and prints as a two-column paper with Ctrl+P.
+Two long-form articles and two talks from the winter semester 2026/27 at TH Deggendorf. Each article is one web page that tells its argument as you scroll, and prints as a two-column paper with Ctrl+P.
 
-| Article | Course | Folder |
-| --- | --- | --- |
-| Renovate, don't repaint | Innovation Management for AI | `articles/renovate/` |
-| The other half of a quantum computer | Quantum Computing seminar (group work) | `articles/other-half/` |
+| Topic | Course | Read | Talk |
+| --- | --- | --- | --- |
+| Renovate, don't repaint | Innovation Management for AI, by Alexander Rudaev | [article](https://thd-ai.github.io/ws27-papers/renovate/) | [slides](https://thd-ai.github.io/ws27-papers/renovate/talk/) |
+| The other half of a quantum computer | Quantum Computing seminar, group work | [article](https://thd-ai.github.io/ws27-papers/other-half/) | [slides](https://thd-ai.github.io/ws27-papers/other-half/talk/) |
 
-**State, 17 November 2026: drafts for review.** Every page carries "Draft for review" and stays out of search engines while its front matter is a draft. Everything else for search and sharing is in place: description, canonical link, Open Graph and Twitter cards with a preview image made from the article's own figure, structured data, a sitemap and icons. Set `draft: false` in an article's front matter, or drop "Draft" from its status line, to let search engines index it.
-
-## How it is made and reviewed
-
-The method is in [PLAYBOOK.md](PLAYBOOK.md). Each draft goes through the compound-engineering loop (brainstorm, plan, work, simplify, review, compound), and independent readers check it: twelve personas from the real audience plus fact, voice, web and performance auditors. Gates and a stop rule decide when a draft is ready.
+The Quantum article is group work and needs the group's agreement before it is published for good. Both articles are drafts for review and are kept out of search engines.
 
 ## How it is put together
 
-- `articles/<slug>/text.md` is the article. Each passage names its sources; scenes and figures are placed by short directives. The format is in [SPEC.md](SPEC.md).
-- `articles/<slug>/sources.json` lists every source. A source id that is not in the list fails the build.
-- `articles/<slug>/figures/*.js` draw the figures as SVG from `articles/<slug>/data/*.json`. No number is typed into drawing code. `FIGURES.md` in each folder says what a reader should take from each figure in five seconds.
-- `articles/<slug>/art/` holds the opening drawing in two layers, with `SOURCES.md` on how it was made.
-- `lib/` is the builder, the page styles and the scroll engine. `tools/` builds the source list, regenerates result data and takes review screenshots.
+- `articles/<slug>/`: text, sources, figure data, figure code and drawings.
+- `talks/`: slides and speaker notes; [`talks/quantum/rehearsal/`](talks/quantum/rehearsal/README.md) is the speakers' practice kit.
+- `lib/`: the page builder, styles and scroll engine.
+- `tools/`: checks, data scripts and talk builders.
+
+[SPEC.md](SPEC.md) describes the text format, the figure rules, the checks and how to publish.
+
+## Build
+
+With Node 22:
 
 ```
 npm install
-node lib/build.mjs            # writes dist/
-node tools/serve.mjs          # http://localhost:8822/
-node tools/shots.mjs renovate # screenshots and print PDF into .shots/
-node tools/perf.mjs renovate  # scroll performance on phones, tablets and laptops
-node tools/devices.mjs renovate  # read-through sheets for every device and orientation
-node tools/cards.mjs          # social preview cards and site icons
+node lib/build.mjs     # writes the articles to dist/
+node tools/serve.mjs   # http://localhost:8822/
 ```
 
-## What was checked, and what was not
+The checks and talk builders also need Google Chrome. Set `CHROME` to its path if it is not in the usual Windows folder.
 
-Checked: each text against its sources by an independent reviewer; the Quantum results recomputed from the raw result files and repeated by separately written code; every figure shown alone to a viewer who had not read the text; desktop, phone and print renderings looked at.
+## What was checked
 
-Not checked: no person other than the author has read either article. The drawings were made with an image model from the author's own line reference. The Quantum opening drawing used a photograph under CC BY-SA 2.0 as one reference; the credit is on the page, and whether share-alike applies is undecided. The Quantum article is group work and needs the group's agreement before it is made public for good.
+AI assistants checked the texts against their sources, and one wrote second scripts to check the Quantum results. The pages were looked at in desktop, phone and print sizes.
 
-## Publishing
+That is not peer review, and at the time of these drafts nobody but the authors had read them. The raw Quantum result files are not in this repository, so those numbers can't be recomputed from here alone.
 
-The site is the `gh-pages` branch, built from `dist/`, and a merge into `main` doesn't deploy it. The steps are in [PLAYBOOK.md](PLAYBOOK.md#what-the-first-run-taught), under "A merge does not deploy".
+## How it was made
 
-The talk page: right or space for the next page, left for back, N for the speaker notes, F for full screen. In full screen (F, F11 or a window the size of the screen) the notes are hidden.
+Research, code, drafts, figures and reviews were done with AI assistants. The authors chose the questions and are responsible for every claim. An image model made the pen drawings, from Alexander's own line drawing and, for some, photographs.
 
-## How this was made
-
-Research, code, drafts, figures and reviews were done with AI assistants under the author's direction. The questions, the choice of sources and every claim are the author's responsibility.
+Credits and licences: [Renovate](articles/renovate/art/SOURCES.md), [Quantum](articles/other-half/art/SOURCES.md). The Quantum opening drawing follows a photograph by Lars Ploughman, CC BY-SA 2.0. Whether share-alike applies to the drawings is undecided. The Excalifont typeface is under the [Open Font License](lib/vendor/excalifont/OFL.txt). The licence of the Virgil font in the film drawing [has not been settled](articles/other-half/art/SOURCES.md). The repository has no licence of its own yet.

@@ -5,9 +5,7 @@
 // this window shows the page now, the next one, the clock and the notes, with
 // the words for this build marked; a second window shows the slide, nothing else.
 //   node tools/deck-offline.mjs [renovate] [--site]
-// Writes .shots/deck/<talk>-v2/<talk>-talk.html. slides2.js is the only deck;
-// --v2 is still accepted and changes nothing (v1 is under the tag
-// archive/renovate-deck-v1).
+// Writes .shots/deck/<talk>-v2/<talk>-talk.html.
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -256,7 +254,7 @@ addEventListener('keydown', function (e) {
   else if ((e.key === 'p' || e.key === 'P') && !AUDIENCE) presenter(!document.body.classList.contains('presenter'));
 });
 slide.addEventListener('click', function (e) { if (e.target.closest('a')) return; document.body.classList.add('clean'); show(n + 1); });
-// The wheel: one notch, one page. A clicker or the Flipper's Slides remote scrolls.
+// The wheel: one notch, one page. Some presentation remotes send a scroll.
 var wheelAt = 0, wheelSum = 0;
 addEventListener('wheel', function (e) {
   // presenter window: the wheel never turns the page (previews, notes and buttons scroll or do nothing)

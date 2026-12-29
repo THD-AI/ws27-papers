@@ -1,9 +1,9 @@
 // film: what leaves a quantum computer, drawn as the opening drawing's cable.
-// Two forge drawings in the hand of the hero, both split into layers:
-//   art/film-line.png, art/film-field.png  board film-cable r2 c1: the lower
-//     refrigerator and the two servers, whole, joined by a wide strip of film
-//     with five frames;
-//   art/film-frame.png  board film-frame r1 c1: one frame of that strip, alone.
+// Two drawings in the hand of the opening drawing (art/SOURCES.md):
+//   art/film-line.png, art/film-field.png  the lower refrigerator and the two
+//     servers, whole, joined by a wide strip of film with five frames, in two
+//     layers;
+//   art/film-frame.png  one frame of that strip, alone.
 // Code adds only data, in the article's one grid language (shared.js): in
 // each drawn frame of the strip, the checks of one round whose answer changed
 // since the round before, as small accent squares over a faint ghost of the
@@ -107,8 +107,8 @@ function build(el, ctx) {
     });
   };
 
-  // the two machines named once, small, by hand, in Virgil (Excalidraw's
-  // hand font, OFL)
+  // the two machines named once, small, by hand, in the font
+  // Virgil (art/film-virgil.woff2)
   const L = (str, x, y, anchor = 'start', o = {}) => { const lg = g(svg); text(lg, x, y, str, { family: 'sans', size: tall ? 13 : 14, anchor, ...o }); return lg; };
   h('style', {}, svg).textContent = `@font-face { font-family: 'Virgil'; src: url('${art('film-virgil.woff2')}') format('woff2'); font-display: swap; }`;
   const nameO = { size: tall ? 13 : 15, fill: C.ink };

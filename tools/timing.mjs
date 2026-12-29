@@ -42,7 +42,7 @@ import { clockScript } from './clock.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const FFMPEG = process.env.FFMPEG || 'C:/ProgramData/chocolatey/bin/ffmpeg.exe';
+const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const args = process.argv.slice(2);
 const VIDEO = args.includes('--video');
 const slugs = args.filter((a) => /^[a-z][a-z-]+$/.test(a));
