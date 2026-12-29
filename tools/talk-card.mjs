@@ -1,7 +1,7 @@
 // The link preview of the two talk pages: a 1200 x 630 card made from each
 // talk's own title page, and the Open Graph and Twitter tags that point to it.
 // Run after deck-offline.mjs and qtalk-site.mjs have written dist/*/talk/.
-//   node tools/talk-card.mjs
+//   node tools/talk-card.mjs [other-half|renovate]     without a name: both
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,13 +21,15 @@ const TALKS = [
     description: 'The talk of the article: why Deutsche Telekom can’t bolt T-Mobile’s AI agents onto Germany, and what to rebuild first. Innovation Management for AI, TH Deggendorf, 12 December 2026.',
     alt: 'The talk’s title page: Renovate, don’t repaint, beside a line drawing of a plug in front of a brick wall.' },
 ];
+const only = process.argv[2];
+if (only && !TALKS.some((t) => t.dir === only)) throw new Error('no talk called ' + only);
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
 const page = await browser.newPage();
 // the whole title page fits the card's height (1120 x 630), on the page's own white
 await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 2 });
-for (const t of TALKS) {
+for (const t of TALKS.filter((x) => !only || x.dir === only)) {
   const file = join(ROOT, 'dist', t.dir, 'talk', 'index.html');
   await page.goto(pathToFileURL(file).href + '?audience#1', { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
