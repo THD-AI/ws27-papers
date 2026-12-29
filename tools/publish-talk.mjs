@@ -1,4 +1,4 @@
-// Puts the Quantum talk and its teleprompter on the site: builds both from main, shows what would
+// Puts the Quantum talk, its link preview and its teleprompter on the site: builds them from main, shows what would
 // change online, and uploads only after a typed "yes". Nothing else on the site is touched.
 //   node tools/publish-talk.mjs [--look]     --look: build and compare, never ask, never upload
 import { execFileSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..'), SITE = join(ROOT, '.shots', 'publish');
-const PAGES = ['other-half/talk/index.html', 'other-half/talk/teleprompter/index.html'], LIVE = 'https://thd-ai.github.io/ws27-papers/';
+const PAGES = ['other-half/talk/index.html', 'other-half/talk/teleprompter/index.html', 'other-half/talk/card.png'], LIVE = 'https://thd-ai.github.io/ws27-papers/';
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8' }).trim();
 const stop = (why) => { console.log(`\nStopped, nothing was published: ${why}`); process.exit(1); };
 const look = process.argv[2] === '--look';
@@ -26,6 +26,8 @@ if (!look) {
 // 2. build
 console.log('Building the slides, about a minute ...');
 execFileSync(process.execPath, [join(ROOT, 'tools', 'qtalk-site.mjs'), '--site'], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+// the picture and the title that a link to the talk shows in a chat
+execFileSync(process.execPath, [join(ROOT, 'tools', 'talk-card.mjs'), 'other-half'], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
 
 // 3. the site as it is now, in a folder of its own, with the new pages in it
 const clear = () => { try { git(ROOT, 'worktree', 'remove', '--force', SITE); } catch { rmSync(SITE, { recursive: true, force: true }); git(ROOT, 'worktree', 'prune'); } };
@@ -47,7 +49,7 @@ try {
       const before = git(SITE, 'rev-parse', '--short', 'HEAD');
       git(SITE, 'commit', '-q', '-m', `site: the Quantum talk and its teleprompter, main ${head.slice(0, 7)}`);
       git(SITE, 'push', '-q', 'origin', 'HEAD:gh-pages');
-      console.log(`\nPublished. It is online in about a minute:\n  ${PAGES.map((f) => LIVE + f.replace('index.html', '')).join('\n  ')}\n\nThe site before this was ${before}. If something looks wrong, say so: one revert on gh-pages brings it back.`);
+      console.log(`\nPublished. It is online in about a minute:\n  ${PAGES.filter((f) => f.endsWith('.html')).map((f) => LIVE + f.replace('index.html', '')).join('\n  ')}\n\nThe site before this was ${before}. If something looks wrong, say so: one revert on gh-pages brings it back.`);
     }
   }
 } catch (e) { clear(); stop(e.message); }
