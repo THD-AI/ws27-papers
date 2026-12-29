@@ -6,7 +6,8 @@
 // F: full screen. Ctrl+P: every page, one per sheet, at 13.333 x 7.5 in.
 //   node tools/qtalk-site.mjs [--site [rhyme]] [--results <results.csv> [--claim <title>]]
 // Writes quantum-talk.html (today's talk) and quantum-talk-rhyme.html (with the
-// block "Who writes the reader?"). --site publishes the first, --site rhyme the second.
+// block "Who writes the reader?"). --site publishes the first, --site rhyme the second,
+// and puts the teleprompter beside it (dist/other-half/talk/teleprompter/).
 // --results: the study's table, one row per run (cond, agent, task, attempt,
 // status, passed), for the study's page in quantum-talk-rhyme.html. It stays
 // outside this repository; without it that page shows the question and the test.
@@ -15,7 +16,7 @@
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { startServer } from './serve.mjs';
 
@@ -152,4 +153,7 @@ if (si > 0) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), built[deck]);
   console.log('wrote', join(dir, 'index.html'), `(${deck})`);
+  mkdirSync(join(dir, 'teleprompter'), { recursive: true });
+  copyFileSync(join(ROOT, 'talks', 'quantum', 'rehearsal', 'teleprompter.html'), join(dir, 'teleprompter', 'index.html'));
+  console.log('wrote', join(dir, 'teleprompter', 'index.html'));
 }
