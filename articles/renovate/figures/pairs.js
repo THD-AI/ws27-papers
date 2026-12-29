@@ -17,7 +17,7 @@ function build(el, ctx) {
   const C = colors(ctx), d = ctx.data, tall = ctx.layout === 'tall';
   const [W, H] = SIZE[tall ? 'tall' : 'wide'];
   const svg = svgRoot(el, W, H, `${d.reading} ${d.note} `
-    + d.rows.map((r) => `${r.n}. ${r.what}: United States ${r.us.show || r.us.absent}, Germany ${r.de.show || r.de.absent}; ${r.why}.`).join(' '));
+    + d.rows.map((r) => `${r.n}. ${r.what}: T-Mobile US ${r.us.show || r.us.absent}, Telekom ${r.de.show || r.de.absent}; ${r.why}.`).join(' '));
   svg.style.color = C.ink;
   const st = stage();
 

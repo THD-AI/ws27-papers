@@ -23,7 +23,7 @@
   "DESTATIS-2021": {
     "title": "Baugenehmigungen 2020 nach überwiegend verwendetem Baustoff (Destatis, reported by Baulinks)",
     "publisher": "Federal Statistical Office (Destatis)",
-    "date": "2021-10",
+    "date": "2021-07-05",
     "url": "https://www.baulinks.de/webplugin/2021/1028.php4",
     "type": "statistics"
   },
@@ -76,6 +76,13 @@
     "type": "SEC filing",
     "date": "2026-02-11"
   },
+  "CXD-2026": {
+    "title": "T-Mobile CEO says NPS is ‘the foundation of everything that we’re building’ (contacts per account, Q4 2025, from the earnings presentation)",
+    "publisher": "Customer Experience Dive",
+    "date": "2026-02-12",
+    "url": "https://www.customerexperiencedive.com/news/t-mobile-ceo-nps-foundation-of-everything/812127/",
+    "type": "press"
+  },
   "R6-08": {
     "title": "T-Mobile and OpenAI Join Forces to Revolutionize the Customer Experience with First-Ever Intent-Driven AI-Decisioning Platform",
     "publisher": "T-Mobile US",
@@ -105,11 +112,11 @@
     "date": "2026-10-05"
   },
   "R7-06": {
-    "title": "Gruende gegen die Nutzung von Technologien der kuenstlichen Intelligenz nach Beschaeftigtengroessenklassen, 2025",
+    "title": "Gruende gegen die Nutzung von Technologien der kuenstlichen Intelligenz nach Beschaeftigtengroessenklassen, 2026",
     "publisher": "Statistisches Bundesamt",
     "url": "https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/IKT-in-Unternehmen-IKT-Branche/Tabellen/ikti-gegen-nutzung-kuenstliche-intelligenz.html",
     "type": "official statistics",
-    "date": "2025-11-24"
+    "date": "2026-11-24"
   },
   "BRS-2021": {
     "title": "The Productivity J-Curve: How Intangibles Complement General Purpose Technologies. American Economic Journal: Macroeconomics 13(1), 333–372",
@@ -128,6 +135,20 @@
     "title": "Klarna hires service agents again, 9 May 2025",
     "publisher": "Entrepreneur",
     "url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396",
+    "type": "press"
+  },
+  "CXD-2025": {
+    "title": "Klarna says its AI agent is doing the work of 853 employees",
+    "publisher": "Customer Experience Dive",
+    "date": "2025-11-20",
+    "url": "https://www.customerexperiencedive.com/news/klarna-says-ai-agent-work-853-employees/805987/",
+    "type": "press"
+  },
+  "TC-2025": {
+    "title": "Klarna CEO doubts that other companies will replace Salesforce with AI",
+    "publisher": "TechCrunch",
+    "date": "2025-03-04",
+    "url": "https://techcrunch.com/2025/03/04/klarna-ceo-doubts-that-other-companies-will-replace-salesforce-with-ai",
     "type": "press"
   },
   "CBA-2025": {
@@ -163,6 +184,13 @@
     "publisher": "Deutscher Gewerkschaftsbund (DGB), Tarifmeldung",
     "date": "2026",
     "url": "https://www.dgb.de/service/weiterer-service/tarifmeldungen/tarifmeldung/tarifergebnis-deutsche-telekom-mehr-entgelt-kuendigungsschutz-und-erstmals-mitgliederbonus/",
+    "type": "union release"
+  },
+  "VERDI-2026": {
+    "title": "Tarifkommission stimmt zu – Tarifergebnis Telekom steht",
+    "publisher": "ver.di",
+    "date": "2026-06-19",
+    "url": "https://www.verdi.de/ikt-nrw/tarifbewegungen/tarifkommission-stimmt-tarifergebnis-telekom-steht",
     "type": "union release"
   },
   "R12-01": {
@@ -231,6 +259,13 @@
     "type": "state agency",
     "date": "2025-09-23"
   },
+  "CCPA-2025": {
+    "title": "CCPA regulations on risk assessments, cybersecurity audits and automated decisionmaking, approved text (§ 7155)",
+    "publisher": "California Privacy Protection Agency",
+    "date": "2025-09-23",
+    "url": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf",
+    "type": "legal text"
+  },
   "R11-43": {
     "title": "U.S. Federal Court Allows CIPA Class Action Against AI Customer Service Provider to Proceed",
     "publisher": "Wilson Sonsini",
@@ -248,6 +283,13 @@
     "title": "Betriebsverfassungsgesetz § 87",
     "publisher": "Germany",
     "url": "https://www.gesetze-im-internet.de/betrvg/__87.html",
+    "type": "legal text"
+  },
+  "BAG-2024": {
+    "title": "Beschluss vom 16. Juli 2024, 1 ABR 16/23 (what makes a system „bestimmt“ to monitor under § 87(1) no. 6)",
+    "publisher": "Bundesarbeitsgericht (Federal Labour Court)",
+    "date": "2024-07-16",
+    "url": "https://www.bundesarbeitsgericht.de/wp-content/uploads/2024/11/1-ABR-16-23.pdf",
     "type": "legal text"
   },
   "R11-08": {

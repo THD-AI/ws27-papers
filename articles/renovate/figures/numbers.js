@@ -1,7 +1,8 @@
 // numbers: what the 40% and the 55% are.
 // Plate A (steps 0 to 2): 100 contacts as a 10 by 10 grid.
 // Plate B (steps 3 and 4): contacts per account in a year, the two published
-// values as large numbers on one date axis, nothing drawn between them.
+// values as large numbers on one date axis, the 3.3 found in between small
+// on its date, nothing joining them.
 // Print: both plates side by side.
 import {
   mountFigure, svgRoot, colors, g, line, circle, rect, text, cells, plate,
@@ -188,8 +189,9 @@ function plateA(svg, C, d, tall, st, keep, big) {
 
 // ---------------------------------------------------------------------------
 // Plate B. One date axis, 2021 to 2026, with the two published points as
-// large numbers over their dates; nothing is drawn between them (no line,
-// no arrow), because the path between is not published. It assembles in
+// large numbers over their dates, and the one value found in between, small
+// on its own date; nothing joins them (no line, no arrow), because the path
+// between is not published. It assembles in
 // order while plate A leaves (XA): the axis draws from the left, the first
 // number arrives, the note on the gap, the second number. Step 4 marks the
 // month the agents were announced and what T-Mobile names besides them.
@@ -281,6 +283,13 @@ function plateB(svg, C, d, tall, st, bare, big) {
   const gg0 = g(root);
   const gapX = (blocks[0].x + blocks[1].x) / 2;
   text(gg0, gapX, low + 14 + S.note * 0.78, gapTxt, go);
+  // the one value found in between: small, on its own date, joined to nothing
+  if (B.mid) {
+    const mx = at(B.mid), me = mx + S.r + 2;
+    circle(gg0, mx, ay, S.r - 1, { fill: C.paper, stroke: C.ink, 'stroke-width': 1.5 });
+    text(gg0, me, ay - S.r - 9, B.mid.when, { family: 'mono', size: S.small, fill: C.muted, anchor: 'end' });
+    text(gg0, me, ay - S.r - 9 - S.small - 3, fmt(B.mid.value, B.mid.decimals), { family: 'mono', size: S.mono + 2, weight: 600, anchor: 'end' });
+  }
   st.fade(gg0, G(3, 1.95), G(3, 2.36));
 
   // the fall as T-Mobile reports it, beside the second number: a label, not a path
