@@ -308,7 +308,7 @@ But this only works below a threshold, about one slip in a hundred operations.
 
 ## Slide 9: Only a change
 
-**Second speaker** · about 50 seconds · starts at 5:54
+**Second speaker** · about 49 seconds · starts at 5:54
 
 ![Slide 9, picture 1 of 2](pictures/09-1.webp)
 
@@ -330,7 +330,7 @@ Now one qubit flips, in the middle.
 
 👉 *the two orange squares*
 
-The two flip checks beside it fire. The reader works out which qubit it was.
+The two flip checks beside it fire. The reader works out which qubit.
 
 And a check can be wrong itself, so one round is never enough.
 
@@ -347,7 +347,7 @@ And a check can be wrong itself, so one round is never enough.
 
 ## Slide 10: One frame of hints
 
-**Second speaker** · about 37 seconds · starts at 6:44
+**Second speaker** · about 37 seconds · starts at 6:43
 
 ![Slide 10, picture 1 of 1](pictures/10.webp)
 
@@ -369,7 +369,7 @@ From those marks alone, the reader guesses what happened.
 
 ## Slide 11: The silent mistake
 
-**Second speaker** · about 60 seconds · starts at 7:21
+**Second speaker** · about 60 seconds · starts at 7:20
 
 ![Slide 11, picture 1 of 2](pictures/11-1.webp)
 
@@ -413,7 +413,7 @@ But the stored value has changed. That's called a logical error.
 
 ## Slide 12: Fewer, but less likely
 
-**Second speaker** · about 83 seconds · starts at 8:21
+**Second speaker** · about 83 seconds · starts at 8:20
 
 ![Slide 12, picture 1 of 2](pictures/12-1.webp)
 
@@ -461,7 +461,7 @@ Two ways, and the same fix repairs both. So it's right in nineteen.
 
 ## Slide 13: One error in six
 
-**Alex** · about 44 seconds · starts at 9:44
+**Alex** · about 44 seconds · starts at 9:43
 
 ![Slide 13, picture 1 of 3](pictures/13-1.webp)
 
@@ -499,7 +499,7 @@ So a better reader gets you part of the way, with no new qubits.
 
 ## Slide 14: The queue
 
-**Alex** · about 64 seconds · starts at 10:28
+**Alex** · about 64 seconds · starts at 10:27
 
 ![Slide 14, picture 1 of 3](pictures/14-1.webp)
 
@@ -543,7 +543,7 @@ A simpler matching did keep pace, live, on Google's smaller chip.
 
 ## Slide 15: Our own network
 
-**Alex** · about 58 seconds · starts at 11:32
+**Alex** · about 58 seconds · starts at 11:31
 
 ![Slide 15, picture 1 of 1](pictures/15.webp)
 
@@ -579,7 +579,7 @@ But both matchings knew the exact noise. On a real chip, nobody does.
 
 ## Slide 16: What we can't show
 
-**Alex** · about 33 seconds · starts at 12:30
+**Alex** · about 33 seconds · starts at 12:29
 
 ![Slide 16, picture 1 of 1](pictures/16.webp)
 
@@ -603,7 +603,7 @@ Three: real recordings. Google has made some public. All our runs in this talk a
 
 ## Slide 17: The ordinary half
 
-**Alex** · about 29 seconds · starts at 13:03
+**Alex** · about 29 seconds · starts at 13:02
 
 ![Slide 17, picture 1 of 1](pictures/17.webp)
 
@@ -625,7 +625,7 @@ Both at once, on a real chip, is still being built. ↘
 
 ## Slide 18: The question
 
-**Alex** · about 24 seconds · starts at 13:32
+**Alex** · about 24 seconds · starts at 13:31
 
 ![Slide 18, picture 1 of 1](pictures/18.webp)
 

@@ -1,6 +1,6 @@
 # Rehearsal kit for the talk
 
-For the two speakers of [The other half of a quantum computer](https://thd-ai.github.io/ws27-papers/other-half/talk/), Saturday 9 January 2027. The slot is 15 minutes, then 5 minutes of questions. The talk is planned at 13:56: Alex has slides 1 to 4 and 13 to 18 (7:04), the second speaker has **slides 5 to 12 (6:52)**.
+For the two speakers of [The other half of a quantum computer](https://thd-ai.github.io/ws27-papers/other-half/talk/), Saturday 9 January 2027. The slot is 15 minutes, then 5 minutes of questions. The talk is planned at 13:55: Alex has slides 1 to 4 and 13 to 18 (7:04), the second speaker has **slides 5 to 12 (6:51)**.
 
 | Open | What it is |
 |---|---|

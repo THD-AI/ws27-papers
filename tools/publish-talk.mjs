@@ -11,7 +11,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..'), SITE = join
 const PAGES = ['other-half/talk/index.html', 'other-half/talk/teleprompter/index.html'], LIVE = 'https://thd-ai.github.io/ws27-papers/';
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8' }).trim();
 const stop = (why) => { console.log(`\nStopped, nothing was published: ${why}`); process.exit(1); };
-const look = process.argv.includes('--look');
+const look = process.argv[2] === '--look';
+if (process.argv.length > 3 || (process.argv[2] && !look)) stop('the only option is --look.');
 
 // 1. main, clean and up to date: what goes online is what everybody can read in the repository
 git(ROOT, 'fetch', '-q', 'origin');
