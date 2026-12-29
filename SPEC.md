@@ -114,16 +114,17 @@ Run `npm install` and `node lib/build.mjs` first. The checks read `dist/` and dr
 
 ```
 node tools/shots.mjs <slug> [--quick]   # screenshots, console errors and the print PDF
-node tools/shots.mjs <slug> --matrix    # many window sizes: overflow, small lettering
+node tools/shots.mjs <slug> --matrix    # 23 window sizes, upright monitors and wide ones too: overflow, small lettering
 node tools/read.mjs <slug>              # passages and figures stay in step, no empty stretches
 node tools/motion.mjs <slug>            # every step plays by itself and ends complete
 node tools/timing.mjs [slug]            # step times at reading pace
+node tools/reading.mjs <slug> [device]  # with a finger, wheel and keys: what is in view when a step starts and ends
 node tools/perf.mjs <slug>              # long tasks, layout shift, frame times
 node tools/devices.mjs <slug>           # the whole page as sheets, for phones, tablets and laptops
 node tools/round.mjs <slug> <folder>    # new build, device sheets and paper pages in one folder
 ```
 
-`round.mjs` also needs `pdftocairo`, and `timing.mjs --video` needs `ffmpeg` (set `FFMPEG` if it is not on the path). Look at the screenshots and the PDF as well: the tools do not judge whether a drawing is clear.
+`round.mjs` also needs `pdftocairo`, and `timing.mjs --video` needs `ffmpeg` (set `FFMPEG` if it is not on the path). On touch screens a drawing plays only while the page moves, so a script that sets the scroll position sees something else than a reader; `reading.mjs` swipes, turns the wheel and presses keys through the browser's own input. Look at the screenshots and the PDF as well: the tools do not judge whether a drawing is clear.
 
 ## Publishing
 

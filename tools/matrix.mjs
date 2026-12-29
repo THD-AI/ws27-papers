@@ -1,6 +1,6 @@
 // The any-device matrix, used by tools/shots.mjs when called with --matrix.
 //
-// For 18 window sizes from 320×568 to 2560×1440, portrait and landscape, it
+// For 23 window sizes from 320×568 to 3440×1440, portrait and landscape, it
 // writes shots into .shots/<slug>/matrix/ (top, first and last passage of
 // every scene, one wide and one column figure, a table, a source popover)
 // and runs script checks: sideways overflow, elements wider than the window,
@@ -15,6 +15,8 @@ export const SIZES = [
   [568, 320], [740, 360], [844, 390], [932, 430],          // phones, landscape
   [768, 1024], [1024, 768], [834, 1194], [1194, 834],      // tablets, both ways
   [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440],
+  [1080, 1350], [1080, 1920], [1440, 2560],            // 4:5 and monitors turned upright
+  [2560, 1080], [3440, 1440],                          // wide monitors
 ];
 
 // Runs inside the page. Returns what the summary table needs.

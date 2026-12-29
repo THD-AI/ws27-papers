@@ -5,7 +5,7 @@
     "url": "https://doi.org/10.1038/s41586-024-08449-y",
     "type": "peer-reviewed article",
     "date": "9 December 2024 (online); volume dated 2025",
-    "note": "Also arXiv:2408.13687. Main text read in full and checked on 15 November 2026. Table S1 of the supplement (errors per round at distances 3 and 5) confirmed against the arXiv PDF on 16 November 2026. An Author Correction of 28 April 2026 exists (Nature 653, E5, DOI 10.1038/s41586-026-10559-8). Its open-access text was read on 16 November 2026 through a summarising fetch: it corrects labels in Fig. 3a (the axis now reads \"Repetition code distance\", and the key reads \"Ref. 17\" and \"This work\") and reports no change to data or conclusions. No number used here comes from that figure."
+    "note": "Also arXiv:2408.13687. Main text read in full and checked on 15 November 2026. Table S1 of the supplement (errors per round at distances 3 and 5) confirmed against the arXiv PDF on 16 November 2026; its offline matching value for the 72-qubit chip and the description of the live decoder (supplement III.D.2) on 26 December 2026. An Author Correction of 28 April 2026 exists (Nature 653, E5, DOI 10.1038/s41586-026-10559-8). Its open-access text was read on 16 November 2026 in a summary by an AI assistant, not word for word: it corrects labels in Fig. 3a (the axis now reads \"Repetition code distance\", and the key reads \"Ref. 17\" and \"This work\") and reports no change to data or conclusions. No number used here comes from that figure."
   },
   "GQA-2023": {
     "title": "Suppressing quantum errors by scaling a surface code logical qubit",
@@ -29,7 +29,7 @@
     "url": "https://arxiv.org/abs/2512.07737",
     "type": "preprint, not peer-reviewed",
     "date": "8 December 2025 (v2 11 March 2026)",
-    "note": "No journal reference on arXiv as of 15 November 2026. The abstract claims decoding faster than 1 µs per cycle on commercial accelerators, for the surface code up to distance 11. Read on 16 November 2026 from the arXiv HTML (v2) through a summarising fetch: the timing is on Trillium TPU accelerators; the figure comparing speed and accuracy uses simulated noise; no loop with a quantum chip is reported, and the discussion says the delay after the final measurement is not yet addressed. The methods section on how speed was measured was not read."
+    "note": "No journal reference on arXiv as of 15 November 2026. The abstract claims decoding faster than 1 µs per cycle on commercial accelerators, for the surface code up to distance 11. The arXiv HTML (v2) was read on 16 November 2026 in a summary by an AI assistant, not word for word: the timing is on Trillium TPU accelerators; the figure comparing speed and accuracy uses simulated noise; no loop with a quantum chip is reported, and the discussion says the delay after the final measurement is not yet addressed. The methods section on how speed was measured was not read."
   },
   "SB-2025": {
     "title": "Sparse Blossom: correcting a million errors per core second with minimum-weight matching",
@@ -37,7 +37,15 @@
     "url": "https://doi.org/10.22331/q-2025-01-20-1600",
     "type": "peer-reviewed article",
     "date": "2025",
-    "note": "The paper behind PyMatching 2. Bibliographic data checked against Crossref; we used the software (version 2.4.0)."
+    "note": "The paper behind PyMatching 2; its abstract calls matching the most widely used decoder for several families of codes, surface codes included. Bibliographic data checked against Crossref; we used the software (version 2.4.0)."
+  },
+  "HMNF-2026": {
+    "title": "Correlated decoding loses the surface code's effective distance below threshold",
+    "publisher": "Hernando-Fuente, Majaniemi, van Nieuwenburg and Frohnert (Leiden University, Riverlane) · arXiv:2610.26785",
+    "url": "https://arxiv.org/abs/2610.26785",
+    "type": "preprint, not peer-reviewed",
+    "date": "19 October 2026 (v2 6 November 2026)",
+    "note": "Read in full (v2) on 26 December 2026. Tested with PyMatching 2.3.0 and Riverlane's own decoder. At distance 3 a single error defeats the two-pass method; under the noise model of its main results it does worse than plain matching there below 0.04%. Under uniform noise (its Fig. 6), the model closest to ours, it stays ahead at distance 3 at every level shown, down to about 0.007%. For matching it splits combined errors by kind of check; we used the simulator's default split."
   },
   "STIM-2021": {
     "title": "Stim: a fast stabilizer circuit simulator",
@@ -53,7 +61,7 @@
     "url": "https://doi.org/10.22331/q-2021-04-15-433",
     "type": "peer-reviewed article",
     "date": "15 April 2021",
-    "note": "Abstract read on 15 November 2026. The DOI is not in the research notes; it was looked up at Crossref on 16 November 2026."
+    "note": "Abstract read on 15 November 2026. The DOI was looked up at Crossref on 16 November 2026."
   },
   "NA-2025": {
     "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
@@ -125,7 +133,7 @@
     "url": "",
     "type": "own measurement",
     "date": "15 and 16 November 2026",
-    "note": "results/kaggle-d3/d3-seeds/seed-1 to seed-5 and results/kaggle-d3-rerun/d3-seeds/seed-11 to seed-13 (run later as a repeat with new seeds), neural_pilot_d3.json"
+    "note": "Result files in the group's repository, which is private for now. Seeds 1 to 5, and seeds 11 to 13, run later as a repeat with new seeds."
   },
   "OWN-D5": {
     "title": "Neural decoder against matching at distance 5: five seeds, about 66 million training runs each",
@@ -133,7 +141,7 @@
     "url": "",
     "type": "own measurement",
     "date": "15 November 2026",
-    "note": "results/kaggle-d5/d5-seeds/seed-1 to seed-5/neural_pilot_d5.json"
+    "note": "Result files in the group's repository, which is private for now. Seeds 1 to 5."
   },
   "OWN-D5-250M": {
     "title": "Neural decoder against matching at distance 5: five seeds, about 250 million training runs each, eight noise levels",
@@ -141,7 +149,7 @@
     "url": "",
     "type": "own measurement",
     "date": "15 and 16 November 2026",
-    "note": "results/kaggle-d5-250m/d5-seeds/seed-1, seed-2 and results/kaggle-d5-250m-rerun/d5-seeds/seed-11 to seed-13 (run later as a repeat with new seeds), neural_pilot_d5.json"
+    "note": "Result files in the group's repository, which is private for now. Seeds 1 and 2, and seeds 11 to 13, run later as a repeat with new seeds."
   },
   "OWN-CORR": {
     "title": "Plain against correlated matching on the same simulated runs; every single error mechanism decoded alone; every pair at distance 5",
@@ -149,15 +157,15 @@
     "url": "",
     "type": "own measurement",
     "date": "15 November 2026",
-    "note": "results/correlated-check-2026-11-15.json. The single-mechanism result at distance 3 was reproduced by a second script written by a second AI agent; the pair check at distance 5 was not repeated."
+    "note": "Result files in the group's repository, which is private for now. The single-mechanism result at distance 3 was reproduced by a second script, written by a second AI assistant; the pair check at distance 5 was not repeated."
   },
   "OWN-ENUM": {
-    "title": "All errors on the distance-3 grid, counted: 256 check patterns; on 24 the standard decoder’s answer is less likely than another, on 144 two answers are exactly as likely",
+    "title": "All errors on the distance-3 grid, counted: 256 check patterns; on 24 the standard decoder’s answer is less likely than another, on 144 two or more answers are exactly as likely",
     "publisher": "This work",
     "url": "",
     "type": "own measurement",
     "date": "recounted 15 and 16 November 2026; ties resolved in exact arithmetic 23 November 2026",
-    "note": "docs/proposal/paper/data/find_example.py, ported into tools/other-half-data.mjs; each storing qubit has a 5% chance of an error, a flip, a phase error or both, each a third of that"
+    "note": "Counted in tools/other-half-data.mjs; each storing qubit has a 5% chance of an error, a flip, a phase error or both, each a third of that"
   },
   "OWN-FILM-SIM": {
     "title": "The film of section 4: a seeded Stim simulation of the distance-7 surface code memory (surface_code:rotated_memory_z), 40 rounds, standard circuit noise at 0.5% (after-Clifford depolarisation, before-round data depolarisation, measurement and reset flips), seed 20261122; the detection events of each round, and the rate at which checks fire over 20,000 runs (seed 20261123)",
@@ -173,7 +181,7 @@
     "url": "",
     "type": "own measurement",
     "date": "15 November 2026",
-    "note": "training.seconds in the result files; results/timing-2026-11-15.json (untrained network, average over a batch, x64 Python emulated on an ARM laptop). The range of 19 to 232 ms per training step on the laptop is from FINDINGS-2026-11-15.md, not from a result file. Training step times in the text are from timing-2026-11-15.json (91 to 132 ms per step)."
+    "note": "Result files in the group's repository, which is private for now. GPU times were recorded with each training. The laptop timings used an untrained network, an average over a batch, and x64 Python emulated on an ARM laptop. The range of 19 to 232 ms per training step on the laptop is from the group's notes, not from a result file. Training step times in the text are from the timing result file (91 to 132 ms per step)."
   },
   "OWN-ARITH": {
     "title": "Counting and arithmetic on published values (qubits per grid, rounds per second, ratios)",
@@ -189,6 +197,6 @@
     "url": "",
     "type": "own measurement",
     "date": "16 November 2026",
-    "note": "replication/REPORT.md; replication/results/d3/results_d3.json and d5/results_d5.json"
+    "note": "The report and the result files at distances 3 and 5 are not in this repository."
   }
 }
